@@ -272,9 +272,6 @@ class ContactsDateCreateCustomFieldPayload extends ContactsCreateCustomFieldPayl
         if ($this->container['type'] === null) {
             $invalidProperties[] = "'type' can't be null";
         }
-        if ($this->container['value'] === null) {
-            $invalidProperties[] = "'value' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -320,9 +317,9 @@ class ContactsDateCreateCustomFieldPayload extends ContactsCreateCustomFieldPayl
     /**
      * Gets value
      *
-     * @return string
+     * @return string|null
      */
-    public function getValue(): string
+    public function getValue(): ?string
     {
         return $this->container['value'];
     }
@@ -330,11 +327,11 @@ class ContactsDateCreateCustomFieldPayload extends ContactsCreateCustomFieldPayl
     /**
      * Sets value
      *
-     * @param string $value value
+     * @param string|null $value value
      *
      * @return $this
      */
-    public function setValue(string $value): static
+    public function setValue(?string $value): static
     {
         if (is_null($value)) {
             throw new InvalidArgumentException('non-nullable value cannot be null');

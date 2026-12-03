@@ -272,9 +272,6 @@ class ContactsBooleanCreateCustomFieldPayload extends ContactsCreateCustomFieldP
         if ($this->container['type'] === null) {
             $invalidProperties[] = "'type' can't be null";
         }
-        if ($this->container['value'] === null) {
-            $invalidProperties[] = "'value' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -320,9 +317,9 @@ class ContactsBooleanCreateCustomFieldPayload extends ContactsCreateCustomFieldP
     /**
      * Gets value
      *
-     * @return bool
+     * @return bool|null
      */
-    public function getValue(): bool
+    public function getValue(): ?bool
     {
         return $this->container['value'];
     }
@@ -330,11 +327,11 @@ class ContactsBooleanCreateCustomFieldPayload extends ContactsCreateCustomFieldP
     /**
      * Sets value
      *
-     * @param bool $value value
+     * @param bool|null $value value
      *
      * @return $this
      */
-    public function setValue(bool $value): static
+    public function setValue(?bool $value): static
     {
         if (is_null($value)) {
             throw new InvalidArgumentException('non-nullable value cannot be null');
