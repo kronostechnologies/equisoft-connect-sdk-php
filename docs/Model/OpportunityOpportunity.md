@@ -4,6 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**createdAt** | **\DateTime** |  | [optional]
+**createdBy** | [**\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity**](ActorIdentity.md) |  | [optional]
+**updatedAt** | **\DateTime** |  | [optional]
+**updatedBy** | [**\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity**](ActorIdentity.md) |  | [optional]
+**deletedAt** | **\DateTime** |  | [optional]
+**deletedBy** | [**\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity**](ActorIdentity.md) |  | [optional]
 **id** | **int** | Unique numerical identifier. |
 **uuid** | **string** | Unique identifier. |
 **name** | **string** | Name. |
@@ -28,8 +34,6 @@ Name | Type | Description | Notes
 **notes** | **string** | Notes. |
 **closingNote** | **string** | Closing Note. | [optional]
 **clientUuid** | **string** | Client UUID. |
-**createdAt** | **\DateTime** | Created At. | [optional]
-**updatedAt** | **\DateTime** | Updated At. | [optional]
-**ownerIds** | **string[]** | Owner IDs. |
+**owners** | [**\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity[]**](ActorIdentity.md) | Owners |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

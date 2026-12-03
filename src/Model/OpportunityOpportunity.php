@@ -58,6 +58,12 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
       * @var array<string, string>
       */
     protected static array $openAPITypes = [
+        'createdAt' => '\DateTime',
+        'createdBy' => '\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity',
+        'updatedAt' => '\DateTime',
+        'updatedBy' => '\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity',
+        'deletedAt' => '\DateTime',
+        'deletedBy' => '\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity',
         'id' => 'int',
         'uuid' => 'string',
         'name' => 'string',
@@ -82,9 +88,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
         'notes' => 'string',
         'closingNote' => 'string',
         'clientUuid' => 'string',
-        'createdAt' => '\DateTime',
-        'updatedAt' => '\DateTime',
-        'ownerIds' => 'string[]'
+        'owners' => '\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity[]'
     ];
 
     /**
@@ -93,6 +97,12 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
       * @var array<string, string|null>
       */
     protected static array $openAPIFormats = [
+        'createdAt' => 'date-time',
+        'createdBy' => null,
+        'updatedAt' => 'date-time',
+        'updatedBy' => null,
+        'deletedAt' => 'date-time',
+        'deletedBy' => null,
         'id' => null,
         'uuid' => null,
         'name' => null,
@@ -117,9 +127,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
         'notes' => null,
         'closingNote' => null,
         'clientUuid' => null,
-        'createdAt' => 'date-time',
-        'updatedAt' => 'date-time',
-        'ownerIds' => null
+        'owners' => null
     ];
 
     /**
@@ -128,6 +136,12 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
       * @var array<string, bool>
       */
     protected static array $openAPINullables = [
+        'createdAt' => true,
+        'createdBy' => true,
+        'updatedAt' => true,
+        'updatedBy' => true,
+        'deletedAt' => true,
+        'deletedBy' => true,
         'id' => false,
         'uuid' => false,
         'name' => false,
@@ -152,9 +166,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
         'notes' => false,
         'closingNote' => true,
         'clientUuid' => true,
-        'createdAt' => true,
-        'updatedAt' => true,
-        'ownerIds' => false
+        'owners' => false
     ];
 
     /**
@@ -243,6 +255,12 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
      * @var array<string, string>
      */
     protected static array $attributeMap = [
+        'createdAt' => 'createdAt',
+        'createdBy' => 'createdBy',
+        'updatedAt' => 'updatedAt',
+        'updatedBy' => 'updatedBy',
+        'deletedAt' => 'deletedAt',
+        'deletedBy' => 'deletedBy',
         'id' => 'id',
         'uuid' => 'uuid',
         'name' => 'name',
@@ -267,9 +285,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
         'notes' => 'notes',
         'closingNote' => 'closingNote',
         'clientUuid' => 'clientUuid',
-        'createdAt' => 'createdAt',
-        'updatedAt' => 'updatedAt',
-        'ownerIds' => 'ownerIds'
+        'owners' => 'owners'
     ];
 
     /**
@@ -278,6 +294,12 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
      * @var array<string, string>
      */
     protected static array $setters = [
+        'createdAt' => 'setCreatedAt',
+        'createdBy' => 'setCreatedBy',
+        'updatedAt' => 'setUpdatedAt',
+        'updatedBy' => 'setUpdatedBy',
+        'deletedAt' => 'setDeletedAt',
+        'deletedBy' => 'setDeletedBy',
         'id' => 'setId',
         'uuid' => 'setUuid',
         'name' => 'setName',
@@ -302,9 +324,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
         'notes' => 'setNotes',
         'closingNote' => 'setClosingNote',
         'clientUuid' => 'setClientUuid',
-        'createdAt' => 'setCreatedAt',
-        'updatedAt' => 'setUpdatedAt',
-        'ownerIds' => 'setOwnerIds'
+        'owners' => 'setOwners'
     ];
 
     /**
@@ -313,6 +333,12 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
      * @var array<string, string>
      */
     protected static array $getters = [
+        'createdAt' => 'getCreatedAt',
+        'createdBy' => 'getCreatedBy',
+        'updatedAt' => 'getUpdatedAt',
+        'updatedBy' => 'getUpdatedBy',
+        'deletedAt' => 'getDeletedAt',
+        'deletedBy' => 'getDeletedBy',
         'id' => 'getId',
         'uuid' => 'getUuid',
         'name' => 'getName',
@@ -337,9 +363,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
         'notes' => 'getNotes',
         'closingNote' => 'getClosingNote',
         'clientUuid' => 'getClientUuid',
-        'createdAt' => 'getCreatedAt',
-        'updatedAt' => 'getUpdatedAt',
-        'ownerIds' => 'getOwnerIds'
+        'owners' => 'getOwners'
     ];
 
     /**
@@ -398,6 +422,12 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('createdAt', $data ?? [], null);
+        $this->setIfExists('createdBy', $data ?? [], null);
+        $this->setIfExists('updatedAt', $data ?? [], null);
+        $this->setIfExists('updatedBy', $data ?? [], null);
+        $this->setIfExists('deletedAt', $data ?? [], null);
+        $this->setIfExists('deletedBy', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('uuid', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
@@ -422,9 +452,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
         $this->setIfExists('notes', $data ?? [], null);
         $this->setIfExists('closingNote', $data ?? [], null);
         $this->setIfExists('clientUuid', $data ?? [], null);
-        $this->setIfExists('createdAt', $data ?? [], null);
-        $this->setIfExists('updatedAt', $data ?? [], null);
-        $this->setIfExists('ownerIds', $data ?? [], null);
+        $this->setIfExists('owners', $data ?? [], null);
     }
 
     /**
@@ -472,8 +500,8 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
         if ($this->container['clientUuid'] === null) {
             $invalidProperties[] = "'clientUuid' can't be null";
         }
-        if ($this->container['ownerIds'] === null) {
-            $invalidProperties[] = "'ownerIds' can't be null";
+        if ($this->container['owners'] === null) {
+            $invalidProperties[] = "'owners' can't be null";
         }
         return $invalidProperties;
     }
@@ -489,6 +517,210 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets createdAt
+     *
+     * @return \DateTime|null
+     */
+    public function getCreatedAt(): ?\DateTime
+    {
+        return $this->container['createdAt'];
+    }
+
+    /**
+     * Sets createdAt
+     *
+     * @param \DateTime|null $createdAt createdAt
+     *
+     * @return $this
+     */
+    public function setCreatedAt(?\DateTime $createdAt): static
+    {
+        if (is_null($createdAt)) {
+            array_push($this->openAPINullablesSetToNull, 'createdAt');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('createdAt', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['createdAt'] = $createdAt;
+
+        return $this;
+    }
+
+    /**
+     * Gets createdBy
+     *
+     * @return \Equisoft\SDK\EquisoftConnect\Model\ActorIdentity|null
+     */
+    public function getCreatedBy(): ?\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity
+    {
+        return $this->container['createdBy'];
+    }
+
+    /**
+     * Sets createdBy
+     *
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ActorIdentity|null $createdBy createdBy
+     *
+     * @return $this
+     */
+    public function setCreatedBy(?\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity $createdBy): static
+    {
+        if (is_null($createdBy)) {
+            array_push($this->openAPINullablesSetToNull, 'createdBy');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('createdBy', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['createdBy'] = $createdBy;
+
+        return $this;
+    }
+
+    /**
+     * Gets updatedAt
+     *
+     * @return \DateTime|null
+     */
+    public function getUpdatedAt(): ?\DateTime
+    {
+        return $this->container['updatedAt'];
+    }
+
+    /**
+     * Sets updatedAt
+     *
+     * @param \DateTime|null $updatedAt updatedAt
+     *
+     * @return $this
+     */
+    public function setUpdatedAt(?\DateTime $updatedAt): static
+    {
+        if (is_null($updatedAt)) {
+            array_push($this->openAPINullablesSetToNull, 'updatedAt');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('updatedAt', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['updatedAt'] = $updatedAt;
+
+        return $this;
+    }
+
+    /**
+     * Gets updatedBy
+     *
+     * @return \Equisoft\SDK\EquisoftConnect\Model\ActorIdentity|null
+     */
+    public function getUpdatedBy(): ?\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity
+    {
+        return $this->container['updatedBy'];
+    }
+
+    /**
+     * Sets updatedBy
+     *
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ActorIdentity|null $updatedBy updatedBy
+     *
+     * @return $this
+     */
+    public function setUpdatedBy(?\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity $updatedBy): static
+    {
+        if (is_null($updatedBy)) {
+            array_push($this->openAPINullablesSetToNull, 'updatedBy');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('updatedBy', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['updatedBy'] = $updatedBy;
+
+        return $this;
+    }
+
+    /**
+     * Gets deletedAt
+     *
+     * @return \DateTime|null
+     */
+    public function getDeletedAt(): ?\DateTime
+    {
+        return $this->container['deletedAt'];
+    }
+
+    /**
+     * Sets deletedAt
+     *
+     * @param \DateTime|null $deletedAt deletedAt
+     *
+     * @return $this
+     */
+    public function setDeletedAt(?\DateTime $deletedAt): static
+    {
+        if (is_null($deletedAt)) {
+            array_push($this->openAPINullablesSetToNull, 'deletedAt');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('deletedAt', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['deletedAt'] = $deletedAt;
+
+        return $this;
+    }
+
+    /**
+     * Gets deletedBy
+     *
+     * @return \Equisoft\SDK\EquisoftConnect\Model\ActorIdentity|null
+     */
+    public function getDeletedBy(): ?\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity
+    {
+        return $this->container['deletedBy'];
+    }
+
+    /**
+     * Sets deletedBy
+     *
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ActorIdentity|null $deletedBy deletedBy
+     *
+     * @return $this
+     */
+    public function setDeletedBy(?\Equisoft\SDK\EquisoftConnect\Model\ActorIdentity $deletedBy): static
+    {
+        if (is_null($deletedBy)) {
+            array_push($this->openAPINullablesSetToNull, 'deletedBy');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('deletedBy', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['deletedBy'] = $deletedBy;
+
+        return $this;
+    }
 
     /**
      * Gets id
@@ -1265,96 +1497,28 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
     }
 
     /**
-     * Gets createdAt
+     * Gets owners
      *
-     * @return \DateTime|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\ActorIdentity[]
      */
-    public function getCreatedAt(): ?\DateTime
+    public function getOwners(): array
     {
-        return $this->container['createdAt'];
+        return $this->container['owners'];
     }
 
     /**
-     * Sets createdAt
+     * Sets owners
      *
-     * @param \DateTime|null $createdAt Created At.
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ActorIdentity[] $owners Owners
      *
      * @return $this
      */
-    public function setCreatedAt(?\DateTime $createdAt): static
+    public function setOwners(array $owners): static
     {
-        if (is_null($createdAt)) {
-            array_push($this->openAPINullablesSetToNull, 'createdAt');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('createdAt', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+        if (is_null($owners)) {
+            throw new InvalidArgumentException('non-nullable owners cannot be null');
         }
-        $this->container['createdAt'] = $createdAt;
-
-        return $this;
-    }
-
-    /**
-     * Gets updatedAt
-     *
-     * @return \DateTime|null
-     */
-    public function getUpdatedAt(): ?\DateTime
-    {
-        return $this->container['updatedAt'];
-    }
-
-    /**
-     * Sets updatedAt
-     *
-     * @param \DateTime|null $updatedAt Updated At.
-     *
-     * @return $this
-     */
-    public function setUpdatedAt(?\DateTime $updatedAt): static
-    {
-        if (is_null($updatedAt)) {
-            array_push($this->openAPINullablesSetToNull, 'updatedAt');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('updatedAt', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['updatedAt'] = $updatedAt;
-
-        return $this;
-    }
-
-    /**
-     * Gets ownerIds
-     *
-     * @return string[]
-     */
-    public function getOwnerIds(): array
-    {
-        return $this->container['ownerIds'];
-    }
-
-    /**
-     * Sets ownerIds
-     *
-     * @param string[] $ownerIds Owner IDs.
-     *
-     * @return $this
-     */
-    public function setOwnerIds(array $ownerIds): static
-    {
-        if (is_null($ownerIds)) {
-            throw new InvalidArgumentException('non-nullable ownerIds cannot be null');
-        }
-        $this->container['ownerIds'] = $ownerIds;
+        $this->container['owners'] = $owners;
 
         return $this;
     }

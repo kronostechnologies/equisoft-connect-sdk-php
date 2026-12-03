@@ -475,7 +475,7 @@ class OpportunitiesApi
      *
      * Get opportunity
      *
-     * @param  int $id Identifier. (required)
+     * @param  string $uuid Unique identifier. (required)
      * @param  string|null $acceptLanguage Specify preferred language for returned data. Format is https://tools.ietf.org/html/rfc3282. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getOpportunity'] to see the possible values for this operation
      *
@@ -484,12 +484,12 @@ class OpportunitiesApi
      * @return \Equisoft\SDK\EquisoftConnect\Model\OpportunityOpportunity|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse
      */
     public function getOpportunity(
-        int $id,
+        string $uuid,
         ?string $acceptLanguage = null,
         string $contentType = self::contentTypes['getOpportunity'][0]
     ): \Equisoft\SDK\EquisoftConnect\Model\OpportunityOpportunity|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse
     {
-        list($response) = $this->getOpportunityWithHttpInfo($id, $acceptLanguage, $contentType);
+        list($response) = $this->getOpportunityWithHttpInfo($uuid, $acceptLanguage, $contentType);
         return $response;
     }
 
@@ -498,7 +498,7 @@ class OpportunitiesApi
      *
      * Get opportunity
      *
-     * @param  int $id Identifier. (required)
+     * @param  string $uuid Unique identifier. (required)
      * @param  string|null $acceptLanguage Specify preferred language for returned data. Format is https://tools.ietf.org/html/rfc3282. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getOpportunity'] to see the possible values for this operation
      *
@@ -507,12 +507,12 @@ class OpportunitiesApi
      * @return array of \Equisoft\SDK\EquisoftConnect\Model\OpportunityOpportunity|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function getOpportunityWithHttpInfo(
-        int $id,
+        string $uuid,
         ?string $acceptLanguage = null,
         string $contentType = self::contentTypes['getOpportunity'][0]
     ): array
     {
-        $request = $this->getOpportunityRequest($id, $acceptLanguage, $contentType);
+        $request = $this->getOpportunityRequest($uuid, $acceptLanguage, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -627,7 +627,7 @@ class OpportunitiesApi
      *
      * Get opportunity
      *
-     * @param  int $id Identifier. (required)
+     * @param  string $uuid Unique identifier. (required)
      * @param  string|null $acceptLanguage Specify preferred language for returned data. Format is https://tools.ietf.org/html/rfc3282. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getOpportunity'] to see the possible values for this operation
      *
@@ -635,12 +635,12 @@ class OpportunitiesApi
      * @return PromiseInterface
      */
     public function getOpportunityAsync(
-        int $id,
+        string $uuid,
         ?string $acceptLanguage = null,
         string $contentType = self::contentTypes['getOpportunity'][0]
     ): PromiseInterface
     {
-        return $this->getOpportunityAsyncWithHttpInfo($id, $acceptLanguage, $contentType)
+        return $this->getOpportunityAsyncWithHttpInfo($uuid, $acceptLanguage, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -653,7 +653,7 @@ class OpportunitiesApi
      *
      * Get opportunity
      *
-     * @param  int $id Identifier. (required)
+     * @param  string $uuid Unique identifier. (required)
      * @param  string|null $acceptLanguage Specify preferred language for returned data. Format is https://tools.ietf.org/html/rfc3282. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getOpportunity'] to see the possible values for this operation
      *
@@ -661,13 +661,13 @@ class OpportunitiesApi
      * @return PromiseInterface
      */
     public function getOpportunityAsyncWithHttpInfo(
-        int $id,
+        string $uuid,
         ?string $acceptLanguage = null,
         string $contentType = self::contentTypes['getOpportunity'][0]
     ): PromiseInterface
     {
         $returnType = '\Equisoft\SDK\EquisoftConnect\Model\OpportunityOpportunity';
-        $request = $this->getOpportunityRequest($id, $acceptLanguage, $contentType);
+        $request = $this->getOpportunityRequest($uuid, $acceptLanguage, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -708,7 +708,7 @@ class OpportunitiesApi
     /**
      * Create request for operation 'getOpportunity'
      *
-     * @param  int $id Identifier. (required)
+     * @param  string $uuid Unique identifier. (required)
      * @param  string|null $acceptLanguage Specify preferred language for returned data. Format is https://tools.ietf.org/html/rfc3282. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getOpportunity'] to see the possible values for this operation
      *
@@ -716,22 +716,22 @@ class OpportunitiesApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function getOpportunityRequest(
-        int $id,
+        string $uuid,
         ?string $acceptLanguage = null,
         string $contentType = self::contentTypes['getOpportunity'][0]
     ): Request
     {
 
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
+        // verify the required parameter 'uuid' is set
+        if ($uuid === null || (is_array($uuid) && count($uuid) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling getOpportunity'
+                'Missing the required parameter $uuid when calling getOpportunity'
             );
         }
 
 
 
-        $resourcePath = '/crm/api/v1/opportunities/{id}';
+        $resourcePath = '/crm/api/v1/opportunities/{uuid}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -745,10 +745,10 @@ class OpportunitiesApi
         }
 
         // path params
-        if ($id !== null) {
+        if ($uuid !== null) {
             $resourcePath = str_replace(
-                '{' . 'id' . '}',
-                ObjectSerializer::toPathValue($id),
+                '{' . 'uuid' . '}',
+                ObjectSerializer::toPathValue($uuid),
                 $resourcePath
             );
         }
@@ -1216,7 +1216,7 @@ class OpportunitiesApi
      *
      * Update an opportunity
      *
-     * @param  int $id Identifier. (required)
+     * @param  string $uuid Unique identifier. (required)
      * @param  \Equisoft\SDK\EquisoftConnect\Model\OpportunityPatchOpportunityPayload $opportunityPatchOpportunityPayload opportunityPatchOpportunityPayload (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateOpportunity'] to see the possible values for this operation
      *
@@ -1225,12 +1225,12 @@ class OpportunitiesApi
      * @return \Equisoft\SDK\EquisoftConnect\Model\OpportunityOpportunity|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse
      */
     public function updateOpportunity(
-        int $id,
+        string $uuid,
         \Equisoft\SDK\EquisoftConnect\Model\OpportunityPatchOpportunityPayload $opportunityPatchOpportunityPayload,
         string $contentType = self::contentTypes['updateOpportunity'][0]
     ): \Equisoft\SDK\EquisoftConnect\Model\OpportunityOpportunity|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse
     {
-        list($response) = $this->updateOpportunityWithHttpInfo($id, $opportunityPatchOpportunityPayload, $contentType);
+        list($response) = $this->updateOpportunityWithHttpInfo($uuid, $opportunityPatchOpportunityPayload, $contentType);
         return $response;
     }
 
@@ -1239,7 +1239,7 @@ class OpportunitiesApi
      *
      * Update an opportunity
      *
-     * @param  int $id Identifier. (required)
+     * @param  string $uuid Unique identifier. (required)
      * @param  \Equisoft\SDK\EquisoftConnect\Model\OpportunityPatchOpportunityPayload $opportunityPatchOpportunityPayload (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateOpportunity'] to see the possible values for this operation
      *
@@ -1248,12 +1248,12 @@ class OpportunitiesApi
      * @return array of \Equisoft\SDK\EquisoftConnect\Model\OpportunityOpportunity|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateOpportunityWithHttpInfo(
-        int $id,
+        string $uuid,
         \Equisoft\SDK\EquisoftConnect\Model\OpportunityPatchOpportunityPayload $opportunityPatchOpportunityPayload,
         string $contentType = self::contentTypes['updateOpportunity'][0]
     ): array
     {
-        $request = $this->updateOpportunityRequest($id, $opportunityPatchOpportunityPayload, $contentType);
+        $request = $this->updateOpportunityRequest($uuid, $opportunityPatchOpportunityPayload, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1368,7 +1368,7 @@ class OpportunitiesApi
      *
      * Update an opportunity
      *
-     * @param  int $id Identifier. (required)
+     * @param  string $uuid Unique identifier. (required)
      * @param  \Equisoft\SDK\EquisoftConnect\Model\OpportunityPatchOpportunityPayload $opportunityPatchOpportunityPayload (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateOpportunity'] to see the possible values for this operation
      *
@@ -1376,12 +1376,12 @@ class OpportunitiesApi
      * @return PromiseInterface
      */
     public function updateOpportunityAsync(
-        int $id,
+        string $uuid,
         \Equisoft\SDK\EquisoftConnect\Model\OpportunityPatchOpportunityPayload $opportunityPatchOpportunityPayload,
         string $contentType = self::contentTypes['updateOpportunity'][0]
     ): PromiseInterface
     {
-        return $this->updateOpportunityAsyncWithHttpInfo($id, $opportunityPatchOpportunityPayload, $contentType)
+        return $this->updateOpportunityAsyncWithHttpInfo($uuid, $opportunityPatchOpportunityPayload, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1394,7 +1394,7 @@ class OpportunitiesApi
      *
      * Update an opportunity
      *
-     * @param  int $id Identifier. (required)
+     * @param  string $uuid Unique identifier. (required)
      * @param  \Equisoft\SDK\EquisoftConnect\Model\OpportunityPatchOpportunityPayload $opportunityPatchOpportunityPayload (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateOpportunity'] to see the possible values for this operation
      *
@@ -1402,13 +1402,13 @@ class OpportunitiesApi
      * @return PromiseInterface
      */
     public function updateOpportunityAsyncWithHttpInfo(
-        int $id,
+        string $uuid,
         \Equisoft\SDK\EquisoftConnect\Model\OpportunityPatchOpportunityPayload $opportunityPatchOpportunityPayload,
         string $contentType = self::contentTypes['updateOpportunity'][0]
     ): PromiseInterface
     {
         $returnType = '\Equisoft\SDK\EquisoftConnect\Model\OpportunityOpportunity';
-        $request = $this->updateOpportunityRequest($id, $opportunityPatchOpportunityPayload, $contentType);
+        $request = $this->updateOpportunityRequest($uuid, $opportunityPatchOpportunityPayload, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1449,7 +1449,7 @@ class OpportunitiesApi
     /**
      * Create request for operation 'updateOpportunity'
      *
-     * @param  int $id Identifier. (required)
+     * @param  string $uuid Unique identifier. (required)
      * @param  \Equisoft\SDK\EquisoftConnect\Model\OpportunityPatchOpportunityPayload $opportunityPatchOpportunityPayload (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateOpportunity'] to see the possible values for this operation
      *
@@ -1457,16 +1457,16 @@ class OpportunitiesApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function updateOpportunityRequest(
-        int $id,
+        string $uuid,
         \Equisoft\SDK\EquisoftConnect\Model\OpportunityPatchOpportunityPayload $opportunityPatchOpportunityPayload,
         string $contentType = self::contentTypes['updateOpportunity'][0]
     ): Request
     {
 
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
+        // verify the required parameter 'uuid' is set
+        if ($uuid === null || (is_array($uuid) && count($uuid) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling updateOpportunity'
+                'Missing the required parameter $uuid when calling updateOpportunity'
             );
         }
 
@@ -1478,7 +1478,7 @@ class OpportunitiesApi
         }
 
 
-        $resourcePath = '/crm/api/v1/opportunities/{id}';
+        $resourcePath = '/crm/api/v1/opportunities/{uuid}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -1488,10 +1488,10 @@ class OpportunitiesApi
 
 
         // path params
-        if ($id !== null) {
+        if ($uuid !== null) {
             $resourcePath = str_replace(
-                '{' . 'id' . '}',
-                ObjectSerializer::toPathValue($id),
+                '{' . 'uuid' . '}',
+                ObjectSerializer::toPathValue($uuid),
                 $resourcePath
             );
         }

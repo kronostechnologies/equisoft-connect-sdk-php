@@ -5,9 +5,9 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**createOpportunity()**](OpportunitiesApi.md#createOpportunity) | **POST** /crm/api/v1/opportunities | Create an opportunity |
-| [**getOpportunity()**](OpportunitiesApi.md#getOpportunity) | **GET** /crm/api/v1/opportunities/{id} | Get opportunity |
+| [**getOpportunity()**](OpportunitiesApi.md#getOpportunity) | **GET** /crm/api/v1/opportunities/{uuid} | Get opportunity |
 | [**listOpportunities()**](OpportunitiesApi.md#listOpportunities) | **GET** /crm/api/v1/opportunities | List user opportunities |
-| [**updateOpportunity()**](OpportunitiesApi.md#updateOpportunity) | **PATCH** /crm/api/v1/opportunities/{id} | Update an opportunity |
+| [**updateOpportunity()**](OpportunitiesApi.md#updateOpportunity) | **PATCH** /crm/api/v1/opportunities/{uuid} | Update an opportunity |
 
 
 ## `createOpportunity()`
@@ -71,7 +71,7 @@ try {
 ## `getOpportunity()`
 
 ```php
-getOpportunity($id, $acceptLanguage): \Equisoft\SDK\EquisoftConnect\Model\OpportunityOpportunity
+getOpportunity($uuid, $acceptLanguage): \Equisoft\SDK\EquisoftConnect\Model\OpportunityOpportunity
 ```
 
 Get opportunity
@@ -93,11 +93,11 @@ $apiInstance = new Equisoft\SDK\EquisoftConnect\Api\OpportunitiesApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 56; // int | Identifier.
+$uuid = 'uuid_example'; // string | Unique identifier.
 $acceptLanguage = 'acceptLanguage_example'; // string | Specify preferred language for returned data. Format is https://tools.ietf.org/html/rfc3282.
 
 try {
-    $result = $apiInstance->getOpportunity($id, $acceptLanguage);
+    $result = $apiInstance->getOpportunity($uuid, $acceptLanguage);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OpportunitiesApi->getOpportunity: ', $e->getMessage(), PHP_EOL;
@@ -108,7 +108,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **int**| Identifier. | |
+| **uuid** | **string**| Unique identifier. | |
 | **acceptLanguage** | **string**| Specify preferred language for returned data. Format is https://tools.ietf.org/html/rfc3282. | [optional] |
 
 ### Return type
@@ -193,7 +193,7 @@ try {
 ## `updateOpportunity()`
 
 ```php
-updateOpportunity($id, $opportunityPatchOpportunityPayload): \Equisoft\SDK\EquisoftConnect\Model\OpportunityOpportunity
+updateOpportunity($uuid, $opportunityPatchOpportunityPayload): \Equisoft\SDK\EquisoftConnect\Model\OpportunityOpportunity
 ```
 
 Update an opportunity
@@ -215,11 +215,11 @@ $apiInstance = new Equisoft\SDK\EquisoftConnect\Api\OpportunitiesApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 56; // int | Identifier.
+$uuid = 'uuid_example'; // string | Unique identifier.
 $opportunityPatchOpportunityPayload = new \Equisoft\SDK\EquisoftConnect\Model\OpportunityPatchOpportunityPayload(); // \Equisoft\SDK\EquisoftConnect\Model\OpportunityPatchOpportunityPayload
 
 try {
-    $result = $apiInstance->updateOpportunity($id, $opportunityPatchOpportunityPayload);
+    $result = $apiInstance->updateOpportunity($uuid, $opportunityPatchOpportunityPayload);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OpportunitiesApi->updateOpportunity: ', $e->getMessage(), PHP_EOL;
@@ -230,7 +230,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **int**| Identifier. | |
+| **uuid** | **string**| Unique identifier. | |
 | **opportunityPatchOpportunityPayload** | [**\Equisoft\SDK\EquisoftConnect\Model\OpportunityPatchOpportunityPayload**](../Model/OpportunityPatchOpportunityPayload.md)|  | |
 
 ### Return type
