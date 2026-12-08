@@ -324,6 +324,12 @@ class MovementMovedEntityEntry implements ModelInterface, ArrayAccess, JsonSeria
     {
         $invalidProperties = [];
 
+        if ($this->container['srcId'] === null) {
+            $invalidProperties[] = "'srcId' can't be null";
+        }
+        if ($this->container['dstId'] === null) {
+            $invalidProperties[] = "'dstId' can't be null";
+        }
         $allowedValues = self::getMovementTypeAllowableValues();
         if (!is_null($this->container['movementType']) && !in_array($this->container['movementType'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -385,9 +391,9 @@ class MovementMovedEntityEntry implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets srcId
      *
-     * @return int|null
+     * @return int
      */
-    public function getSrcId(): ?int
+    public function getSrcId(): int
     {
         return $this->container['srcId'];
     }
@@ -395,11 +401,11 @@ class MovementMovedEntityEntry implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets srcId
      *
-     * @param int|null $srcId Source DB UUID
+     * @param int $srcId Source DB UUID
      *
      * @return $this
      */
-    public function setSrcId(?int $srcId): static
+    public function setSrcId(int $srcId): static
     {
         if (is_null($srcId)) {
             throw new InvalidArgumentException('non-nullable srcId cannot be null');
@@ -446,9 +452,9 @@ class MovementMovedEntityEntry implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets dstId
      *
-     * @return int|null
+     * @return int
      */
-    public function getDstId(): ?int
+    public function getDstId(): int
     {
         return $this->container['dstId'];
     }
@@ -456,11 +462,11 @@ class MovementMovedEntityEntry implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets dstId
      *
-     * @param int|null $dstId Destination DB Id
+     * @param int $dstId Destination DB Id
      *
      * @return $this
      */
-    public function setDstId(?int $dstId): static
+    public function setDstId(int $dstId): static
     {
         if (is_null($dstId)) {
             throw new InvalidArgumentException('non-nullable dstId cannot be null');

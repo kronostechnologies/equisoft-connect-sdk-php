@@ -242,7 +242,7 @@ class CredentialsResponse implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('credentials', $data ?? [], null);
+        $this->setIfExists('credentials', $data ?? [], [[]]);
     }
 
     /**

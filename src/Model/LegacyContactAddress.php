@@ -402,21 +402,21 @@ class LegacyContactAddress implements ModelInterface, ArrayAccess, JsonSerializa
     public function __construct(?array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
-        $this->setIfExists('main', $data ?? [], null);
-        $this->setIfExists('postal', $data ?? [], null);
-        $this->setIfExists('type', $data ?? [], null);
-        $this->setIfExists('typeId', $data ?? [], null);
-        $this->setIfExists('line1', $data ?? [], null);
-        $this->setIfExists('line2', $data ?? [], null);
-        $this->setIfExists('city', $data ?? [], null);
-        $this->setIfExists('stateProvince', $data ?? [], null);
-        $this->setIfExists('country', $data ?? [], null);
-        $this->setIfExists('postalCode', $data ?? [], null);
-        $this->setIfExists('civicNumber', $data ?? [], null);
-        $this->setIfExists('road', $data ?? [], null);
-        $this->setIfExists('extType', $data ?? [], null);
-        $this->setIfExists('extNumber', $data ?? [], null);
-        $this->setIfExists('notes', $data ?? [], null);
+        $this->setIfExists('main', $data ?? [], '');
+        $this->setIfExists('postal', $data ?? [], '');
+        $this->setIfExists('type', $data ?? [], '');
+        $this->setIfExists('typeId', $data ?? [], 0);
+        $this->setIfExists('line1', $data ?? [], '');
+        $this->setIfExists('line2', $data ?? [], '');
+        $this->setIfExists('city', $data ?? [], '');
+        $this->setIfExists('stateProvince', $data ?? [], '');
+        $this->setIfExists('country', $data ?? [], '');
+        $this->setIfExists('postalCode', $data ?? [], '');
+        $this->setIfExists('civicNumber', $data ?? [], '');
+        $this->setIfExists('road', $data ?? [], '');
+        $this->setIfExists('extType', $data ?? [], '');
+        $this->setIfExists('extNumber', $data ?? [], '');
+        $this->setIfExists('notes', $data ?? [], '');
         $this->setIfExists('locked', $data ?? [], null);
     }
 

@@ -243,7 +243,7 @@ class ContactPatchContactPayload implements ModelInterface, ArrayAccess, JsonSer
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('patches', $data ?? [], null);
+        $this->setIfExists('patches', $data ?? [], [[]]);
     }
 
     /**

@@ -306,10 +306,10 @@ class ContactsCreateContactPayload implements ModelInterface, ArrayAccess, JsonS
         $this->setIfExists('customFields', $data ?? [], null);
         $this->setIfExists('additionalInformation', $data ?? [], null);
         $this->setIfExists('segmentation', $data ?? [], null);
-        $this->setIfExists('addresses', $data ?? [], null);
-        $this->setIfExists('phones', $data ?? [], null);
-        $this->setIfExists('emails', $data ?? [], null);
-        $this->setIfExists('websites', $data ?? [], null);
+        $this->setIfExists('addresses', $data ?? [], [[]]);
+        $this->setIfExists('phones', $data ?? [], [[]]);
+        $this->setIfExists('emails', $data ?? [], [[]]);
+        $this->setIfExists('websites', $data ?? [], [[]]);
         $this->setIfExists('notes', $data ?? [], null);
         $this->setIfExists('notesAdditionalInformation', $data ?? [], null);
         $this->setIfExists('currentOccupation', $data ?? [], null);

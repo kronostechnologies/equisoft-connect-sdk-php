@@ -285,13 +285,13 @@ class ContactContactPhone implements ModelInterface, ArrayAccess, JsonSerializab
     public function __construct(?array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
-        $this->setIfExists('isMain', $data ?? [], null);
+        $this->setIfExists('isMain', $data ?? [], false);
         $this->setIfExists('type', $data ?? [], null);
-        $this->setIfExists('number', $data ?? [], null);
-        $this->setIfExists('extension', $data ?? [], null);
-        $this->setIfExists('longDistance', $data ?? [], null);
-        $this->setIfExists('notes', $data ?? [], null);
-        $this->setIfExists('locked', $data ?? [], null);
+        $this->setIfExists('number', $data ?? [], '');
+        $this->setIfExists('extension', $data ?? [], '');
+        $this->setIfExists('longDistance', $data ?? [], false);
+        $this->setIfExists('notes', $data ?? [], '');
+        $this->setIfExists('locked', $data ?? [], false);
     }
 
     /**
@@ -321,6 +321,12 @@ class ContactContactPhone implements ModelInterface, ArrayAccess, JsonSerializab
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -339,9 +345,9 @@ class ContactContactPhone implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -349,11 +355,11 @@ class ContactContactPhone implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets id
      *
-     * @param int|null $id Phone unique identifier
+     * @param int $id Phone unique identifier
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -393,9 +399,9 @@ class ContactContactPhone implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Gets type
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\FieldValue
      */
-    public function getType(): ?\Equisoft\SDK\EquisoftConnect\Model\FieldValue
+    public function getType(): \Equisoft\SDK\EquisoftConnect\Model\FieldValue
     {
         return $this->container['type'];
     }
@@ -403,11 +409,11 @@ class ContactContactPhone implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets type
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null $type type
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue $type Phone type
      *
      * @return $this
      */
-    public function setType(?\Equisoft\SDK\EquisoftConnect\Model\FieldValue $type): static
+    public function setType(\Equisoft\SDK\EquisoftConnect\Model\FieldValue $type): static
     {
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');

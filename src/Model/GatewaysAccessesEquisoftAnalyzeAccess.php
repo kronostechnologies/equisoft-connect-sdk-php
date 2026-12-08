@@ -261,7 +261,7 @@ class GatewaysAccessesEquisoftAnalyzeAccess implements ModelInterface, ArrayAcce
     public function __construct(?array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
-        $this->setIfExists('users', $data ?? [], null);
+        $this->setIfExists('users', $data ?? [], [[]]);
         $this->setIfExists('clientKey', $data ?? [], null);
         $this->setIfExists('version', $data ?? [], 'NATIVE');
     }

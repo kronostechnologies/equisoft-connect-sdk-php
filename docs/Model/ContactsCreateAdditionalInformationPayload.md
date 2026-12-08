@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**isDeceased** | **bool** |  | [optional]
+**isDeceased** | **bool** |  | [optional] [default to false]
 **deceasedDate** | **\DateTime** |  | [optional]
-**isSmoker** | **bool** |  | [optional]
+**isSmoker** | **bool** |  | [optional] [default to false]
 **smokerEndDate** | **\DateTime** |  | [optional]
 **birthDate** | **\DateTime** |  | [optional]
 **language** | **int** | Refer to the values provided by the FieldValue endpoint with fieldName CONTACT_LANG. | [optional]

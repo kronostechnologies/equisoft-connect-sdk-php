@@ -926,7 +926,7 @@ class GatewaysApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse',
@@ -934,7 +934,7 @@ class GatewaysApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 404:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse',
@@ -1195,7 +1195,7 @@ class GatewaysApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 404:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse',
@@ -1203,7 +1203,7 @@ class GatewaysApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse',

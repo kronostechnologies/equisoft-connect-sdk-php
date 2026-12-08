@@ -261,9 +261,9 @@ class LegacyFinanceGetAccountStatementResponse implements ModelInterface, ArrayA
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('stat', $data ?? [], null);
-        $this->setIfExists('errorCode', $data ?? [], null);
-        $this->setIfExists('errorMsg', $data ?? [], null);
+        $this->setIfExists('stat', $data ?? [], '');
+        $this->setIfExists('errorCode', $data ?? [], '');
+        $this->setIfExists('errorMsg', $data ?? [], '');
         $this->setIfExists('accountStatement', $data ?? [], null);
     }
 
@@ -406,7 +406,7 @@ class LegacyFinanceGetAccountStatementResponse implements ModelInterface, ArrayA
     /**
      * Sets accountStatement
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAccountStatement $accountStatement accountStatement
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAccountStatement $accountStatement Account statement.
      *
      * @return $this
      */

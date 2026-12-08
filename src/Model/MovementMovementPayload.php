@@ -36,6 +36,7 @@ use Equisoft\SDK\EquisoftConnect\ObjectSerializer;
 /**
  * MovementMovementPayload Class Doc Comment
  *
+ * @description Dummy class to attach OpenApi docummentation
  * @package  Equisoft\SDK\EquisoftConnect
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -64,8 +65,8 @@ class MovementMovementPayload implements ModelInterface, ArrayAccess, JsonSerial
       * @var array<string, string>
       */
     protected static array $openAPITypes = [
-        'type' => '\Equisoft\SDK\EquisoftConnect\Model\MovementMovementType',
-        'date' => 'string'
+        'date' => 'string',
+        'type' => '\Equisoft\SDK\EquisoftConnect\Model\MovementMovementType'
     ];
 
     /**
@@ -74,8 +75,8 @@ class MovementMovementPayload implements ModelInterface, ArrayAccess, JsonSerial
       * @var array<string, string|null>
       */
     protected static array $openAPIFormats = [
-        'type' => null,
-        'date' => null
+        'date' => null,
+        'type' => null
     ];
 
     /**
@@ -84,8 +85,8 @@ class MovementMovementPayload implements ModelInterface, ArrayAccess, JsonSerial
       * @var array<string, bool>
       */
     protected static array $openAPINullables = [
-        'type' => false,
-        'date' => false
+        'date' => false,
+        'type' => false
     ];
 
     /**
@@ -174,8 +175,8 @@ class MovementMovementPayload implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'type' => 'type',
-        'date' => 'date'
+        'date' => 'date',
+        'type' => 'type'
     ];
 
     /**
@@ -184,8 +185,8 @@ class MovementMovementPayload implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, string>
      */
     protected static array $setters = [
-        'type' => 'setType',
-        'date' => 'setDate'
+        'date' => 'setDate',
+        'type' => 'setType'
     ];
 
     /**
@@ -194,8 +195,8 @@ class MovementMovementPayload implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, string>
      */
     protected static array $getters = [
-        'type' => 'getType',
-        'date' => 'getDate'
+        'date' => 'getDate',
+        'type' => 'getType'
     ];
 
     /**
@@ -261,8 +262,8 @@ class MovementMovementPayload implements ModelInterface, ArrayAccess, JsonSerial
         // Initialize discriminator property with the model name.
         $this->container['type'] = static::$openAPIModelName;
 
-        $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('date', $data ?? [], null);
+        $this->setIfExists('type', $data ?? [], null);
     }
 
     /**
@@ -311,33 +312,6 @@ class MovementMovementPayload implements ModelInterface, ArrayAccess, JsonSerial
 
 
     /**
-     * Gets type
-     *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\MovementMovementType
-     */
-    public function getType(): \Equisoft\SDK\EquisoftConnect\Model\MovementMovementType
-    {
-        return $this->container['type'];
-    }
-
-    /**
-     * Sets type
-     *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementMovementType $type type
-     *
-     * @return $this
-     */
-    public function setType(\Equisoft\SDK\EquisoftConnect\Model\MovementMovementType $type): static
-    {
-        if (is_null($type)) {
-            throw new InvalidArgumentException('non-nullable type cannot be null');
-        }
-        $this->container['type'] = $type;
-
-        return $this;
-    }
-
-    /**
      * Gets date
      *
      * @return string|null
@@ -360,6 +334,33 @@ class MovementMovementPayload implements ModelInterface, ArrayAccess, JsonSerial
             throw new InvalidArgumentException('non-nullable date cannot be null');
         }
         $this->container['date'] = $date;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return \Equisoft\SDK\EquisoftConnect\Model\MovementMovementType
+     */
+    public function getType(): \Equisoft\SDK\EquisoftConnect\Model\MovementMovementType
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementMovementType $type type
+     *
+     * @return $this
+     */
+    public function setType(\Equisoft\SDK\EquisoftConnect\Model\MovementMovementType $type): static
+    {
+        if (is_null($type)) {
+            throw new InvalidArgumentException('non-nullable type cannot be null');
+        }
+        $this->container['type'] = $type;
 
         return $this;
     }

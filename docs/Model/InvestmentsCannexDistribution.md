@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **string** |  | [optional]
-**frequency** | **string** |  | [optional]
-**paymentPeriod** | **string** |  | [optional]
+**type** | **string** |  |
+**frequency** | **string** |  |
+**paymentPeriod** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

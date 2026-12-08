@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **databaseName** | **string** | Database name |
 **displayName** | **string** | Display name |
 **profileName** | **string** | Profile name |
-**state** | [**\Equisoft\SDK\EquisoftConnect\Model\DatabaseState**](DatabaseState.md) |  |
+**state** | [**\Equisoft\SDK\EquisoftConnect\Model\DatabaseState**](DatabaseState.md) | Database state |
 **datagatewayEnabled** | **bool** | Is Datagateway Enabled |
 **isMultiUser** | **bool** | Is Multi User |
 **equisoftPlanEnabled** | **bool** | Is Equisoft Plan Enabled | [optional]

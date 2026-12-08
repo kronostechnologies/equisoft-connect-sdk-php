@@ -275,10 +275,10 @@ class MovementClientBaseUsingFileMovementPayload extends MovementMovementPayload
         parent::__construct($data);
 
         $this->setIfExists('date', $data ?? [], null);
-        $this->setIfExists('sourceDatabase', $data ?? [], null);
-        $this->setIfExists('sourceUser', $data ?? [], null);
-        $this->setIfExists('destinationDatabase', $data ?? [], null);
-        $this->setIfExists('destinationUser', $data ?? [], null);
+        $this->setIfExists('sourceDatabase', $data ?? [], '');
+        $this->setIfExists('sourceUser', $data ?? [], '');
+        $this->setIfExists('destinationDatabase', $data ?? [], '');
+        $this->setIfExists('destinationUser', $data ?? [], '');
         $this->setIfExists('capsilFile', $data ?? [], null);
         $this->setIfExists('univerisFile', $data ?? [], null);
         $this->setIfExists('dataphileFile', $data ?? [], null);

@@ -277,7 +277,7 @@ class KronosFieldValuesValue implements ModelInterface, ArrayAccess, JsonSeriali
         $this->setIfExists('systemName', $data ?? [], null);
         $this->setIfExists('frenchLabel', $data ?? [], null);
         $this->setIfExists('englishLabel', $data ?? [], null);
-        $this->setIfExists('subValues', $data ?? [], null);
+        $this->setIfExists('subValues', $data ?? [], [[]]);
     }
 
     /**

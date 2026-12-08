@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **subject** | **string** | Subject/Title of the Event. |
-**start** | [**\Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime**](DateOrDateTime.md) |  |
-**end** | [**\Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime**](DateOrDateTime.md) |  | [optional]
+**start** | [**\Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime**](DateOrDateTime.md) | Start date or datetime. |
+**end** | [**\Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime**](DateOrDateTime.md) | End date or datetime. | [optional]
 **allDay** | **bool** | Indicate if the event is an all-day event or a timed event. |
 **initialDate** | **string** | Date the Event was initially scheduled. As defined by full-date - RFC3339. | [optional]
 **description** | **string** | Public description of the Event. | [optional]

@@ -61,7 +61,7 @@ class GatewaysFullfinanceScrapeJob implements ModelInterface, ArrayAccess, JsonS
         'id' => 'string',
         'completionDate' => '\DateTime',
         'creationDate' => '\DateTime',
-        'status' => 'mixed'
+        'status' => '\Equisoft\SDK\EquisoftConnect\Model\ScrapeJobStatus'
     ];
 
     /**
@@ -85,7 +85,7 @@ class GatewaysFullfinanceScrapeJob implements ModelInterface, ArrayAccess, JsonS
         'id' => false,
         'completionDate' => true,
         'creationDate' => false,
-        'status' => true
+        'status' => false
     ];
 
     /**
@@ -408,9 +408,9 @@ class GatewaysFullfinanceScrapeJob implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets status
      *
-     * @return mixed|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\ScrapeJobStatus
      */
-    public function getStatus(): mixed
+    public function getStatus(): \Equisoft\SDK\EquisoftConnect\Model\ScrapeJobStatus
     {
         return $this->container['status'];
     }
@@ -418,21 +418,14 @@ class GatewaysFullfinanceScrapeJob implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets status
      *
-     * @param mixed|null $status status
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ScrapeJobStatus $status status
      *
      * @return $this
      */
-    public function setStatus(mixed $status): static
+    public function setStatus(\Equisoft\SDK\EquisoftConnect\Model\ScrapeJobStatus $status): static
     {
         if (is_null($status)) {
-            array_push($this->openAPINullablesSetToNull, 'status');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('status', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new InvalidArgumentException('non-nullable status cannot be null');
         }
         $this->container['status'] = $status;
 

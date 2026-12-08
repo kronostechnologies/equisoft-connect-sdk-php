@@ -322,11 +322,11 @@ class OpportunityCreateOpportunityPayload implements ModelInterface, ArrayAccess
         $this->setIfExists('expectedValue', $data ?? [], null);
         $this->setIfExists('expectedIncome', $data ?? [], null);
         $this->setIfExists('expectedClosingDate', $data ?? [], null);
-        $this->setIfExists('probability', $data ?? [], null);
+        $this->setIfExists('probability', $data ?? [], 0);
         $this->setIfExists('sourceId', $data ?? [], null);
         $this->setIfExists('categoryId', $data ?? [], null);
         $this->setIfExists('subCategoryId', $data ?? [], null);
-        $this->setIfExists('notes', $data ?? [], null);
+        $this->setIfExists('notes', $data ?? [], '');
     }
 
     /**

@@ -590,7 +590,7 @@ class MovementClientBaseUsingFileMovement extends MovementMovement
     /**
      * Sets addedBy
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser|null $addedBy addedBy
+     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser|null $addedBy Added by.
      *
      * @return $this
      */
@@ -658,7 +658,7 @@ class MovementClientBaseUsingFileMovement extends MovementMovement
     /**
      * Sets cancelledBy
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser|null $cancelledBy cancelledBy
+     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser|null $cancelledBy Cancelled by.
      *
      * @return $this
      */
@@ -692,7 +692,7 @@ class MovementClientBaseUsingFileMovement extends MovementMovement
     /**
      * Sets sourceDatabase
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementDatabase $sourceDatabase sourceDatabase
+     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementDatabase $sourceDatabase Source database.
      *
      * @return $this
      */
@@ -719,7 +719,7 @@ class MovementClientBaseUsingFileMovement extends MovementMovement
     /**
      * Sets sourceUser
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser $sourceUser sourceUser
+     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser $sourceUser Source user.
      *
      * @return $this
      */
@@ -746,7 +746,7 @@ class MovementClientBaseUsingFileMovement extends MovementMovement
     /**
      * Sets destinationDatabase
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementDatabase $destinationDatabase destinationDatabase
+     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementDatabase $destinationDatabase Destination database.
      *
      * @return $this
      */
@@ -773,7 +773,7 @@ class MovementClientBaseUsingFileMovement extends MovementMovement
     /**
      * Sets destinationUser
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser $destinationUser destinationUser
+     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser $destinationUser Destination user.
      *
      * @return $this
      */

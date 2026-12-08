@@ -242,7 +242,7 @@ class EventsPutEventLinkDocumentsPayload implements ModelInterface, ArrayAccess,
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('documentIds', $data ?? [], null);
+        $this->setIfExists('documentIds', $data ?? [], [[]]);
     }
 
     /**

@@ -279,9 +279,9 @@ class LegacyParametersParametersGet implements ModelInterface, ArrayAccess, Json
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('stat', $data ?? [], null);
-        $this->setIfExists('errorCode', $data ?? [], null);
-        $this->setIfExists('errorMsg', $data ?? [], null);
+        $this->setIfExists('stat', $data ?? [], '');
+        $this->setIfExists('errorCode', $data ?? [], '');
+        $this->setIfExists('errorMsg', $data ?? [], '');
         $this->setIfExists('nameL1', $data ?? [], null);
         $this->setIfExists('nameL2', $data ?? [], null);
         $this->setIfExists('website', $data ?? [], null);

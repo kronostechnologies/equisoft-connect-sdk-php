@@ -389,7 +389,7 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
         $this->setIfExists('minimumRRSPInitialAmount', $data ?? [], null);
         $this->setIfExists('minimumRRSPSubsequentAmount', $data ?? [], null);
         $this->setIfExists('distributionPayout', $data ?? [], null);
-        $this->setIfExists('distributions', $data ?? [], null);
+        $this->setIfExists('distributions', $data ?? [], [[]]);
     }
 
     /**
@@ -419,6 +419,69 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     {
         $invalidProperties = [];
 
+        if ($this->container['currency'] === null) {
+            $invalidProperties[] = "'currency' can't be null";
+        }
+        if ($this->container['loadType'] === null) {
+            $invalidProperties[] = "'loadType' can't be null";
+        }
+        if ($this->container['rrspRrifEligible'] === null) {
+            $invalidProperties[] = "'rrspRrifEligible' can't be null";
+        }
+        if ($this->container['priceType'] === null) {
+            $invalidProperties[] = "'priceType' can't be null";
+        }
+        if ($this->container['portfolioFund'] === null) {
+            $invalidProperties[] = "'portfolioFund' can't be null";
+        }
+        if ($this->container['restrictedSale'] === null) {
+            $invalidProperties[] = "'restrictedSale' can't be null";
+        }
+        if ($this->container['valuationFrequency'] === null) {
+            $invalidProperties[] = "'valuationFrequency' can't be null";
+        }
+        if ($this->container['valuationDay'] === null) {
+            $invalidProperties[] = "'valuationDay' can't be null";
+        }
+        if ($this->container['loadsDifferInPrice'] === null) {
+            $invalidProperties[] = "'loadsDifferInPrice' can't be null";
+        }
+        if ($this->container['netFees'] === null) {
+            $invalidProperties[] = "'netFees' can't be null";
+        }
+        if ($this->container['regionsAvailableForSale'] === null) {
+            $invalidProperties[] = "'regionsAvailableForSale' can't be null";
+        }
+        if ($this->container['dscLoadType'] === null) {
+            $invalidProperties[] = "'dscLoadType' can't be null";
+        }
+        if ($this->container['accrualsAccumulation'] === null) {
+            $invalidProperties[] = "'accrualsAccumulation' can't be null";
+        }
+        if ($this->container['fiscalYearEnd'] === null) {
+            $invalidProperties[] = "'fiscalYearEnd' can't be null";
+        }
+        if ($this->container['fiscalYearEndPeriod'] === null) {
+            $invalidProperties[] = "'fiscalYearEndPeriod' can't be null";
+        }
+        if ($this->container['totalAssetsType'] === null) {
+            $invalidProperties[] = "'totalAssetsType' can't be null";
+        }
+        if ($this->container['minimumInitialAmount'] === null) {
+            $invalidProperties[] = "'minimumInitialAmount' can't be null";
+        }
+        if ($this->container['minimumSubsequentAmount'] === null) {
+            $invalidProperties[] = "'minimumSubsequentAmount' can't be null";
+        }
+        if ($this->container['minimumRRSPInitialAmount'] === null) {
+            $invalidProperties[] = "'minimumRRSPInitialAmount' can't be null";
+        }
+        if ($this->container['minimumRRSPSubsequentAmount'] === null) {
+            $invalidProperties[] = "'minimumRRSPSubsequentAmount' can't be null";
+        }
+        if ($this->container['distributionPayout'] === null) {
+            $invalidProperties[] = "'distributionPayout' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -437,9 +500,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets currency
      *
-     * @return string|null
+     * @return string
      */
-    public function getCurrency(): ?string
+    public function getCurrency(): string
     {
         return $this->container['currency'];
     }
@@ -447,11 +510,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets currency
      *
-     * @param string|null $currency currency
+     * @param string $currency currency
      *
      * @return $this
      */
-    public function setCurrency(?string $currency): static
+    public function setCurrency(string $currency): static
     {
         if (is_null($currency)) {
             throw new InvalidArgumentException('non-nullable currency cannot be null');
@@ -464,9 +527,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets loadType
      *
-     * @return string|null
+     * @return string
      */
-    public function getLoadType(): ?string
+    public function getLoadType(): string
     {
         return $this->container['loadType'];
     }
@@ -474,11 +537,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets loadType
      *
-     * @param string|null $loadType loadType
+     * @param string $loadType loadType
      *
      * @return $this
      */
-    public function setLoadType(?string $loadType): static
+    public function setLoadType(string $loadType): static
     {
         if (is_null($loadType)) {
             throw new InvalidArgumentException('non-nullable loadType cannot be null');
@@ -491,9 +554,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets rrspRrifEligible
      *
-     * @return string|null
+     * @return string
      */
-    public function getRrspRrifEligible(): ?string
+    public function getRrspRrifEligible(): string
     {
         return $this->container['rrspRrifEligible'];
     }
@@ -501,11 +564,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets rrspRrifEligible
      *
-     * @param string|null $rrspRrifEligible rrspRrifEligible
+     * @param string $rrspRrifEligible rrspRrifEligible
      *
      * @return $this
      */
-    public function setRrspRrifEligible(?string $rrspRrifEligible): static
+    public function setRrspRrifEligible(string $rrspRrifEligible): static
     {
         if (is_null($rrspRrifEligible)) {
             throw new InvalidArgumentException('non-nullable rrspRrifEligible cannot be null');
@@ -518,9 +581,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets priceType
      *
-     * @return string|null
+     * @return string
      */
-    public function getPriceType(): ?string
+    public function getPriceType(): string
     {
         return $this->container['priceType'];
     }
@@ -528,11 +591,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets priceType
      *
-     * @param string|null $priceType priceType
+     * @param string $priceType priceType
      *
      * @return $this
      */
-    public function setPriceType(?string $priceType): static
+    public function setPriceType(string $priceType): static
     {
         if (is_null($priceType)) {
             throw new InvalidArgumentException('non-nullable priceType cannot be null');
@@ -545,9 +608,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets portfolioFund
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getPortfolioFund(): ?bool
+    public function getPortfolioFund(): bool
     {
         return $this->container['portfolioFund'];
     }
@@ -555,11 +618,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets portfolioFund
      *
-     * @param bool|null $portfolioFund portfolioFund
+     * @param bool $portfolioFund portfolioFund
      *
      * @return $this
      */
-    public function setPortfolioFund(?bool $portfolioFund): static
+    public function setPortfolioFund(bool $portfolioFund): static
     {
         if (is_null($portfolioFund)) {
             throw new InvalidArgumentException('non-nullable portfolioFund cannot be null');
@@ -572,9 +635,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets restrictedSale
      *
-     * @return string|null
+     * @return string
      */
-    public function getRestrictedSale(): ?string
+    public function getRestrictedSale(): string
     {
         return $this->container['restrictedSale'];
     }
@@ -582,11 +645,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets restrictedSale
      *
-     * @param string|null $restrictedSale restrictedSale
+     * @param string $restrictedSale restrictedSale
      *
      * @return $this
      */
-    public function setRestrictedSale(?string $restrictedSale): static
+    public function setRestrictedSale(string $restrictedSale): static
     {
         if (is_null($restrictedSale)) {
             throw new InvalidArgumentException('non-nullable restrictedSale cannot be null');
@@ -599,9 +662,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets valuationFrequency
      *
-     * @return string|null
+     * @return string
      */
-    public function getValuationFrequency(): ?string
+    public function getValuationFrequency(): string
     {
         return $this->container['valuationFrequency'];
     }
@@ -609,11 +672,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets valuationFrequency
      *
-     * @param string|null $valuationFrequency valuationFrequency
+     * @param string $valuationFrequency valuationFrequency
      *
      * @return $this
      */
-    public function setValuationFrequency(?string $valuationFrequency): static
+    public function setValuationFrequency(string $valuationFrequency): static
     {
         if (is_null($valuationFrequency)) {
             throw new InvalidArgumentException('non-nullable valuationFrequency cannot be null');
@@ -626,9 +689,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets valuationDay
      *
-     * @return string|null
+     * @return string
      */
-    public function getValuationDay(): ?string
+    public function getValuationDay(): string
     {
         return $this->container['valuationDay'];
     }
@@ -636,11 +699,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets valuationDay
      *
-     * @param string|null $valuationDay valuationDay
+     * @param string $valuationDay valuationDay
      *
      * @return $this
      */
-    public function setValuationDay(?string $valuationDay): static
+    public function setValuationDay(string $valuationDay): static
     {
         if (is_null($valuationDay)) {
             throw new InvalidArgumentException('non-nullable valuationDay cannot be null');
@@ -653,9 +716,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets loadsDifferInPrice
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getLoadsDifferInPrice(): ?bool
+    public function getLoadsDifferInPrice(): bool
     {
         return $this->container['loadsDifferInPrice'];
     }
@@ -663,11 +726,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets loadsDifferInPrice
      *
-     * @param bool|null $loadsDifferInPrice loadsDifferInPrice
+     * @param bool $loadsDifferInPrice loadsDifferInPrice
      *
      * @return $this
      */
-    public function setLoadsDifferInPrice(?bool $loadsDifferInPrice): static
+    public function setLoadsDifferInPrice(bool $loadsDifferInPrice): static
     {
         if (is_null($loadsDifferInPrice)) {
             throw new InvalidArgumentException('non-nullable loadsDifferInPrice cannot be null');
@@ -680,9 +743,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets netFees
      *
-     * @return string|null
+     * @return string
      */
-    public function getNetFees(): ?string
+    public function getNetFees(): string
     {
         return $this->container['netFees'];
     }
@@ -690,11 +753,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets netFees
      *
-     * @param string|null $netFees netFees
+     * @param string $netFees netFees
      *
      * @return $this
      */
-    public function setNetFees(?string $netFees): static
+    public function setNetFees(string $netFees): static
     {
         if (is_null($netFees)) {
             throw new InvalidArgumentException('non-nullable netFees cannot be null');
@@ -707,9 +770,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets regionsAvailableForSale
      *
-     * @return string|null
+     * @return string
      */
-    public function getRegionsAvailableForSale(): ?string
+    public function getRegionsAvailableForSale(): string
     {
         return $this->container['regionsAvailableForSale'];
     }
@@ -717,11 +780,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets regionsAvailableForSale
      *
-     * @param string|null $regionsAvailableForSale regionsAvailableForSale
+     * @param string $regionsAvailableForSale regionsAvailableForSale
      *
      * @return $this
      */
-    public function setRegionsAvailableForSale(?string $regionsAvailableForSale): static
+    public function setRegionsAvailableForSale(string $regionsAvailableForSale): static
     {
         if (is_null($regionsAvailableForSale)) {
             throw new InvalidArgumentException('non-nullable regionsAvailableForSale cannot be null');
@@ -734,9 +797,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets dscLoadType
      *
-     * @return string|null
+     * @return string
      */
-    public function getDscLoadType(): ?string
+    public function getDscLoadType(): string
     {
         return $this->container['dscLoadType'];
     }
@@ -744,11 +807,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets dscLoadType
      *
-     * @param string|null $dscLoadType dscLoadType
+     * @param string $dscLoadType dscLoadType
      *
      * @return $this
      */
-    public function setDscLoadType(?string $dscLoadType): static
+    public function setDscLoadType(string $dscLoadType): static
     {
         if (is_null($dscLoadType)) {
             throw new InvalidArgumentException('non-nullable dscLoadType cannot be null');
@@ -761,9 +824,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets accrualsAccumulation
      *
-     * @return string|null
+     * @return string
      */
-    public function getAccrualsAccumulation(): ?string
+    public function getAccrualsAccumulation(): string
     {
         return $this->container['accrualsAccumulation'];
     }
@@ -771,11 +834,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets accrualsAccumulation
      *
-     * @param string|null $accrualsAccumulation accrualsAccumulation
+     * @param string $accrualsAccumulation accrualsAccumulation
      *
      * @return $this
      */
-    public function setAccrualsAccumulation(?string $accrualsAccumulation): static
+    public function setAccrualsAccumulation(string $accrualsAccumulation): static
     {
         if (is_null($accrualsAccumulation)) {
             throw new InvalidArgumentException('non-nullable accrualsAccumulation cannot be null');
@@ -788,9 +851,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets fiscalYearEnd
      *
-     * @return string|null
+     * @return string
      */
-    public function getFiscalYearEnd(): ?string
+    public function getFiscalYearEnd(): string
     {
         return $this->container['fiscalYearEnd'];
     }
@@ -798,11 +861,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets fiscalYearEnd
      *
-     * @param string|null $fiscalYearEnd fiscalYearEnd
+     * @param string $fiscalYearEnd fiscalYearEnd
      *
      * @return $this
      */
-    public function setFiscalYearEnd(?string $fiscalYearEnd): static
+    public function setFiscalYearEnd(string $fiscalYearEnd): static
     {
         if (is_null($fiscalYearEnd)) {
             throw new InvalidArgumentException('non-nullable fiscalYearEnd cannot be null');
@@ -815,9 +878,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets fiscalYearEndPeriod
      *
-     * @return string|null
+     * @return string
      */
-    public function getFiscalYearEndPeriod(): ?string
+    public function getFiscalYearEndPeriod(): string
     {
         return $this->container['fiscalYearEndPeriod'];
     }
@@ -825,11 +888,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets fiscalYearEndPeriod
      *
-     * @param string|null $fiscalYearEndPeriod fiscalYearEndPeriod
+     * @param string $fiscalYearEndPeriod fiscalYearEndPeriod
      *
      * @return $this
      */
-    public function setFiscalYearEndPeriod(?string $fiscalYearEndPeriod): static
+    public function setFiscalYearEndPeriod(string $fiscalYearEndPeriod): static
     {
         if (is_null($fiscalYearEndPeriod)) {
             throw new InvalidArgumentException('non-nullable fiscalYearEndPeriod cannot be null');
@@ -842,9 +905,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets totalAssetsType
      *
-     * @return string|null
+     * @return string
      */
-    public function getTotalAssetsType(): ?string
+    public function getTotalAssetsType(): string
     {
         return $this->container['totalAssetsType'];
     }
@@ -852,11 +915,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets totalAssetsType
      *
-     * @param string|null $totalAssetsType totalAssetsType
+     * @param string $totalAssetsType totalAssetsType
      *
      * @return $this
      */
-    public function setTotalAssetsType(?string $totalAssetsType): static
+    public function setTotalAssetsType(string $totalAssetsType): static
     {
         if (is_null($totalAssetsType)) {
             throw new InvalidArgumentException('non-nullable totalAssetsType cannot be null');
@@ -869,9 +932,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets minimumInitialAmount
      *
-     * @return int|null
+     * @return int
      */
-    public function getMinimumInitialAmount(): ?int
+    public function getMinimumInitialAmount(): int
     {
         return $this->container['minimumInitialAmount'];
     }
@@ -879,11 +942,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets minimumInitialAmount
      *
-     * @param int|null $minimumInitialAmount minimumInitialAmount
+     * @param int $minimumInitialAmount minimumInitialAmount
      *
      * @return $this
      */
-    public function setMinimumInitialAmount(?int $minimumInitialAmount): static
+    public function setMinimumInitialAmount(int $minimumInitialAmount): static
     {
         if (is_null($minimumInitialAmount)) {
             throw new InvalidArgumentException('non-nullable minimumInitialAmount cannot be null');
@@ -896,9 +959,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets minimumSubsequentAmount
      *
-     * @return int|null
+     * @return int
      */
-    public function getMinimumSubsequentAmount(): ?int
+    public function getMinimumSubsequentAmount(): int
     {
         return $this->container['minimumSubsequentAmount'];
     }
@@ -906,11 +969,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets minimumSubsequentAmount
      *
-     * @param int|null $minimumSubsequentAmount minimumSubsequentAmount
+     * @param int $minimumSubsequentAmount minimumSubsequentAmount
      *
      * @return $this
      */
-    public function setMinimumSubsequentAmount(?int $minimumSubsequentAmount): static
+    public function setMinimumSubsequentAmount(int $minimumSubsequentAmount): static
     {
         if (is_null($minimumSubsequentAmount)) {
             throw new InvalidArgumentException('non-nullable minimumSubsequentAmount cannot be null');
@@ -923,9 +986,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets minimumRRSPInitialAmount
      *
-     * @return int|null
+     * @return int
      */
-    public function getMinimumRRSPInitialAmount(): ?int
+    public function getMinimumRRSPInitialAmount(): int
     {
         return $this->container['minimumRRSPInitialAmount'];
     }
@@ -933,11 +996,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets minimumRRSPInitialAmount
      *
-     * @param int|null $minimumRRSPInitialAmount minimumRRSPInitialAmount
+     * @param int $minimumRRSPInitialAmount minimumRRSPInitialAmount
      *
      * @return $this
      */
-    public function setMinimumRRSPInitialAmount(?int $minimumRRSPInitialAmount): static
+    public function setMinimumRRSPInitialAmount(int $minimumRRSPInitialAmount): static
     {
         if (is_null($minimumRRSPInitialAmount)) {
             throw new InvalidArgumentException('non-nullable minimumRRSPInitialAmount cannot be null');
@@ -950,9 +1013,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets minimumRRSPSubsequentAmount
      *
-     * @return int|null
+     * @return int
      */
-    public function getMinimumRRSPSubsequentAmount(): ?int
+    public function getMinimumRRSPSubsequentAmount(): int
     {
         return $this->container['minimumRRSPSubsequentAmount'];
     }
@@ -960,11 +1023,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets minimumRRSPSubsequentAmount
      *
-     * @param int|null $minimumRRSPSubsequentAmount minimumRRSPSubsequentAmount
+     * @param int $minimumRRSPSubsequentAmount minimumRRSPSubsequentAmount
      *
      * @return $this
      */
-    public function setMinimumRRSPSubsequentAmount(?int $minimumRRSPSubsequentAmount): static
+    public function setMinimumRRSPSubsequentAmount(int $minimumRRSPSubsequentAmount): static
     {
         if (is_null($minimumRRSPSubsequentAmount)) {
             throw new InvalidArgumentException('non-nullable minimumRRSPSubsequentAmount cannot be null');
@@ -977,9 +1040,9 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets distributionPayout
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getDistributionPayout(): ?bool
+    public function getDistributionPayout(): bool
     {
         return $this->container['distributionPayout'];
     }
@@ -987,11 +1050,11 @@ class InvestmentsCannexInformation implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets distributionPayout
      *
-     * @param bool|null $distributionPayout distributionPayout
+     * @param bool $distributionPayout distributionPayout
      *
      * @return $this
      */
-    public function setDistributionPayout(?bool $distributionPayout): static
+    public function setDistributionPayout(bool $distributionPayout): static
     {
         if (is_null($distributionPayout)) {
             throw new InvalidArgumentException('non-nullable distributionPayout cannot be null');

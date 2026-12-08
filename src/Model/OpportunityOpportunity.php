@@ -1108,7 +1108,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets source
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $source source
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $source Source.
      *
      * @return $this
      */
@@ -1142,7 +1142,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets status
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $status status
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $status Status.
      *
      * @return $this
      */
@@ -1176,7 +1176,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets step
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $step step
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $step Step.
      *
      * @return $this
      */
@@ -1210,7 +1210,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets reason
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $reason reason
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $reason Reason.
      *
      * @return $this
      */
@@ -1244,7 +1244,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets category
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $category category
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $category Category.
      *
      * @return $this
      */
@@ -1278,7 +1278,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets subcategory
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $subcategory subcategory
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $subcategory Subcategory.
      *
      * @return $this
      */
@@ -1312,7 +1312,7 @@ class OpportunityOpportunity implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets closingNotQualifiedReason
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $closingNotQualifiedReason closingNotQualifiedReason
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueValueSummary|null $closingNotQualifiedReason Closing Not Qualified Reason.
      *
      * @return $this
      */

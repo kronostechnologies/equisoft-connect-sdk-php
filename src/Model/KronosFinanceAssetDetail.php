@@ -261,9 +261,9 @@ class KronosFinanceAssetDetail implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('stat', $data ?? [], null);
-        $this->setIfExists('errorCode', $data ?? [], null);
-        $this->setIfExists('errorMsg', $data ?? [], null);
+        $this->setIfExists('stat', $data ?? [], '');
+        $this->setIfExists('errorCode', $data ?? [], '');
+        $this->setIfExists('errorMsg', $data ?? [], '');
         $this->setIfExists('asset', $data ?? [], null);
     }
 
@@ -403,7 +403,7 @@ class KronosFinanceAssetDetail implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets asset
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAsset|null $asset asset
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAsset|null $asset Details of the asset.
      *
      * @return $this
      */

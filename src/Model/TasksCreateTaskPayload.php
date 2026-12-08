@@ -318,7 +318,7 @@ class TasksCreateTaskPayload implements ModelInterface, ArrayAccess, JsonSeriali
         $this->setIfExists('priority', $data ?? [], null);
         $this->setIfExists('visibility', $data ?? [], null);
         $this->setIfExists('contactIds', $data ?? [], null);
-        $this->setIfExists('ownerIds', $data ?? [], null);
+        $this->setIfExists('ownerIds', $data ?? [], [[]]);
         $this->setIfExists('isCompleted', $data ?? [], null);
     }
 

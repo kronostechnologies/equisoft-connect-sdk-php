@@ -10,7 +10,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**getExecutedMovementEntityUuids()**](MovementApi.md#getExecutedMovementEntityUuids) | **GET** /crm/api/v1/movements/executed/{executedMovementId}/entityUuids | Get the list of source UUIDs for entities of a given type in an executed movement |
 | [**getExecutedMovementIdMapping()**](MovementApi.md#getExecutedMovementIdMapping) | **POST** /crm/api/v1/movements/executed/{executedMovementId}/idMapping | Get the mappings for id and uuid between the source and destination databases, for a given entity type |
 | [**getExecutedMovementInfo()**](MovementApi.md#getExecutedMovementInfo) | **GET** /crm/api/v1/movements/executed/{executedMovementId}/info | Get basic information about an executed movement |
-| [**getMovementStatistic()**](MovementApi.md#getMovementStatistic) | **GET** /crm/api/v1/movements/statistic | Get movement statistic |
+| [**getMovementStatistic()**](MovementApi.md#getMovementStatistic) | **POST** /crm/api/v1/movements/statistic | Get movement statistic |
 | [**listMovements()**](MovementApi.md#listMovements) | **GET** /crm/api/v1/movements | List all movements |
 
 

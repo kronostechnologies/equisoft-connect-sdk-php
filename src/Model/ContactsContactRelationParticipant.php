@@ -280,10 +280,10 @@ class ContactsContactRelationParticipant implements ModelInterface, ArrayAccess,
     {
         $this->setIfExists('uuid', $data ?? [], null);
         $this->setIfExists('linkRole', $data ?? [], null);
-        $this->setIfExists('displayName', $data ?? [], null);
-        $this->setIfExists('firstName', $data ?? [], null);
-        $this->setIfExists('lastName', $data ?? [], null);
-        $this->setIfExists('gender', $data ?? [], null);
+        $this->setIfExists('displayName', $data ?? [], '');
+        $this->setIfExists('firstName', $data ?? [], '');
+        $this->setIfExists('lastName', $data ?? [], '');
+        $this->setIfExists('gender', $data ?? [], '');
         $this->setIfExists('birthDate', $data ?? [], null);
     }
 
@@ -314,6 +314,9 @@ class ContactsContactRelationParticipant implements ModelInterface, ArrayAccess,
     {
         $invalidProperties = [];
 
+        if ($this->container['uuid'] === null) {
+            $invalidProperties[] = "'uuid' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -332,9 +335,9 @@ class ContactsContactRelationParticipant implements ModelInterface, ArrayAccess,
     /**
      * Gets uuid
      *
-     * @return string|null
+     * @return string
      */
-    public function getUuid(): ?string
+    public function getUuid(): string
     {
         return $this->container['uuid'];
     }
@@ -342,11 +345,11 @@ class ContactsContactRelationParticipant implements ModelInterface, ArrayAccess,
     /**
      * Sets uuid
      *
-     * @param string|null $uuid uuid
+     * @param string $uuid uuid
      *
      * @return $this
      */
-    public function setUuid(?string $uuid): static
+    public function setUuid(string $uuid): static
     {
         if (is_null($uuid)) {
             throw new InvalidArgumentException('non-nullable uuid cannot be null');

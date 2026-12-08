@@ -465,7 +465,7 @@ class CalendarsCalendar implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets accessRights
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\AccessRights $accessRights accessRights
+     * @param \Equisoft\SDK\EquisoftConnect\Model\AccessRights $accessRights List of access granted to the current user for a given record. Read access is implicit.
      *
      * @return $this
      */

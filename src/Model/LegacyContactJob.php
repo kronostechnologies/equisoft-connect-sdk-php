@@ -348,7 +348,7 @@ class LegacyContactJob implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets dateStart
      *
-     * @param mixed|null $dateStart Start date of the job.
+     * @param mixed|null $dateStart dateStart
      *
      * @return $this
      */

@@ -248,7 +248,7 @@ class MovementValidationError implements ModelInterface, ArrayAccess, JsonSerial
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('message', $data ?? [], '');
         $this->setIfExists('context', $data ?? [], null);
     }
 

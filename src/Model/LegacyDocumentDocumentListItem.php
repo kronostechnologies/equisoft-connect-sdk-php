@@ -301,7 +301,7 @@ class LegacyDocumentDocumentListItem implements ModelInterface, ArrayAccess, Jso
         $this->setIfExists('subType', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('externalKey', $data ?? [], null);
-        $this->setIfExists('files', $data ?? [], null);
+        $this->setIfExists('files', $data ?? [], [[]]);
         $this->setIfExists('createdBy', $data ?? [], null);
         $this->setIfExists('createdOn', $data ?? [], null);
         $this->setIfExists('modifiedBy', $data ?? [], null);

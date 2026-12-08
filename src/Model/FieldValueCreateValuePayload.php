@@ -276,8 +276,8 @@ class FieldValueCreateValuePayload implements ModelInterface, ArrayAccess, JsonS
         $this->setIfExists('code', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
-        $this->setIfExists('isLocked', $data ?? [], null);
-        $this->setIfExists('isPrivate', $data ?? [], null);
+        $this->setIfExists('isLocked', $data ?? [], false);
+        $this->setIfExists('isPrivate', $data ?? [], false);
     }
 
     /**

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**nameLine1** | **string** | Organization&#39;s name line one |
+**nameLine1** | **string** | Organization&#39;s name line one | [default to '']
 **nameLine2** | **string** | Organization&#39;s name line two | [optional]
-**abbreviation** | **string** | Organization&#39;s name abbreviated |
+**abbreviation** | **string** | Organization&#39;s name abbreviated | [default to '']
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

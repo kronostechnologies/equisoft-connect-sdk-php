@@ -242,7 +242,7 @@ class MovementListMovementResponse implements ModelInterface, ArrayAccess, JsonS
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('items', $data ?? [], null);
+        $this->setIfExists('items', $data ?? [], [[]]);
     }
 
     /**

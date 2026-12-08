@@ -286,6 +286,15 @@ class InvestmentsOwnerContact implements ModelInterface, ArrayAccess, JsonSerial
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['uuid'] === null) {
+            $invalidProperties[] = "'uuid' can't be null";
+        }
+        if ($this->container['displayName'] === null) {
+            $invalidProperties[] = "'displayName' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -304,9 +313,9 @@ class InvestmentsOwnerContact implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -314,11 +323,11 @@ class InvestmentsOwnerContact implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -331,9 +340,9 @@ class InvestmentsOwnerContact implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets uuid
      *
-     * @return string|null
+     * @return string
      */
-    public function getUuid(): ?string
+    public function getUuid(): string
     {
         return $this->container['uuid'];
     }
@@ -341,11 +350,11 @@ class InvestmentsOwnerContact implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets uuid
      *
-     * @param string|null $uuid uuid
+     * @param string $uuid uuid
      *
      * @return $this
      */
-    public function setUuid(?string $uuid): static
+    public function setUuid(string $uuid): static
     {
         if (is_null($uuid)) {
             throw new InvalidArgumentException('non-nullable uuid cannot be null');
@@ -358,9 +367,9 @@ class InvestmentsOwnerContact implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets displayName
      *
-     * @return string|null
+     * @return string
      */
-    public function getDisplayName(): ?string
+    public function getDisplayName(): string
     {
         return $this->container['displayName'];
     }
@@ -368,11 +377,11 @@ class InvestmentsOwnerContact implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets displayName
      *
-     * @param string|null $displayName displayName
+     * @param string $displayName displayName
      *
      * @return $this
      */
-    public function setDisplayName(?string $displayName): static
+    public function setDisplayName(string $displayName): static
     {
         if (is_null($displayName)) {
             throw new InvalidArgumentException('non-nullable displayName cannot be null');

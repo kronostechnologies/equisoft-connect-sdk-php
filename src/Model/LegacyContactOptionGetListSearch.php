@@ -254,9 +254,9 @@ class LegacyContactOptionGetListSearch implements ModelInterface, ArrayAccess, J
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('name', $data ?? [], null);
-        $this->setIfExists('phone', $data ?? [], null);
-        $this->setIfExists('email', $data ?? [], null);
+        $this->setIfExists('name', $data ?? [], '');
+        $this->setIfExists('phone', $data ?? [], '');
+        $this->setIfExists('email', $data ?? [], '');
     }
 
     /**

@@ -300,6 +300,21 @@ class InvestmentsCannexCompany implements ModelInterface, ArrayAccess, JsonSeria
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['ipno'] === null) {
+            $invalidProperties[] = "'ipno' can't be null";
+        }
+        if ($this->container['companyCode'] === null) {
+            $invalidProperties[] = "'companyCode' can't be null";
+        }
+        if ($this->container['ificMember'] === null) {
+            $invalidProperties[] = "'ificMember' can't be null";
+        }
+        if ($this->container['companyName'] === null) {
+            $invalidProperties[] = "'companyName' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -318,9 +333,9 @@ class InvestmentsCannexCompany implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -328,11 +343,11 @@ class InvestmentsCannexCompany implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -345,9 +360,9 @@ class InvestmentsCannexCompany implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets ipno
      *
-     * @return string|null
+     * @return string
      */
-    public function getIpno(): ?string
+    public function getIpno(): string
     {
         return $this->container['ipno'];
     }
@@ -355,11 +370,11 @@ class InvestmentsCannexCompany implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets ipno
      *
-     * @param string|null $ipno ipno
+     * @param string $ipno ipno
      *
      * @return $this
      */
-    public function setIpno(?string $ipno): static
+    public function setIpno(string $ipno): static
     {
         if (is_null($ipno)) {
             throw new InvalidArgumentException('non-nullable ipno cannot be null');
@@ -372,9 +387,9 @@ class InvestmentsCannexCompany implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets companyCode
      *
-     * @return string|null
+     * @return string
      */
-    public function getCompanyCode(): ?string
+    public function getCompanyCode(): string
     {
         return $this->container['companyCode'];
     }
@@ -382,11 +397,11 @@ class InvestmentsCannexCompany implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets companyCode
      *
-     * @param string|null $companyCode companyCode
+     * @param string $companyCode companyCode
      *
      * @return $this
      */
-    public function setCompanyCode(?string $companyCode): static
+    public function setCompanyCode(string $companyCode): static
     {
         if (is_null($companyCode)) {
             throw new InvalidArgumentException('non-nullable companyCode cannot be null');
@@ -399,9 +414,9 @@ class InvestmentsCannexCompany implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets ificMember
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getIficMember(): ?bool
+    public function getIficMember(): bool
     {
         return $this->container['ificMember'];
     }
@@ -409,11 +424,11 @@ class InvestmentsCannexCompany implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets ificMember
      *
-     * @param bool|null $ificMember ificMember
+     * @param bool $ificMember ificMember
      *
      * @return $this
      */
-    public function setIficMember(?bool $ificMember): static
+    public function setIficMember(bool $ificMember): static
     {
         if (is_null($ificMember)) {
             throw new InvalidArgumentException('non-nullable ificMember cannot be null');
@@ -426,9 +441,9 @@ class InvestmentsCannexCompany implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets companyName
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]
      */
-    public function getCompanyName(): ?array
+    public function getCompanyName(): array
     {
         return $this->container['companyName'];
     }
@@ -436,11 +451,11 @@ class InvestmentsCannexCompany implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets companyName
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null $companyName companyName
+     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[] $companyName companyName
      *
      * @return $this
      */
-    public function setCompanyName(?array $companyName): static
+    public function setCompanyName(array $companyName): static
     {
         if (is_null($companyName)) {
             throw new InvalidArgumentException('non-nullable companyName cannot be null');

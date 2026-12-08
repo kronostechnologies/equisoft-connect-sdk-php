@@ -93,11 +93,11 @@ class GatewaysCredentialsWithSsn implements ModelInterface, ArrayAccess, JsonSer
       */
     protected static array $openAPINullables = [
         'id' => false,
-        'username' => true,
-        'password' => true,
-        'firstName' => true,
-        'lastName' => true,
-        'repcode' => true,
+        'username' => false,
+        'password' => false,
+        'firstName' => false,
+        'lastName' => false,
+        'repcode' => false,
         'isADealerCode' => false,
         'dealerSystemName' => false,
         'ssnList' => false
@@ -296,8 +296,8 @@ class GatewaysCredentialsWithSsn implements ModelInterface, ArrayAccess, JsonSer
         $this->setIfExists('firstName', $data ?? [], null);
         $this->setIfExists('lastName', $data ?? [], null);
         $this->setIfExists('repcode', $data ?? [], null);
-        $this->setIfExists('isADealerCode', $data ?? [], null);
-        $this->setIfExists('dealerSystemName', $data ?? [], null);
+        $this->setIfExists('isADealerCode', $data ?? [], false);
+        $this->setIfExists('dealerSystemName', $data ?? [], '');
         $this->setIfExists('ssnList', $data ?? [], null);
     }
 
@@ -379,9 +379,9 @@ class GatewaysCredentialsWithSsn implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Gets username
      *
-     * @return string|null
+     * @return string
      */
-    public function getUsername(): ?string
+    public function getUsername(): string
     {
         return $this->container['username'];
     }
@@ -389,21 +389,14 @@ class GatewaysCredentialsWithSsn implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets username
      *
-     * @param string|null $username User name
+     * @param string $username User name
      *
      * @return $this
      */
-    public function setUsername(?string $username): static
+    public function setUsername(string $username): static
     {
         if (is_null($username)) {
-            array_push($this->openAPINullablesSetToNull, 'username');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('username', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new InvalidArgumentException('non-nullable username cannot be null');
         }
         $this->container['username'] = $username;
 
@@ -413,9 +406,9 @@ class GatewaysCredentialsWithSsn implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Gets password
      *
-     * @return string|null
+     * @return string
      */
-    public function getPassword(): ?string
+    public function getPassword(): string
     {
         return $this->container['password'];
     }
@@ -423,21 +416,14 @@ class GatewaysCredentialsWithSsn implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets password
      *
-     * @param string|null $password Password
+     * @param string $password Password
      *
      * @return $this
      */
-    public function setPassword(?string $password): static
+    public function setPassword(string $password): static
     {
         if (is_null($password)) {
-            array_push($this->openAPINullablesSetToNull, 'password');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('password', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new InvalidArgumentException('non-nullable password cannot be null');
         }
         $this->container['password'] = $password;
 
@@ -464,14 +450,7 @@ class GatewaysCredentialsWithSsn implements ModelInterface, ArrayAccess, JsonSer
     public function setFirstName(?string $firstName): static
     {
         if (is_null($firstName)) {
-            array_push($this->openAPINullablesSetToNull, 'firstName');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('firstName', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new InvalidArgumentException('non-nullable firstName cannot be null');
         }
         $this->container['firstName'] = $firstName;
 
@@ -498,14 +477,7 @@ class GatewaysCredentialsWithSsn implements ModelInterface, ArrayAccess, JsonSer
     public function setLastName(?string $lastName): static
     {
         if (is_null($lastName)) {
-            array_push($this->openAPINullablesSetToNull, 'lastName');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('lastName', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new InvalidArgumentException('non-nullable lastName cannot be null');
         }
         $this->container['lastName'] = $lastName;
 
@@ -532,14 +504,7 @@ class GatewaysCredentialsWithSsn implements ModelInterface, ArrayAccess, JsonSer
     public function setRepcode(?string $repcode): static
     {
         if (is_null($repcode)) {
-            array_push($this->openAPINullablesSetToNull, 'repcode');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('repcode', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new InvalidArgumentException('non-nullable repcode cannot be null');
         }
         $this->container['repcode'] = $repcode;
 

@@ -242,7 +242,7 @@ class FieldValueLocalizedString implements ModelInterface, ArrayAccess, JsonSeri
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('translations', $data ?? [], null);
+        $this->setIfExists('translations', $data ?? [], [[]]);
     }
 
     /**

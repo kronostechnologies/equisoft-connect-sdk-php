@@ -19,8 +19,8 @@ Name | Type | Description | Notes
 **websites** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsWebSite[]**](ContactsWebSite.md) |  | [optional]
 **links** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactRelation[]**](ContactsContactRelation.md) | Only available for getContact. Will always be empty for listContact | [optional]
 **customFields** | [**array<string,\Equisoft\SDK\EquisoftConnect\Model\ContactsCustomField>**](ContactsCustomField.md) | Custom fields keyed by system name |
-**notes** | **string** |  | [optional]
-**notesAdditionalInformation** | **string** |  | [optional]
+**notes** | **string** |  | [optional] [default to '']
+**notesAdditionalInformation** | **string** |  | [optional] [default to '']
 **creationDate** | **\DateTime** |  | [optional]
 **lastUpdateDate** | **\DateTime** |  | [optional]
 **currentMaritalStatus** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsCivilStatus**](ContactsCivilStatus.md) |  | [optional]

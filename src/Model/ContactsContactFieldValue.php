@@ -262,8 +262,8 @@ class ContactsContactFieldValue implements ModelInterface, ArrayAccess, JsonSeri
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('label', $data ?? [], null);
-        $this->setIfExists('systemName', $data ?? [], null);
-        $this->setIfExists('translations', $data ?? [], null);
+        $this->setIfExists('systemName', $data ?? [], '');
+        $this->setIfExists('translations', $data ?? [], [[]]);
     }
 
     /**
@@ -293,6 +293,12 @@ class ContactsContactFieldValue implements ModelInterface, ArrayAccess, JsonSeri
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['label'] === null) {
+            $invalidProperties[] = "'label' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -311,9 +317,9 @@ class ContactsContactFieldValue implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -321,11 +327,11 @@ class ContactsContactFieldValue implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -338,9 +344,9 @@ class ContactsContactFieldValue implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets label
      *
-     * @return string|null
+     * @return string
      */
-    public function getLabel(): ?string
+    public function getLabel(): string
     {
         return $this->container['label'];
     }
@@ -348,11 +354,11 @@ class ContactsContactFieldValue implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets label
      *
-     * @param string|null $label label
+     * @param string $label label
      *
      * @return $this
      */
-    public function setLabel(?string $label): static
+    public function setLabel(string $label): static
     {
         if (is_null($label)) {
             throw new InvalidArgumentException('non-nullable label cannot be null');

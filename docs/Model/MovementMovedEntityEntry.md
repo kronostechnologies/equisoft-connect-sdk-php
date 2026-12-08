@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **srcUuid** | **string** | Source DB Id | [optional]
-**srcId** | **int** | Source DB UUID | [optional]
+**srcId** | **int** | Source DB UUID |
 **dstUuid** | **string** | Destination DB UUID | [optional]
-**dstId** | **int** | Destination DB Id | [optional]
+**dstId** | **int** | Destination DB Id |
 **movementType** | **string** | Type of movement (move, copy) | [optional]
 **children** | **array<string,\Equisoft\SDK\EquisoftConnect\Model\MovementMovedEntityEntry[]>** | List of entity, indexed by entity type | [optional]
 

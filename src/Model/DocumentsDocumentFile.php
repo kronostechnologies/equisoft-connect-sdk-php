@@ -314,6 +314,18 @@ class DocumentsDocumentFile implements ModelInterface, ArrayAccess, JsonSerializ
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['uuid'] === null) {
+            $invalidProperties[] = "'uuid' can't be null";
+        }
+        if ($this->container['fileName'] === null) {
+            $invalidProperties[] = "'fileName' can't be null";
+        }
+        if ($this->container['size'] === null) {
+            $invalidProperties[] = "'size' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -332,9 +344,9 @@ class DocumentsDocumentFile implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -342,11 +354,11 @@ class DocumentsDocumentFile implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -359,9 +371,9 @@ class DocumentsDocumentFile implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets uuid
      *
-     * @return string|null
+     * @return string
      */
-    public function getUuid(): ?string
+    public function getUuid(): string
     {
         return $this->container['uuid'];
     }
@@ -369,11 +381,11 @@ class DocumentsDocumentFile implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets uuid
      *
-     * @param string|null $uuid uuid
+     * @param string $uuid uuid
      *
      * @return $this
      */
-    public function setUuid(?string $uuid): static
+    public function setUuid(string $uuid): static
     {
         if (is_null($uuid)) {
             throw new InvalidArgumentException('non-nullable uuid cannot be null');
@@ -386,9 +398,9 @@ class DocumentsDocumentFile implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets fileName
      *
-     * @return string|null
+     * @return string
      */
-    public function getFileName(): ?string
+    public function getFileName(): string
     {
         return $this->container['fileName'];
     }
@@ -396,11 +408,11 @@ class DocumentsDocumentFile implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets fileName
      *
-     * @param string|null $fileName fileName
+     * @param string $fileName fileName
      *
      * @return $this
      */
-    public function setFileName(?string $fileName): static
+    public function setFileName(string $fileName): static
     {
         if (is_null($fileName)) {
             throw new InvalidArgumentException('non-nullable fileName cannot be null');
@@ -413,9 +425,9 @@ class DocumentsDocumentFile implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets size
      *
-     * @return int|null
+     * @return int
      */
-    public function getSize(): ?int
+    public function getSize(): int
     {
         return $this->container['size'];
     }
@@ -423,11 +435,11 @@ class DocumentsDocumentFile implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets size
      *
-     * @param int|null $size size
+     * @param int $size size
      *
      * @return $this
      */
-    public function setSize(?int $size): static
+    public function setSize(int $size): static
     {
         if (is_null($size)) {
             throw new InvalidArgumentException('non-nullable size cannot be null');

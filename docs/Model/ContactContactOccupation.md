@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** | Occupation unique identifier | [optional]
-**occupation** | **string** | Occupation description | [optional]
-**employer** | **string** | Employer | [optional]
+**id** | **int** | Occupation unique identifier |
+**occupation** | **string** | Occupation description | [optional] [default to '']
+**employer** | **string** | Employer | [optional] [default to '']
 **startDate** | **\DateTime** | Occupation&#39;s start date | [optional]
 **endDate** | **\DateTime** | Occupation&#39;s end date | [optional]
 **annualIncome** | **float** | Occupation&#39;s annual income | [optional]

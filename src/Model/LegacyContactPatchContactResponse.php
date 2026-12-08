@@ -278,9 +278,9 @@ class LegacyContactPatchContactResponse implements ModelInterface, ArrayAccess, 
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('stat', $data ?? [], null);
-        $this->setIfExists('errorCode', $data ?? [], null);
-        $this->setIfExists('errorMsg', $data ?? [], null);
+        $this->setIfExists('stat', $data ?? [], '');
+        $this->setIfExists('errorCode', $data ?? [], '');
+        $this->setIfExists('errorMsg', $data ?? [], '');
         $this->setIfExists('addresses', $data ?? [], null);
         $this->setIfExists('emails', $data ?? [], null);
         $this->setIfExists('phones', $data ?? [], null);

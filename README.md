@@ -200,7 +200,7 @@ Class | Method | HTTP request | Description
 *MovementApi* | [**getExecutedMovementEntityUuids**](docs/Api/MovementApi.md#getexecutedmovemententityuuids) | **GET** /crm/api/v1/movements/executed/{executedMovementId}/entityUuids | Get the list of source UUIDs for entities of a given type in an executed movement
 *MovementApi* | [**getExecutedMovementIdMapping**](docs/Api/MovementApi.md#getexecutedmovementidmapping) | **POST** /crm/api/v1/movements/executed/{executedMovementId}/idMapping | Get the mappings for id and uuid between the source and destination databases, for a given entity type
 *MovementApi* | [**getExecutedMovementInfo**](docs/Api/MovementApi.md#getexecutedmovementinfo) | **GET** /crm/api/v1/movements/executed/{executedMovementId}/info | Get basic information about an executed movement
-*MovementApi* | [**getMovementStatistic**](docs/Api/MovementApi.md#getmovementstatistic) | **GET** /crm/api/v1/movements/statistic | Get movement statistic
+*MovementApi* | [**getMovementStatistic**](docs/Api/MovementApi.md#getmovementstatistic) | **POST** /crm/api/v1/movements/statistic | Get movement statistic
 *MovementApi* | [**listMovements**](docs/Api/MovementApi.md#listmovements) | **GET** /crm/api/v1/movements | List all movements
 *OpportunitiesApi* | [**createOpportunity**](docs/Api/OpportunitiesApi.md#createopportunity) | **POST** /crm/api/v1/opportunities | Create an opportunity
 *OpportunitiesApi* | [**getOpportunity**](docs/Api/OpportunitiesApi.md#getopportunity) | **GET** /crm/api/v1/opportunities/{uuid} | Get opportunity
@@ -271,6 +271,7 @@ Class | Method | HTTP request | Description
 - [ContactsEmail](docs/Model/ContactsEmail.md)
 - [ContactsFieldValueCreateCustomFieldPayload](docs/Model/ContactsFieldValueCreateCustomFieldPayload.md)
 - [ContactsFieldValueCustomField](docs/Model/ContactsFieldValueCustomField.md)
+- [ContactsGender](docs/Model/ContactsGender.md)
 - [ContactsIdentification](docs/Model/ContactsIdentification.md)
 - [ContactsIndividualIdentification](docs/Model/ContactsIndividualIdentification.md)
 - [ContactsInvestmentObjective](docs/Model/ContactsInvestmentObjective.md)
@@ -533,6 +534,7 @@ Class | Method | HTTP request | Description
 - [OpportunityOpportunity](docs/Model/OpportunityOpportunity.md)
 - [OpportunityPatchOpportunityPayload](docs/Model/OpportunityPatchOpportunityPayload.md)
 - [ParametersCompanyResponse](docs/Model/ParametersCompanyResponse.md)
+- [ScrapeJobStatus](docs/Model/ScrapeJobStatus.md)
 - [TasksCreateTaskPayload](docs/Model/TasksCreateTaskPayload.md)
 - [TasksCreateTaskResponse](docs/Model/TasksCreateTaskResponse.md)
 - [TasksDueDateFilter](docs/Model/TasksDueDateFilter.md)
@@ -549,6 +551,7 @@ Class | Method | HTTP request | Description
 - [UsersDeleteUserPayload](docs/Model/UsersDeleteUserPayload.md)
 - [UsersListUsersResponse](docs/Model/UsersListUsersResponse.md)
 - [UsersRole](docs/Model/UsersRole.md)
+- [UsersType](docs/Model/UsersType.md)
 - [UsersUpdateUserPayload](docs/Model/UsersUpdateUserPayload.md)
 - [UsersUser](docs/Model/UsersUser.md)
 - [UsersUserGroup](docs/Model/UsersUserGroup.md)

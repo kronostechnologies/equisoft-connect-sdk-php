@@ -249,7 +249,7 @@ class InvestmentsListAssetResponse implements ModelInterface, ArrayAccess, JsonS
     public function __construct(?array $data = null)
     {
         $this->setIfExists('nextPageToken', $data ?? [], null);
-        $this->setIfExists('items', $data ?? [], null);
+        $this->setIfExists('items', $data ?? [], [[]]);
     }
 
     /**

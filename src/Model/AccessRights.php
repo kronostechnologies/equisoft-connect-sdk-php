@@ -254,9 +254,9 @@ class AccessRights implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('read', $data ?? [], null);
-        $this->setIfExists('write', $data ?? [], null);
-        $this->setIfExists('delete', $data ?? [], null);
+        $this->setIfExists('read', $data ?? [], false);
+        $this->setIfExists('write', $data ?? [], false);
+        $this->setIfExists('delete', $data ?? [], false);
     }
 
     /**

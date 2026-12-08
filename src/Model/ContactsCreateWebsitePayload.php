@@ -254,8 +254,8 @@ class ContactsCreateWebsitePayload implements ModelInterface, ArrayAccess, JsonS
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('url', $data ?? [], null);
-        $this->setIfExists('isMain', $data ?? [], null);
+        $this->setIfExists('url', $data ?? [], '');
+        $this->setIfExists('isMain', $data ?? [], false);
         $this->setIfExists('notes', $data ?? [], null);
     }
 

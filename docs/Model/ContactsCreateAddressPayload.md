@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **int** | Refer to the values provided by the FieldValue endpoint with fieldName ADDRESS_TYPE. |
-**isMain** | **bool** |  | [optional]
-**isPostal** | **bool** |  | [optional]
+**isMain** | **bool** |  | [optional] [default to false]
+**isPostal** | **bool** |  | [optional] [default to false]
 **line1** | **string** |  | [optional]
 **line2** | **string** |  | [optional]
 **city** | **string** |  | [optional]

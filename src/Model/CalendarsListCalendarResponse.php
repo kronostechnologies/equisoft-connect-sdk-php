@@ -242,7 +242,7 @@ class CalendarsListCalendarResponse implements ModelInterface, ArrayAccess, Json
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('items', $data ?? [], null);
+        $this->setIfExists('items', $data ?? [], [[]]);
     }
 
     /**

@@ -267,10 +267,10 @@ class LegacyContactGetListResponse implements ModelInterface, ArrayAccess, JsonS
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('stat', $data ?? [], null);
-        $this->setIfExists('errorCode', $data ?? [], null);
-        $this->setIfExists('errorMsg', $data ?? [], null);
-        $this->setIfExists('contacts', $data ?? [], null);
+        $this->setIfExists('stat', $data ?? [], '');
+        $this->setIfExists('errorCode', $data ?? [], '');
+        $this->setIfExists('errorMsg', $data ?? [], '');
+        $this->setIfExists('contacts', $data ?? [], [[]]);
         $this->setIfExists('sourceKey', $data ?? [], null);
     }
 

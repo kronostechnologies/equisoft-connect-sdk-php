@@ -393,8 +393,8 @@ class EventsEvent implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('allDay', $data ?? [], null);
         $this->setIfExists('isCompleted', $data ?? [], null);
         $this->setIfExists('initialDate', $data ?? [], null);
-        $this->setIfExists('description', $data ?? [], null);
-        $this->setIfExists('location', $data ?? [], null);
+        $this->setIfExists('description', $data ?? [], '');
+        $this->setIfExists('location', $data ?? [], '');
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('category', $data ?? [], null);
         $this->setIfExists('subCategory', $data ?? [], null);
@@ -408,8 +408,8 @@ class EventsEvent implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('calendarId', $data ?? [], null);
         $this->setIfExists('color', $data ?? [], null);
         $this->setIfExists('textColor', $data ?? [], null);
-        $this->setIfExists('contactIds', $data ?? [], null);
-        $this->setIfExists('documentIds', $data ?? [], null);
+        $this->setIfExists('contactIds', $data ?? [], [[]]);
+        $this->setIfExists('documentIds', $data ?? [], [[]]);
         $this->setIfExists('accessRights', $data ?? [], null);
     }
 
@@ -555,7 +555,7 @@ class EventsEvent implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets start
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime $start start
+     * @param \Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime $start Start date or datetime
      *
      * @return $this
      */
@@ -582,7 +582,7 @@ class EventsEvent implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets end
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime $end end
+     * @param \Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime $end End date or datetime
      *
      * @return $this
      */
@@ -751,7 +751,7 @@ class EventsEvent implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets type
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\EventsEventType $type type
+     * @param \Equisoft\SDK\EquisoftConnect\Model\EventsEventType $type Event type.
      *
      * @return $this
      */
@@ -778,7 +778,7 @@ class EventsEvent implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets category
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null $category category
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null $category Event category
      *
      * @return $this
      */
@@ -812,7 +812,7 @@ class EventsEvent implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets subCategory
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null $subCategory subCategory
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null $subCategory Event sub category
      *
      * @return $this
      */
@@ -975,7 +975,7 @@ class EventsEvent implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets visibility
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\EventsVisibilityType $visibility visibility
+     * @param \Equisoft\SDK\EquisoftConnect\Model\EventsVisibilityType $visibility Confidentiality level of the Event (private or not).
      *
      * @return $this
      */
@@ -1219,7 +1219,7 @@ class EventsEvent implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets accessRights
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\AccessRights $accessRights accessRights
+     * @param \Equisoft\SDK\EquisoftConnect\Model\AccessRights $accessRights List of access granted to the current user for a given record. Read access is implicit.
      *
      * @return $this
      */

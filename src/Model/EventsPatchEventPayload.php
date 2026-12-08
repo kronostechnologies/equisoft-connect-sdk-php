@@ -445,7 +445,7 @@ class EventsPatchEventPayload implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets start
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime|null $start start
+     * @param \Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime|null $start Start date or datetime.
      *
      * @return $this
      */
@@ -472,7 +472,7 @@ class EventsPatchEventPayload implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets end
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime|null $end end
+     * @param \Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime|null $end End date or datetime.
      *
      * @return $this
      */

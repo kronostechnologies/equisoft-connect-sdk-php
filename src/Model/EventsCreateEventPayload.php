@@ -468,7 +468,7 @@ class EventsCreateEventPayload implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets start
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime $start start
+     * @param \Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime $start Start date or datetime.
      *
      * @return $this
      */
@@ -495,7 +495,7 @@ class EventsCreateEventPayload implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets end
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime|null $end end
+     * @param \Equisoft\SDK\EquisoftConnect\Model\DateOrDateTime|null $end End date or datetime.
      *
      * @return $this
      */

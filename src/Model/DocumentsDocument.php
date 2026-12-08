@@ -328,6 +328,21 @@ class DocumentsDocument implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['uuid'] === null) {
+            $invalidProperties[] = "'uuid' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['files'] === null) {
+            $invalidProperties[] = "'files' can't be null";
+        }
+        if ($this->container['contacts'] === null) {
+            $invalidProperties[] = "'contacts' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -346,9 +361,9 @@ class DocumentsDocument implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -356,11 +371,11 @@ class DocumentsDocument implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -373,9 +388,9 @@ class DocumentsDocument implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets uuid
      *
-     * @return string|null
+     * @return string
      */
-    public function getUuid(): ?string
+    public function getUuid(): string
     {
         return $this->container['uuid'];
     }
@@ -383,11 +398,11 @@ class DocumentsDocument implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets uuid
      *
-     * @param string|null $uuid uuid
+     * @param string $uuid uuid
      *
      * @return $this
      */
-    public function setUuid(?string $uuid): static
+    public function setUuid(string $uuid): static
     {
         if (is_null($uuid)) {
             throw new InvalidArgumentException('non-nullable uuid cannot be null');
@@ -400,9 +415,9 @@ class DocumentsDocument implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -410,11 +425,11 @@ class DocumentsDocument implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -563,9 +578,9 @@ class DocumentsDocument implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets files
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\DocumentsDocumentFile[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\DocumentsDocumentFile[]
      */
-    public function getFiles(): ?array
+    public function getFiles(): array
     {
         return $this->container['files'];
     }
@@ -573,11 +588,11 @@ class DocumentsDocument implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets files
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\DocumentsDocumentFile[]|null $files files
+     * @param \Equisoft\SDK\EquisoftConnect\Model\DocumentsDocumentFile[] $files files
      *
      * @return $this
      */
-    public function setFiles(?array $files): static
+    public function setFiles(array $files): static
     {
         if (is_null($files)) {
             throw new InvalidArgumentException('non-nullable files cannot be null');
@@ -590,9 +605,9 @@ class DocumentsDocument implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets contacts
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\DocumentsDocumentContact[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\DocumentsDocumentContact[]
      */
-    public function getContacts(): ?array
+    public function getContacts(): array
     {
         return $this->container['contacts'];
     }
@@ -600,11 +615,11 @@ class DocumentsDocument implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets contacts
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\DocumentsDocumentContact[]|null $contacts contacts
+     * @param \Equisoft\SDK\EquisoftConnect\Model\DocumentsDocumentContact[] $contacts contacts
      *
      * @return $this
      */
-    public function setContacts(?array $contacts): static
+    public function setContacts(array $contacts): static
     {
         if (is_null($contacts)) {
             throw new InvalidArgumentException('non-nullable contacts cannot be null');

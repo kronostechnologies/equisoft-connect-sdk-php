@@ -302,17 +302,17 @@ class MovementOptions implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('copyAllMailMerge', $data ?? [], null);
-        $this->setIfExists('copyAllProduct', $data ?? [], null);
-        $this->setIfExists('copyAllReport', $data ?? [], null);
-        $this->setIfExists('copyAllVD', $data ?? [], null);
-        $this->setIfExists('copyContactPersonalizedFields', $data ?? [], null);
-        $this->setIfExists('propagate', $data ?? [], null);
-        $this->setIfExists('ignoreAction', $data ?? [], null);
-        $this->setIfExists('ignoreCommission', $data ?? [], null);
-        $this->setIfExists('ignoreDocument', $data ?? [], null);
-        $this->setIfExists('ignoreFinance', $data ?? [], null);
-        $this->setIfExists('ignoreInsurance', $data ?? [], null);
+        $this->setIfExists('copyAllMailMerge', $data ?? [], false);
+        $this->setIfExists('copyAllProduct', $data ?? [], false);
+        $this->setIfExists('copyAllReport', $data ?? [], false);
+        $this->setIfExists('copyAllVD', $data ?? [], false);
+        $this->setIfExists('copyContactPersonalizedFields', $data ?? [], false);
+        $this->setIfExists('propagate', $data ?? [], false);
+        $this->setIfExists('ignoreAction', $data ?? [], false);
+        $this->setIfExists('ignoreCommission', $data ?? [], false);
+        $this->setIfExists('ignoreDocument', $data ?? [], false);
+        $this->setIfExists('ignoreFinance', $data ?? [], false);
+        $this->setIfExists('ignoreInsurance', $data ?? [], false);
     }
 
     /**

@@ -286,6 +286,15 @@ class InvestmentsCannexFund implements ModelInterface, ArrayAccess, JsonSerializ
     {
         $invalidProperties = [];
 
+        if ($this->container['company'] === null) {
+            $invalidProperties[] = "'company' can't be null";
+        }
+        if ($this->container['product'] === null) {
+            $invalidProperties[] = "'product' can't be null";
+        }
+        if ($this->container['information'] === null) {
+            $invalidProperties[] = "'information' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -304,9 +313,9 @@ class InvestmentsCannexFund implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets company
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexCompany|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexCompany
      */
-    public function getCompany(): ?\Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexCompany
+    public function getCompany(): \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexCompany
     {
         return $this->container['company'];
     }
@@ -314,11 +323,11 @@ class InvestmentsCannexFund implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets company
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexCompany|null $company company
+     * @param \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexCompany $company company
      *
      * @return $this
      */
-    public function setCompany(?\Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexCompany $company): static
+    public function setCompany(\Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexCompany $company): static
     {
         if (is_null($company)) {
             throw new InvalidArgumentException('non-nullable company cannot be null');
@@ -331,9 +340,9 @@ class InvestmentsCannexFund implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets product
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexProduct|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexProduct
      */
-    public function getProduct(): ?\Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexProduct
+    public function getProduct(): \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexProduct
     {
         return $this->container['product'];
     }
@@ -341,11 +350,11 @@ class InvestmentsCannexFund implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets product
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexProduct|null $product product
+     * @param \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexProduct $product product
      *
      * @return $this
      */
-    public function setProduct(?\Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexProduct $product): static
+    public function setProduct(\Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexProduct $product): static
     {
         if (is_null($product)) {
             throw new InvalidArgumentException('non-nullable product cannot be null');
@@ -358,9 +367,9 @@ class InvestmentsCannexFund implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets information
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexInformation|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexInformation
      */
-    public function getInformation(): ?\Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexInformation
+    public function getInformation(): \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexInformation
     {
         return $this->container['information'];
     }
@@ -368,11 +377,11 @@ class InvestmentsCannexFund implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets information
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexInformation|null $information information
+     * @param \Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexInformation $information information
      *
      * @return $this
      */
-    public function setInformation(?\Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexInformation $information): static
+    public function setInformation(\Equisoft\SDK\EquisoftConnect\Model\InvestmentsCannexInformation $information): static
     {
         if (is_null($information)) {
             throw new InvalidArgumentException('non-nullable information cannot be null');

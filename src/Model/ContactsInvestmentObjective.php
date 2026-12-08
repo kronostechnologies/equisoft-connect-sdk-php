@@ -266,11 +266,11 @@ class ContactsInvestmentObjective implements ModelInterface, ArrayAccess, JsonSe
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('capitalPreservationPercentage', $data ?? [], null);
-        $this->setIfExists('incomeProducingPercentage', $data ?? [], null);
-        $this->setIfExists('longTermGrowthPercentage', $data ?? [], null);
-        $this->setIfExists('longTermGrowthYears', $data ?? [], null);
-        $this->setIfExists('speculationPercentage', $data ?? [], null);
+        $this->setIfExists('capitalPreservationPercentage', $data ?? [], 0);
+        $this->setIfExists('incomeProducingPercentage', $data ?? [], 0);
+        $this->setIfExists('longTermGrowthPercentage', $data ?? [], 0);
+        $this->setIfExists('longTermGrowthYears', $data ?? [], 0);
+        $this->setIfExists('speculationPercentage', $data ?? [], 0);
     }
 
     /**

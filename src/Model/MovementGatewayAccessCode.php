@@ -260,10 +260,10 @@ class MovementGatewayAccessCode implements ModelInterface, ArrayAccess, JsonSeri
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('accessCode', $data ?? [], null);
-        $this->setIfExists('label', $data ?? [], null);
-        $this->setIfExists('code', $data ?? [], null);
-        $this->setIfExists('system', $data ?? [], null);
+        $this->setIfExists('accessCode', $data ?? [], '');
+        $this->setIfExists('label', $data ?? [], '');
+        $this->setIfExists('code', $data ?? [], '');
+        $this->setIfExists('system', $data ?? [], '');
     }
 
     /**

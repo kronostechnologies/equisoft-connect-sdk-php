@@ -256,7 +256,7 @@ class ContactsContactRelation implements ModelInterface, ArrayAccess, JsonSerial
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('linkType', $data ?? [], null);
-        $this->setIfExists('participants', $data ?? [], null);
+        $this->setIfExists('participants', $data ?? [], [[]]);
     }
 
     /**
@@ -286,6 +286,9 @@ class ContactsContactRelation implements ModelInterface, ArrayAccess, JsonSerial
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -304,9 +307,9 @@ class ContactsContactRelation implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -314,11 +317,11 @@ class ContactsContactRelation implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');

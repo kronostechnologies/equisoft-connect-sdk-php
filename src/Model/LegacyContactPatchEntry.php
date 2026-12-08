@@ -260,10 +260,10 @@ class LegacyContactPatchEntry implements ModelInterface, ArrayAccess, JsonSerial
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('op', $data ?? [], null);
-        $this->setIfExists('from', $data ?? [], null);
+        $this->setIfExists('op', $data ?? [], '');
+        $this->setIfExists('from', $data ?? [], '');
         $this->setIfExists('value', $data ?? [], null);
-        $this->setIfExists('path', $data ?? [], null);
+        $this->setIfExists('path', $data ?? [], '');
     }
 
     /**
@@ -375,7 +375,7 @@ class LegacyContactPatchEntry implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets value
      *
-     * @param mixed|null $value Value.
+     * @param mixed|null $value value
      *
      * @return $this
      */

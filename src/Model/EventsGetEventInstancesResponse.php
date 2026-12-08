@@ -249,7 +249,7 @@ class EventsGetEventInstancesResponse implements ModelInterface, ArrayAccess, Js
     public function __construct(?array $data = null)
     {
         $this->setIfExists('nextPageToken', $data ?? [], null);
-        $this->setIfExists('items', $data ?? [], null);
+        $this->setIfExists('items', $data ?? [], [[]]);
     }
 
     /**

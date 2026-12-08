@@ -286,6 +286,15 @@ class InvestmentsCannexDistribution implements ModelInterface, ArrayAccess, Json
     {
         $invalidProperties = [];
 
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
+        if ($this->container['frequency'] === null) {
+            $invalidProperties[] = "'frequency' can't be null";
+        }
+        if ($this->container['paymentPeriod'] === null) {
+            $invalidProperties[] = "'paymentPeriod' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -304,9 +313,9 @@ class InvestmentsCannexDistribution implements ModelInterface, ArrayAccess, Json
     /**
      * Gets type
      *
-     * @return string|null
+     * @return string
      */
-    public function getType(): ?string
+    public function getType(): string
     {
         return $this->container['type'];
     }
@@ -314,11 +323,11 @@ class InvestmentsCannexDistribution implements ModelInterface, ArrayAccess, Json
     /**
      * Sets type
      *
-     * @param string|null $type type
+     * @param string $type type
      *
      * @return $this
      */
-    public function setType(?string $type): static
+    public function setType(string $type): static
     {
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
@@ -331,9 +340,9 @@ class InvestmentsCannexDistribution implements ModelInterface, ArrayAccess, Json
     /**
      * Gets frequency
      *
-     * @return string|null
+     * @return string
      */
-    public function getFrequency(): ?string
+    public function getFrequency(): string
     {
         return $this->container['frequency'];
     }
@@ -341,11 +350,11 @@ class InvestmentsCannexDistribution implements ModelInterface, ArrayAccess, Json
     /**
      * Sets frequency
      *
-     * @param string|null $frequency frequency
+     * @param string $frequency frequency
      *
      * @return $this
      */
-    public function setFrequency(?string $frequency): static
+    public function setFrequency(string $frequency): static
     {
         if (is_null($frequency)) {
             throw new InvalidArgumentException('non-nullable frequency cannot be null');
@@ -358,9 +367,9 @@ class InvestmentsCannexDistribution implements ModelInterface, ArrayAccess, Json
     /**
      * Gets paymentPeriod
      *
-     * @return string|null
+     * @return string
      */
-    public function getPaymentPeriod(): ?string
+    public function getPaymentPeriod(): string
     {
         return $this->container['paymentPeriod'];
     }
@@ -368,11 +377,11 @@ class InvestmentsCannexDistribution implements ModelInterface, ArrayAccess, Json
     /**
      * Sets paymentPeriod
      *
-     * @param string|null $paymentPeriod paymentPeriod
+     * @param string $paymentPeriod paymentPeriod
      *
      * @return $this
      */
-    public function setPaymentPeriod(?string $paymentPeriod): static
+    public function setPaymentPeriod(string $paymentPeriod): static
     {
         if (is_null($paymentPeriod)) {
             throw new InvalidArgumentException('non-nullable paymentPeriod cannot be null');

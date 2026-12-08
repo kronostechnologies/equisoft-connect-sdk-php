@@ -287,11 +287,11 @@ class ContactsPhone implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('isMain', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
-        $this->setIfExists('number', $data ?? [], null);
-        $this->setIfExists('extension', $data ?? [], null);
-        $this->setIfExists('longDistance', $data ?? [], null);
-        $this->setIfExists('notes', $data ?? [], null);
-        $this->setIfExists('locked', $data ?? [], null);
+        $this->setIfExists('number', $data ?? [], '');
+        $this->setIfExists('extension', $data ?? [], '');
+        $this->setIfExists('longDistance', $data ?? [], false);
+        $this->setIfExists('notes', $data ?? [], '');
+        $this->setIfExists('locked', $data ?? [], false);
     }
 
     /**
@@ -321,6 +321,15 @@ class ContactsPhone implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['isMain'] === null) {
+            $invalidProperties[] = "'isMain' can't be null";
+        }
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -339,9 +348,9 @@ class ContactsPhone implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -349,11 +358,11 @@ class ContactsPhone implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -366,9 +375,9 @@ class ContactsPhone implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets isMain
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getIsMain(): ?bool
+    public function getIsMain(): bool
     {
         return $this->container['isMain'];
     }
@@ -376,11 +385,11 @@ class ContactsPhone implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets isMain
      *
-     * @param bool|null $isMain isMain
+     * @param bool $isMain isMain
      *
      * @return $this
      */
-    public function setIsMain(?bool $isMain): static
+    public function setIsMain(bool $isMain): static
     {
         if (is_null($isMain)) {
             throw new InvalidArgumentException('non-nullable isMain cannot be null');
@@ -393,9 +402,9 @@ class ContactsPhone implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets type
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue
      */
-    public function getType(): ?\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue
+    public function getType(): \Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue
     {
         return $this->container['type'];
     }
@@ -403,11 +412,11 @@ class ContactsPhone implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets type
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue|null $type type
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue $type type
      *
      * @return $this
      */
-    public function setType(?\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue $type): static
+    public function setType(\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue $type): static
     {
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');

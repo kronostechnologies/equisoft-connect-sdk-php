@@ -273,9 +273,9 @@ class LegacyContactGetAccessRightsResponse implements ModelInterface, ArrayAcces
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('stat', $data ?? [], null);
-        $this->setIfExists('errorCode', $data ?? [], null);
-        $this->setIfExists('errorMsg', $data ?? [], null);
+        $this->setIfExists('stat', $data ?? [], '');
+        $this->setIfExists('errorCode', $data ?? [], '');
+        $this->setIfExists('errorMsg', $data ?? [], '');
         $this->setIfExists('read', $data ?? [], null);
         $this->setIfExists('write', $data ?? [], null);
         $this->setIfExists('delete', $data ?? [], null);

@@ -391,9 +391,9 @@ class ContactsAdditionalInformation implements ModelInterface, ArrayAccess, Json
         $this->setIfExists('isSmoker', $data ?? [], null);
         $this->setIfExists('smokerEndDate', $data ?? [], null);
         $this->setIfExists('birthDate', $data ?? [], null);
-        $this->setIfExists('facebookLink', $data ?? [], null);
-        $this->setIfExists('twitterLink', $data ?? [], null);
-        $this->setIfExists('linkedInLink', $data ?? [], null);
+        $this->setIfExists('facebookLink', $data ?? [], '');
+        $this->setIfExists('twitterLink', $data ?? [], '');
+        $this->setIfExists('linkedInLink', $data ?? [], '');
         $this->setIfExists('language', $data ?? [], null);
         $this->setIfExists('pictureId', $data ?? [], null);
         $this->setIfExists('organizationDateCreated', $data ?? [], null);

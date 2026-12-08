@@ -242,7 +242,7 @@ class TasksPutTaskLinkDocumentsPayload implements ModelInterface, ArrayAccess, J
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('documentIds', $data ?? [], null);
+        $this->setIfExists('documentIds', $data ?? [], [[]]);
     }
 
     /**

@@ -344,7 +344,7 @@ class TasksTask implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('dueDate', $data ?? [], null);
         $this->setIfExists('initialDate', $data ?? [], null);
         $this->setIfExists('completedDate', $data ?? [], null);
-        $this->setIfExists('description', $data ?? [], null);
+        $this->setIfExists('description', $data ?? [], '');
         $this->setIfExists('category', $data ?? [], null);
         $this->setIfExists('subCategory', $data ?? [], null);
         $this->setIfExists('priority', $data ?? [], null);
@@ -352,8 +352,8 @@ class TasksTask implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('creationTime', $data ?? [], null);
         $this->setIfExists('updateTime', $data ?? [], null);
         $this->setIfExists('completionTime', $data ?? [], null);
-        $this->setIfExists('contactIds', $data ?? [], null);
-        $this->setIfExists('documentIds', $data ?? [], null);
+        $this->setIfExists('contactIds', $data ?? [], [[]]);
+        $this->setIfExists('documentIds', $data ?? [], [[]]);
         $this->setIfExists('accessRights', $data ?? [], null);
     }
 
@@ -640,7 +640,7 @@ class TasksTask implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets category
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null $category category
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null $category Event category.
      *
      * @return $this
      */
@@ -674,7 +674,7 @@ class TasksTask implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets subCategory
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null $subCategory subCategory
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null $subCategory Event sub category.
      *
      * @return $this
      */
@@ -735,7 +735,7 @@ class TasksTask implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets visibility
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\TasksVisibilityType $visibility visibility
+     * @param \Equisoft\SDK\EquisoftConnect\Model\TasksVisibilityType $visibility Confidentiality level of the Event (private or not).
      *
      * @return $this
      */
@@ -918,7 +918,7 @@ class TasksTask implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets accessRights
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\AccessRights $accessRights accessRights
+     * @param \Equisoft\SDK\EquisoftConnect\Model\AccessRights $accessRights List of access granted to the current user for a given record. Read access is implicit.
      *
      * @return $this
      */

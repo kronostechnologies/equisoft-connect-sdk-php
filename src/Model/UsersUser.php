@@ -617,7 +617,7 @@ class UsersUser implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets role
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\UsersRole $role role
+     * @param \Equisoft\SDK\EquisoftConnect\Model\UsersRole $role The user's role.
      *
      * @return $this
      */

@@ -272,6 +272,9 @@ class MovementAddMovementResponse implements ModelInterface, ArrayAccess, JsonSe
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -290,9 +293,9 @@ class MovementAddMovementResponse implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -300,11 +303,11 @@ class MovementAddMovementResponse implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets id
      *
-     * @param int|null $id Unique numerical identifier of the created movement.
+     * @param int $id Unique numerical identifier of the created movement.
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');

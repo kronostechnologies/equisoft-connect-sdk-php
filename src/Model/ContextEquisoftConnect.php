@@ -397,7 +397,7 @@ class ContextEquisoftConnect implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets instance
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\ContextInstance $instance instance
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ContextInstance $instance Instance
      *
      * @return $this
      */
@@ -424,7 +424,7 @@ class ContextEquisoftConnect implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets user
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\ContextEquisoftConnectUser $user user
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ContextEquisoftConnectUser $user Equisoft Connect user
      *
      * @return $this
      */
@@ -451,7 +451,7 @@ class ContextEquisoftConnect implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets preferences
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\ContextPreferences $preferences preferences
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ContextPreferences $preferences Preference
      *
      * @return $this
      */

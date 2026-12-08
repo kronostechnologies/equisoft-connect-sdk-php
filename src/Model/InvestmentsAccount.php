@@ -538,6 +538,120 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['accountNumber'] === null) {
+            $invalidProperties[] = "'accountNumber' can't be null";
+        }
+        if ($this->container['owner1'] === null) {
+            $invalidProperties[] = "'owner1' can't be null";
+        }
+        if ($this->container['ownerContact1'] === null) {
+            $invalidProperties[] = "'ownerContact1' can't be null";
+        }
+        if ($this->container['owner2'] === null) {
+            $invalidProperties[] = "'owner2' can't be null";
+        }
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
+        if ($this->container['typeCode'] === null) {
+            $invalidProperties[] = "'typeCode' can't be null";
+        }
+        if ($this->container['description'] === null) {
+            $invalidProperties[] = "'description' can't be null";
+        }
+        if ($this->container['jointSignature'] === null) {
+            $invalidProperties[] = "'jointSignature' can't be null";
+        }
+        if ($this->container['jointSurvivor'] === null) {
+            $invalidProperties[] = "'jointSurvivor' can't be null";
+        }
+        if ($this->container['inTrust'] === null) {
+            $invalidProperties[] = "'inTrust' can't be null";
+        }
+        if ($this->container['groupPlan'] === null) {
+            $invalidProperties[] = "'groupPlan' can't be null";
+        }
+        if ($this->container['recipient'] === null) {
+            $invalidProperties[] = "'recipient' can't be null";
+        }
+        if ($this->container['spousal'] === null) {
+            $invalidProperties[] = "'spousal' can't be null";
+        }
+        if ($this->container['selfDirectedAccount'] === null) {
+            $invalidProperties[] = "'selfDirectedAccount' can't be null";
+        }
+        if ($this->container['selfDirectedAccountNumber'] === null) {
+            $invalidProperties[] = "'selfDirectedAccountNumber' can't be null";
+        }
+        if ($this->container['lockedIn'] === null) {
+            $invalidProperties[] = "'lockedIn' can't be null";
+        }
+        if ($this->container['currency'] === null) {
+            $invalidProperties[] = "'currency' can't be null";
+        }
+        if ($this->container['taxCode'] === null) {
+            $invalidProperties[] = "'taxCode' can't be null";
+        }
+        if ($this->container['taxStatus'] === null) {
+            $invalidProperties[] = "'taxStatus' can't be null";
+        }
+        if ($this->container['marketValue'] === null) {
+            $invalidProperties[] = "'marketValue' can't be null";
+        }
+        if ($this->container['marketValueUpdateDate'] === null) {
+            $invalidProperties[] = "'marketValueUpdateDate' can't be null";
+        }
+        if ($this->container['designation'] === null) {
+            $invalidProperties[] = "'designation' can't be null";
+        }
+        if ($this->container['designationIntermediary'] === null) {
+            $invalidProperties[] = "'designationIntermediary' can't be null";
+        }
+        if ($this->container['designationIntermediaryAccountNumber'] === null) {
+            $invalidProperties[] = "'designationIntermediaryAccountNumber' can't be null";
+        }
+        if ($this->container['notes'] === null) {
+            $invalidProperties[] = "'notes' can't be null";
+        }
+        if ($this->container['managed'] === null) {
+            $invalidProperties[] = "'managed' can't be null";
+        }
+        if ($this->container['dataSource'] === null) {
+            $invalidProperties[] = "'dataSource' can't be null";
+        }
+        if ($this->container['openedDate'] === null) {
+            $invalidProperties[] = "'openedDate' can't be null";
+        }
+        if ($this->container['closedDate'] === null) {
+            $invalidProperties[] = "'closedDate' can't be null";
+        }
+        if ($this->container['followUpDate'] === null) {
+            $invalidProperties[] = "'followUpDate' can't be null";
+        }
+        if ($this->container['status'] === null) {
+            $invalidProperties[] = "'status' can't be null";
+        }
+        if ($this->container['createdDate'] === null) {
+            $invalidProperties[] = "'createdDate' can't be null";
+        }
+        if ($this->container['createdBy'] === null) {
+            $invalidProperties[] = "'createdBy' can't be null";
+        }
+        if ($this->container['modifiedDate'] === null) {
+            $invalidProperties[] = "'modifiedDate' can't be null";
+        }
+        if ($this->container['modifiedBy'] === null) {
+            $invalidProperties[] = "'modifiedBy' can't be null";
+        }
+        if ($this->container['users'] === null) {
+            $invalidProperties[] = "'users' can't be null";
+        }
+        if ($this->container['assets'] === null) {
+            $invalidProperties[] = "'assets' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -556,9 +670,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -566,11 +680,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -583,9 +697,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets accountNumber
      *
-     * @return string|null
+     * @return string
      */
-    public function getAccountNumber(): ?string
+    public function getAccountNumber(): string
     {
         return $this->container['accountNumber'];
     }
@@ -593,11 +707,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets accountNumber
      *
-     * @param string|null $accountNumber accountNumber
+     * @param string $accountNumber accountNumber
      *
      * @return $this
      */
-    public function setAccountNumber(?string $accountNumber): static
+    public function setAccountNumber(string $accountNumber): static
     {
         if (is_null($accountNumber)) {
             throw new InvalidArgumentException('non-nullable accountNumber cannot be null');
@@ -610,10 +724,10 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets owner1
      *
-     * @return string|null
+     * @return string
      * @deprecated
      */
-    public function getOwner1(): ?string
+    public function getOwner1(): string
     {
         return $this->container['owner1'];
     }
@@ -621,12 +735,12 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets owner1
      *
-     * @param string|null $owner1 owner1
+     * @param string $owner1 owner1
      *
      * @return $this
      * @deprecated
      */
-    public function setOwner1(?string $owner1): static
+    public function setOwner1(string $owner1): static
     {
         if (is_null($owner1)) {
             throw new InvalidArgumentException('non-nullable owner1 cannot be null');
@@ -639,9 +753,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets ownerContact1
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\InvestmentsOwnerContact|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\InvestmentsOwnerContact
      */
-    public function getOwnerContact1(): ?\Equisoft\SDK\EquisoftConnect\Model\InvestmentsOwnerContact
+    public function getOwnerContact1(): \Equisoft\SDK\EquisoftConnect\Model\InvestmentsOwnerContact
     {
         return $this->container['ownerContact1'];
     }
@@ -649,11 +763,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets ownerContact1
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\InvestmentsOwnerContact|null $ownerContact1 ownerContact1
+     * @param \Equisoft\SDK\EquisoftConnect\Model\InvestmentsOwnerContact $ownerContact1 ownerContact1
      *
      * @return $this
      */
-    public function setOwnerContact1(?\Equisoft\SDK\EquisoftConnect\Model\InvestmentsOwnerContact $ownerContact1): static
+    public function setOwnerContact1(\Equisoft\SDK\EquisoftConnect\Model\InvestmentsOwnerContact $ownerContact1): static
     {
         if (is_null($ownerContact1)) {
             throw new InvalidArgumentException('non-nullable ownerContact1 cannot be null');
@@ -666,10 +780,10 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets owner2
      *
-     * @return string|null
+     * @return string
      * @deprecated
      */
-    public function getOwner2(): ?string
+    public function getOwner2(): string
     {
         return $this->container['owner2'];
     }
@@ -677,12 +791,12 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets owner2
      *
-     * @param string|null $owner2 owner2
+     * @param string $owner2 owner2
      *
      * @return $this
      * @deprecated
      */
-    public function setOwner2(?string $owner2): static
+    public function setOwner2(string $owner2): static
     {
         if (is_null($owner2)) {
             throw new InvalidArgumentException('non-nullable owner2 cannot be null');
@@ -729,9 +843,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets type
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]
      */
-    public function getType(): ?array
+    public function getType(): array
     {
         return $this->container['type'];
     }
@@ -739,11 +853,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets type
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null $type type
+     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[] $type type
      *
      * @return $this
      */
-    public function setType(?array $type): static
+    public function setType(array $type): static
     {
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
@@ -756,9 +870,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets typeCode
      *
-     * @return string|null
+     * @return string
      */
-    public function getTypeCode(): ?string
+    public function getTypeCode(): string
     {
         return $this->container['typeCode'];
     }
@@ -766,11 +880,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets typeCode
      *
-     * @param string|null $typeCode typeCode
+     * @param string $typeCode typeCode
      *
      * @return $this
      */
-    public function setTypeCode(?string $typeCode): static
+    public function setTypeCode(string $typeCode): static
     {
         if (is_null($typeCode)) {
             throw new InvalidArgumentException('non-nullable typeCode cannot be null');
@@ -783,9 +897,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets description
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]
      */
-    public function getDescription(): ?array
+    public function getDescription(): array
     {
         return $this->container['description'];
     }
@@ -793,11 +907,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets description
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null $description description
+     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[] $description description
      *
      * @return $this
      */
-    public function setDescription(?array $description): static
+    public function setDescription(array $description): static
     {
         if (is_null($description)) {
             throw new InvalidArgumentException('non-nullable description cannot be null');
@@ -810,9 +924,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets jointSignature
      *
-     * @return string|null
+     * @return string
      */
-    public function getJointSignature(): ?string
+    public function getJointSignature(): string
     {
         return $this->container['jointSignature'];
     }
@@ -820,11 +934,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets jointSignature
      *
-     * @param string|null $jointSignature jointSignature
+     * @param string $jointSignature jointSignature
      *
      * @return $this
      */
-    public function setJointSignature(?string $jointSignature): static
+    public function setJointSignature(string $jointSignature): static
     {
         if (is_null($jointSignature)) {
             throw new InvalidArgumentException('non-nullable jointSignature cannot be null');
@@ -837,9 +951,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets jointSurvivor
      *
-     * @return string|null
+     * @return string
      */
-    public function getJointSurvivor(): ?string
+    public function getJointSurvivor(): string
     {
         return $this->container['jointSurvivor'];
     }
@@ -847,11 +961,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets jointSurvivor
      *
-     * @param string|null $jointSurvivor jointSurvivor
+     * @param string $jointSurvivor jointSurvivor
      *
      * @return $this
      */
-    public function setJointSurvivor(?string $jointSurvivor): static
+    public function setJointSurvivor(string $jointSurvivor): static
     {
         if (is_null($jointSurvivor)) {
             throw new InvalidArgumentException('non-nullable jointSurvivor cannot be null');
@@ -864,9 +978,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets inTrust
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getInTrust(): ?bool
+    public function getInTrust(): bool
     {
         return $this->container['inTrust'];
     }
@@ -874,11 +988,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets inTrust
      *
-     * @param bool|null $inTrust inTrust
+     * @param bool $inTrust inTrust
      *
      * @return $this
      */
-    public function setInTrust(?bool $inTrust): static
+    public function setInTrust(bool $inTrust): static
     {
         if (is_null($inTrust)) {
             throw new InvalidArgumentException('non-nullable inTrust cannot be null');
@@ -891,9 +1005,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets groupPlan
      *
-     * @return string|null
+     * @return string
      */
-    public function getGroupPlan(): ?string
+    public function getGroupPlan(): string
     {
         return $this->container['groupPlan'];
     }
@@ -901,11 +1015,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets groupPlan
      *
-     * @param string|null $groupPlan groupPlan
+     * @param string $groupPlan groupPlan
      *
      * @return $this
      */
-    public function setGroupPlan(?string $groupPlan): static
+    public function setGroupPlan(string $groupPlan): static
     {
         if (is_null($groupPlan)) {
             throw new InvalidArgumentException('non-nullable groupPlan cannot be null');
@@ -918,9 +1032,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets recipient
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]
      */
-    public function getRecipient(): ?array
+    public function getRecipient(): array
     {
         return $this->container['recipient'];
     }
@@ -928,11 +1042,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets recipient
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null $recipient recipient
+     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[] $recipient recipient
      *
      * @return $this
      */
-    public function setRecipient(?array $recipient): static
+    public function setRecipient(array $recipient): static
     {
         if (is_null($recipient)) {
             throw new InvalidArgumentException('non-nullable recipient cannot be null');
@@ -945,9 +1059,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets spousal
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getSpousal(): ?bool
+    public function getSpousal(): bool
     {
         return $this->container['spousal'];
     }
@@ -955,11 +1069,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets spousal
      *
-     * @param bool|null $spousal spousal
+     * @param bool $spousal spousal
      *
      * @return $this
      */
-    public function setSpousal(?bool $spousal): static
+    public function setSpousal(bool $spousal): static
     {
         if (is_null($spousal)) {
             throw new InvalidArgumentException('non-nullable spousal cannot be null');
@@ -972,9 +1086,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets selfDirectedAccount
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getSelfDirectedAccount(): ?bool
+    public function getSelfDirectedAccount(): bool
     {
         return $this->container['selfDirectedAccount'];
     }
@@ -982,11 +1096,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets selfDirectedAccount
      *
-     * @param bool|null $selfDirectedAccount selfDirectedAccount
+     * @param bool $selfDirectedAccount selfDirectedAccount
      *
      * @return $this
      */
-    public function setSelfDirectedAccount(?bool $selfDirectedAccount): static
+    public function setSelfDirectedAccount(bool $selfDirectedAccount): static
     {
         if (is_null($selfDirectedAccount)) {
             throw new InvalidArgumentException('non-nullable selfDirectedAccount cannot be null');
@@ -999,9 +1113,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets selfDirectedAccountNumber
      *
-     * @return string|null
+     * @return string
      */
-    public function getSelfDirectedAccountNumber(): ?string
+    public function getSelfDirectedAccountNumber(): string
     {
         return $this->container['selfDirectedAccountNumber'];
     }
@@ -1009,11 +1123,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets selfDirectedAccountNumber
      *
-     * @param string|null $selfDirectedAccountNumber selfDirectedAccountNumber
+     * @param string $selfDirectedAccountNumber selfDirectedAccountNumber
      *
      * @return $this
      */
-    public function setSelfDirectedAccountNumber(?string $selfDirectedAccountNumber): static
+    public function setSelfDirectedAccountNumber(string $selfDirectedAccountNumber): static
     {
         if (is_null($selfDirectedAccountNumber)) {
             throw new InvalidArgumentException('non-nullable selfDirectedAccountNumber cannot be null');
@@ -1026,9 +1140,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets lockedIn
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getLockedIn(): ?bool
+    public function getLockedIn(): bool
     {
         return $this->container['lockedIn'];
     }
@@ -1036,11 +1150,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets lockedIn
      *
-     * @param bool|null $lockedIn lockedIn
+     * @param bool $lockedIn lockedIn
      *
      * @return $this
      */
-    public function setLockedIn(?bool $lockedIn): static
+    public function setLockedIn(bool $lockedIn): static
     {
         if (is_null($lockedIn)) {
             throw new InvalidArgumentException('non-nullable lockedIn cannot be null');
@@ -1053,9 +1167,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets currency
      *
-     * @return string|null
+     * @return string
      */
-    public function getCurrency(): ?string
+    public function getCurrency(): string
     {
         return $this->container['currency'];
     }
@@ -1063,11 +1177,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets currency
      *
-     * @param string|null $currency currency
+     * @param string $currency currency
      *
      * @return $this
      */
-    public function setCurrency(?string $currency): static
+    public function setCurrency(string $currency): static
     {
         if (is_null($currency)) {
             throw new InvalidArgumentException('non-nullable currency cannot be null');
@@ -1080,9 +1194,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets taxCode
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]
      */
-    public function getTaxCode(): ?array
+    public function getTaxCode(): array
     {
         return $this->container['taxCode'];
     }
@@ -1090,11 +1204,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets taxCode
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null $taxCode taxCode
+     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[] $taxCode taxCode
      *
      * @return $this
      */
-    public function setTaxCode(?array $taxCode): static
+    public function setTaxCode(array $taxCode): static
     {
         if (is_null($taxCode)) {
             throw new InvalidArgumentException('non-nullable taxCode cannot be null');
@@ -1107,9 +1221,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets taxStatus
      *
-     * @return string|null
+     * @return string
      */
-    public function getTaxStatus(): ?string
+    public function getTaxStatus(): string
     {
         return $this->container['taxStatus'];
     }
@@ -1117,11 +1231,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets taxStatus
      *
-     * @param string|null $taxStatus taxStatus
+     * @param string $taxStatus taxStatus
      *
      * @return $this
      */
-    public function setTaxStatus(?string $taxStatus): static
+    public function setTaxStatus(string $taxStatus): static
     {
         if (is_null($taxStatus)) {
             throw new InvalidArgumentException('non-nullable taxStatus cannot be null');
@@ -1134,9 +1248,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets marketValue
      *
-     * @return float|null
+     * @return float
      */
-    public function getMarketValue(): ?float
+    public function getMarketValue(): float
     {
         return $this->container['marketValue'];
     }
@@ -1144,11 +1258,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets marketValue
      *
-     * @param float|null $marketValue marketValue
+     * @param float $marketValue marketValue
      *
      * @return $this
      */
-    public function setMarketValue(?float $marketValue): static
+    public function setMarketValue(float $marketValue): static
     {
         if (is_null($marketValue)) {
             throw new InvalidArgumentException('non-nullable marketValue cannot be null');
@@ -1161,9 +1275,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets marketValueUpdateDate
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getMarketValueUpdateDate(): ?\DateTime
+    public function getMarketValueUpdateDate(): \DateTime
     {
         return $this->container['marketValueUpdateDate'];
     }
@@ -1171,11 +1285,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets marketValueUpdateDate
      *
-     * @param \DateTime|null $marketValueUpdateDate marketValueUpdateDate
+     * @param \DateTime $marketValueUpdateDate marketValueUpdateDate
      *
      * @return $this
      */
-    public function setMarketValueUpdateDate(?\DateTime $marketValueUpdateDate): static
+    public function setMarketValueUpdateDate(\DateTime $marketValueUpdateDate): static
     {
         if (is_null($marketValueUpdateDate)) {
             throw new InvalidArgumentException('non-nullable marketValueUpdateDate cannot be null');
@@ -1188,9 +1302,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets designation
      *
-     * @return string|null
+     * @return string
      */
-    public function getDesignation(): ?string
+    public function getDesignation(): string
     {
         return $this->container['designation'];
     }
@@ -1198,11 +1312,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets designation
      *
-     * @param string|null $designation designation
+     * @param string $designation designation
      *
      * @return $this
      */
-    public function setDesignation(?string $designation): static
+    public function setDesignation(string $designation): static
     {
         if (is_null($designation)) {
             throw new InvalidArgumentException('non-nullable designation cannot be null');
@@ -1215,9 +1329,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets designationIntermediary
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]
      */
-    public function getDesignationIntermediary(): ?array
+    public function getDesignationIntermediary(): array
     {
         return $this->container['designationIntermediary'];
     }
@@ -1225,11 +1339,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets designationIntermediary
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null $designationIntermediary designationIntermediary
+     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[] $designationIntermediary designationIntermediary
      *
      * @return $this
      */
-    public function setDesignationIntermediary(?array $designationIntermediary): static
+    public function setDesignationIntermediary(array $designationIntermediary): static
     {
         if (is_null($designationIntermediary)) {
             throw new InvalidArgumentException('non-nullable designationIntermediary cannot be null');
@@ -1242,9 +1356,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets designationIntermediaryAccountNumber
      *
-     * @return string|null
+     * @return string
      */
-    public function getDesignationIntermediaryAccountNumber(): ?string
+    public function getDesignationIntermediaryAccountNumber(): string
     {
         return $this->container['designationIntermediaryAccountNumber'];
     }
@@ -1252,11 +1366,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets designationIntermediaryAccountNumber
      *
-     * @param string|null $designationIntermediaryAccountNumber designationIntermediaryAccountNumber
+     * @param string $designationIntermediaryAccountNumber designationIntermediaryAccountNumber
      *
      * @return $this
      */
-    public function setDesignationIntermediaryAccountNumber(?string $designationIntermediaryAccountNumber): static
+    public function setDesignationIntermediaryAccountNumber(string $designationIntermediaryAccountNumber): static
     {
         if (is_null($designationIntermediaryAccountNumber)) {
             throw new InvalidArgumentException('non-nullable designationIntermediaryAccountNumber cannot be null');
@@ -1269,9 +1383,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets notes
      *
-     * @return string|null
+     * @return string
      */
-    public function getNotes(): ?string
+    public function getNotes(): string
     {
         return $this->container['notes'];
     }
@@ -1279,11 +1393,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets notes
      *
-     * @param string|null $notes notes
+     * @param string $notes notes
      *
      * @return $this
      */
-    public function setNotes(?string $notes): static
+    public function setNotes(string $notes): static
     {
         if (is_null($notes)) {
             throw new InvalidArgumentException('non-nullable notes cannot be null');
@@ -1296,9 +1410,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets managed
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getManaged(): ?bool
+    public function getManaged(): bool
     {
         return $this->container['managed'];
     }
@@ -1306,11 +1420,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets managed
      *
-     * @param bool|null $managed managed
+     * @param bool $managed managed
      *
      * @return $this
      */
-    public function setManaged(?bool $managed): static
+    public function setManaged(bool $managed): static
     {
         if (is_null($managed)) {
             throw new InvalidArgumentException('non-nullable managed cannot be null');
@@ -1323,9 +1437,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets dataSource
      *
-     * @return string|null
+     * @return string
      */
-    public function getDataSource(): ?string
+    public function getDataSource(): string
     {
         return $this->container['dataSource'];
     }
@@ -1333,11 +1447,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets dataSource
      *
-     * @param string|null $dataSource dataSource
+     * @param string $dataSource dataSource
      *
      * @return $this
      */
-    public function setDataSource(?string $dataSource): static
+    public function setDataSource(string $dataSource): static
     {
         if (is_null($dataSource)) {
             throw new InvalidArgumentException('non-nullable dataSource cannot be null');
@@ -1350,9 +1464,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets openedDate
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getOpenedDate(): ?\DateTime
+    public function getOpenedDate(): \DateTime
     {
         return $this->container['openedDate'];
     }
@@ -1360,11 +1474,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets openedDate
      *
-     * @param \DateTime|null $openedDate openedDate
+     * @param \DateTime $openedDate openedDate
      *
      * @return $this
      */
-    public function setOpenedDate(?\DateTime $openedDate): static
+    public function setOpenedDate(\DateTime $openedDate): static
     {
         if (is_null($openedDate)) {
             throw new InvalidArgumentException('non-nullable openedDate cannot be null');
@@ -1377,9 +1491,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets closedDate
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getClosedDate(): ?\DateTime
+    public function getClosedDate(): \DateTime
     {
         return $this->container['closedDate'];
     }
@@ -1387,11 +1501,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets closedDate
      *
-     * @param \DateTime|null $closedDate closedDate
+     * @param \DateTime $closedDate closedDate
      *
      * @return $this
      */
-    public function setClosedDate(?\DateTime $closedDate): static
+    public function setClosedDate(\DateTime $closedDate): static
     {
         if (is_null($closedDate)) {
             throw new InvalidArgumentException('non-nullable closedDate cannot be null');
@@ -1404,9 +1518,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets followUpDate
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getFollowUpDate(): ?\DateTime
+    public function getFollowUpDate(): \DateTime
     {
         return $this->container['followUpDate'];
     }
@@ -1414,11 +1528,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets followUpDate
      *
-     * @param \DateTime|null $followUpDate followUpDate
+     * @param \DateTime $followUpDate followUpDate
      *
      * @return $this
      */
-    public function setFollowUpDate(?\DateTime $followUpDate): static
+    public function setFollowUpDate(\DateTime $followUpDate): static
     {
         if (is_null($followUpDate)) {
             throw new InvalidArgumentException('non-nullable followUpDate cannot be null');
@@ -1431,9 +1545,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets status
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getStatus(): ?bool
+    public function getStatus(): bool
     {
         return $this->container['status'];
     }
@@ -1441,11 +1555,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets status
      *
-     * @param bool|null $status status
+     * @param bool $status status
      *
      * @return $this
      */
-    public function setStatus(?bool $status): static
+    public function setStatus(bool $status): static
     {
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
@@ -1458,9 +1572,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets createdDate
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getCreatedDate(): ?\DateTime
+    public function getCreatedDate(): \DateTime
     {
         return $this->container['createdDate'];
     }
@@ -1468,11 +1582,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets createdDate
      *
-     * @param \DateTime|null $createdDate createdDate
+     * @param \DateTime $createdDate createdDate
      *
      * @return $this
      */
-    public function setCreatedDate(?\DateTime $createdDate): static
+    public function setCreatedDate(\DateTime $createdDate): static
     {
         if (is_null($createdDate)) {
             throw new InvalidArgumentException('non-nullable createdDate cannot be null');
@@ -1485,9 +1599,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets createdBy
      *
-     * @return string|null
+     * @return string
      */
-    public function getCreatedBy(): ?string
+    public function getCreatedBy(): string
     {
         return $this->container['createdBy'];
     }
@@ -1495,11 +1609,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets createdBy
      *
-     * @param string|null $createdBy createdBy
+     * @param string $createdBy createdBy
      *
      * @return $this
      */
-    public function setCreatedBy(?string $createdBy): static
+    public function setCreatedBy(string $createdBy): static
     {
         if (is_null($createdBy)) {
             throw new InvalidArgumentException('non-nullable createdBy cannot be null');
@@ -1512,9 +1626,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets modifiedDate
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getModifiedDate(): ?\DateTime
+    public function getModifiedDate(): \DateTime
     {
         return $this->container['modifiedDate'];
     }
@@ -1522,11 +1636,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets modifiedDate
      *
-     * @param \DateTime|null $modifiedDate modifiedDate
+     * @param \DateTime $modifiedDate modifiedDate
      *
      * @return $this
      */
-    public function setModifiedDate(?\DateTime $modifiedDate): static
+    public function setModifiedDate(\DateTime $modifiedDate): static
     {
         if (is_null($modifiedDate)) {
             throw new InvalidArgumentException('non-nullable modifiedDate cannot be null');
@@ -1539,9 +1653,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets modifiedBy
      *
-     * @return string|null
+     * @return string
      */
-    public function getModifiedBy(): ?string
+    public function getModifiedBy(): string
     {
         return $this->container['modifiedBy'];
     }
@@ -1549,11 +1663,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets modifiedBy
      *
-     * @param string|null $modifiedBy modifiedBy
+     * @param string $modifiedBy modifiedBy
      *
      * @return $this
      */
-    public function setModifiedBy(?string $modifiedBy): static
+    public function setModifiedBy(string $modifiedBy): static
     {
         if (is_null($modifiedBy)) {
             throw new InvalidArgumentException('non-nullable modifiedBy cannot be null');
@@ -1566,9 +1680,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets users
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\InvestmentsAccountUser[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\InvestmentsAccountUser[]
      */
-    public function getUsers(): ?array
+    public function getUsers(): array
     {
         return $this->container['users'];
     }
@@ -1576,11 +1690,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets users
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\InvestmentsAccountUser[]|null $users users
+     * @param \Equisoft\SDK\EquisoftConnect\Model\InvestmentsAccountUser[] $users users
      *
      * @return $this
      */
-    public function setUsers(?array $users): static
+    public function setUsers(array $users): static
     {
         if (is_null($users)) {
             throw new InvalidArgumentException('non-nullable users cannot be null');
@@ -1593,9 +1707,9 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets assets
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\InvestmentsAsset[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\InvestmentsAsset[]
      */
-    public function getAssets(): ?array
+    public function getAssets(): array
     {
         return $this->container['assets'];
     }
@@ -1603,11 +1717,11 @@ class InvestmentsAccount implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets assets
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\InvestmentsAsset[]|null $assets assets
+     * @param \Equisoft\SDK\EquisoftConnect\Model\InvestmentsAsset[] $assets assets
      *
      * @return $this
      */
-    public function setAssets(?array $assets): static
+    public function setAssets(array $assets): static
     {
         if (is_null($assets)) {
             throw new InvalidArgumentException('non-nullable assets cannot be null');

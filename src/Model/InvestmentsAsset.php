@@ -461,6 +461,51 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['assetType'] === null) {
+            $invalidProperties[] = "'assetType' can't be null";
+        }
+        if ($this->container['assetTypeDescription'] === null) {
+            $invalidProperties[] = "'assetTypeDescription' can't be null";
+        }
+        if ($this->container['cusip'] === null) {
+            $invalidProperties[] = "'cusip' can't be null";
+        }
+        if ($this->container['isin'] === null) {
+            $invalidProperties[] = "'isin' can't be null";
+        }
+        if ($this->container['tickerSymbolCode'] === null) {
+            $invalidProperties[] = "'tickerSymbolCode' can't be null";
+        }
+        if ($this->container['marketValue'] === null) {
+            $invalidProperties[] = "'marketValue' can't be null";
+        }
+        if ($this->container['marketValueUpdateDate'] === null) {
+            $invalidProperties[] = "'marketValueUpdateDate' can't be null";
+        }
+        if ($this->container['bookValue'] === null) {
+            $invalidProperties[] = "'bookValue' can't be null";
+        }
+        if ($this->container['notes'] === null) {
+            $invalidProperties[] = "'notes' can't be null";
+        }
+        if ($this->container['status'] === null) {
+            $invalidProperties[] = "'status' can't be null";
+        }
+        if ($this->container['reviewDate'] === null) {
+            $invalidProperties[] = "'reviewDate' can't be null";
+        }
+        if ($this->container['openedDate'] === null) {
+            $invalidProperties[] = "'openedDate' can't be null";
+        }
+        if ($this->container['closedDate'] === null) {
+            $invalidProperties[] = "'closedDate' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -479,9 +524,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -489,11 +534,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -506,9 +551,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -516,11 +561,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -533,9 +578,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets assetType
      *
-     * @return string|null
+     * @return string
      */
-    public function getAssetType(): ?string
+    public function getAssetType(): string
     {
         return $this->container['assetType'];
     }
@@ -543,11 +588,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets assetType
      *
-     * @param string|null $assetType assetType
+     * @param string $assetType assetType
      *
      * @return $this
      */
-    public function setAssetType(?string $assetType): static
+    public function setAssetType(string $assetType): static
     {
         if (is_null($assetType)) {
             throw new InvalidArgumentException('non-nullable assetType cannot be null');
@@ -560,9 +605,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets assetTypeDescription
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]
      */
-    public function getAssetTypeDescription(): ?array
+    public function getAssetTypeDescription(): array
     {
         return $this->container['assetTypeDescription'];
     }
@@ -570,11 +615,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets assetTypeDescription
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null $assetTypeDescription assetTypeDescription
+     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[] $assetTypeDescription assetTypeDescription
      *
      * @return $this
      */
-    public function setAssetTypeDescription(?array $assetTypeDescription): static
+    public function setAssetTypeDescription(array $assetTypeDescription): static
     {
         if (is_null($assetTypeDescription)) {
             throw new InvalidArgumentException('non-nullable assetTypeDescription cannot be null');
@@ -587,9 +632,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets cusip
      *
-     * @return string|null
+     * @return string
      */
-    public function getCusip(): ?string
+    public function getCusip(): string
     {
         return $this->container['cusip'];
     }
@@ -597,11 +642,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets cusip
      *
-     * @param string|null $cusip cusip
+     * @param string $cusip cusip
      *
      * @return $this
      */
-    public function setCusip(?string $cusip): static
+    public function setCusip(string $cusip): static
     {
         if (is_null($cusip)) {
             throw new InvalidArgumentException('non-nullable cusip cannot be null');
@@ -614,9 +659,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets isin
      *
-     * @return string|null
+     * @return string
      */
-    public function getIsin(): ?string
+    public function getIsin(): string
     {
         return $this->container['isin'];
     }
@@ -624,11 +669,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets isin
      *
-     * @param string|null $isin isin
+     * @param string $isin isin
      *
      * @return $this
      */
-    public function setIsin(?string $isin): static
+    public function setIsin(string $isin): static
     {
         if (is_null($isin)) {
             throw new InvalidArgumentException('non-nullable isin cannot be null');
@@ -641,9 +686,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets tickerSymbolCode
      *
-     * @return string|null
+     * @return string
      */
-    public function getTickerSymbolCode(): ?string
+    public function getTickerSymbolCode(): string
     {
         return $this->container['tickerSymbolCode'];
     }
@@ -651,11 +696,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets tickerSymbolCode
      *
-     * @param string|null $tickerSymbolCode tickerSymbolCode
+     * @param string $tickerSymbolCode tickerSymbolCode
      *
      * @return $this
      */
-    public function setTickerSymbolCode(?string $tickerSymbolCode): static
+    public function setTickerSymbolCode(string $tickerSymbolCode): static
     {
         if (is_null($tickerSymbolCode)) {
             throw new InvalidArgumentException('non-nullable tickerSymbolCode cannot be null');
@@ -668,9 +713,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets marketValue
      *
-     * @return float|null
+     * @return float
      */
-    public function getMarketValue(): ?float
+    public function getMarketValue(): float
     {
         return $this->container['marketValue'];
     }
@@ -678,11 +723,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets marketValue
      *
-     * @param float|null $marketValue marketValue
+     * @param float $marketValue marketValue
      *
      * @return $this
      */
-    public function setMarketValue(?float $marketValue): static
+    public function setMarketValue(float $marketValue): static
     {
         if (is_null($marketValue)) {
             throw new InvalidArgumentException('non-nullable marketValue cannot be null');
@@ -695,9 +740,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets marketValueUpdateDate
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getMarketValueUpdateDate(): ?\DateTime
+    public function getMarketValueUpdateDate(): \DateTime
     {
         return $this->container['marketValueUpdateDate'];
     }
@@ -705,11 +750,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets marketValueUpdateDate
      *
-     * @param \DateTime|null $marketValueUpdateDate marketValueUpdateDate
+     * @param \DateTime $marketValueUpdateDate marketValueUpdateDate
      *
      * @return $this
      */
-    public function setMarketValueUpdateDate(?\DateTime $marketValueUpdateDate): static
+    public function setMarketValueUpdateDate(\DateTime $marketValueUpdateDate): static
     {
         if (is_null($marketValueUpdateDate)) {
             throw new InvalidArgumentException('non-nullable marketValueUpdateDate cannot be null');
@@ -722,9 +767,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets bookValue
      *
-     * @return float|null
+     * @return float
      */
-    public function getBookValue(): ?float
+    public function getBookValue(): float
     {
         return $this->container['bookValue'];
     }
@@ -732,11 +777,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets bookValue
      *
-     * @param float|null $bookValue bookValue
+     * @param float $bookValue bookValue
      *
      * @return $this
      */
-    public function setBookValue(?float $bookValue): static
+    public function setBookValue(float $bookValue): static
     {
         if (is_null($bookValue)) {
             throw new InvalidArgumentException('non-nullable bookValue cannot be null');
@@ -749,9 +794,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets notes
      *
-     * @return string|null
+     * @return string
      */
-    public function getNotes(): ?string
+    public function getNotes(): string
     {
         return $this->container['notes'];
     }
@@ -759,11 +804,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets notes
      *
-     * @param string|null $notes notes
+     * @param string $notes notes
      *
      * @return $this
      */
-    public function setNotes(?string $notes): static
+    public function setNotes(string $notes): static
     {
         if (is_null($notes)) {
             throw new InvalidArgumentException('non-nullable notes cannot be null');
@@ -776,9 +821,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets status
      *
-     * @return string|null
+     * @return string
      */
-    public function getStatus(): ?string
+    public function getStatus(): string
     {
         return $this->container['status'];
     }
@@ -786,11 +831,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets status
      *
-     * @param string|null $status status
+     * @param string $status status
      *
      * @return $this
      */
-    public function setStatus(?string $status): static
+    public function setStatus(string $status): static
     {
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
@@ -803,9 +848,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets reviewDate
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getReviewDate(): ?\DateTime
+    public function getReviewDate(): \DateTime
     {
         return $this->container['reviewDate'];
     }
@@ -813,11 +858,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets reviewDate
      *
-     * @param \DateTime|null $reviewDate reviewDate
+     * @param \DateTime $reviewDate reviewDate
      *
      * @return $this
      */
-    public function setReviewDate(?\DateTime $reviewDate): static
+    public function setReviewDate(\DateTime $reviewDate): static
     {
         if (is_null($reviewDate)) {
             throw new InvalidArgumentException('non-nullable reviewDate cannot be null');
@@ -830,9 +875,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets openedDate
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getOpenedDate(): ?\DateTime
+    public function getOpenedDate(): \DateTime
     {
         return $this->container['openedDate'];
     }
@@ -840,11 +885,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets openedDate
      *
-     * @param \DateTime|null $openedDate openedDate
+     * @param \DateTime $openedDate openedDate
      *
      * @return $this
      */
-    public function setOpenedDate(?\DateTime $openedDate): static
+    public function setOpenedDate(\DateTime $openedDate): static
     {
         if (is_null($openedDate)) {
             throw new InvalidArgumentException('non-nullable openedDate cannot be null');
@@ -857,9 +902,9 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets closedDate
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getClosedDate(): ?\DateTime
+    public function getClosedDate(): \DateTime
     {
         return $this->container['closedDate'];
     }
@@ -867,11 +912,11 @@ class InvestmentsAsset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets closedDate
      *
-     * @param \DateTime|null $closedDate closedDate
+     * @param \DateTime $closedDate closedDate
      *
      * @return $this
      */
-    public function setClosedDate(?\DateTime $closedDate): static
+    public function setClosedDate(\DateTime $closedDate): static
     {
         if (is_null($closedDate)) {
             throw new InvalidArgumentException('non-nullable closedDate cannot be null');

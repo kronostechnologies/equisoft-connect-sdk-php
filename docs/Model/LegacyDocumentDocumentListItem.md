@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **subType** | **string** | Subtype of the document. | [optional]
 **name** | **string** | Name of the document. | [optional]
 **externalKey** | **string** | External key of the document. | [optional]
-**files** | [**\Equisoft\SDK\EquisoftConnect\Model\LegacyDocumentFile[]**](LegacyDocumentFile.md) | Files contained inside the document. | [optional]
+**files** | [**\Equisoft\SDK\EquisoftConnect\Model\LegacyDocumentFile[]**](LegacyDocumentFile.md) | Files contained inside the document. | [optional] [default to [[]]]
 **createdBy** | **string** | Email of user who created the document. | [optional]
 **createdOn** | **string** | Date of creation of the document. | [optional]
 **modifiedBy** | **string** | Email of user who last modified the document. | [optional]

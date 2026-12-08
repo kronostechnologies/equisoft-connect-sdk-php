@@ -492,42 +492,42 @@ class LegacyContactContactListItem implements ModelInterface, ArrayAccess, JsonS
         $this->setIfExists('uuid', $data ?? [], null);
         $this->setIfExists('typeContact', $data ?? [], null);
         $this->setIfExists('indOrg', $data ?? [], null);
-        $this->setIfExists('displayName', $data ?? [], null);
-        $this->setIfExists('firstName', $data ?? [], null);
-        $this->setIfExists('nickname', $data ?? [], null);
-        $this->setIfExists('middleName', $data ?? [], null);
-        $this->setIfExists('lastName', $data ?? [], null);
-        $this->setIfExists('corporationName', $data ?? [], null);
-        $this->setIfExists('corporationNameLine2', $data ?? [], null);
-        $this->setIfExists('rank', $data ?? [], null);
-        $this->setIfExists('facebookLink', $data ?? [], null);
-        $this->setIfExists('twitterLink', $data ?? [], null);
-        $this->setIfExists('linkedinLink', $data ?? [], null);
+        $this->setIfExists('displayName', $data ?? [], '');
+        $this->setIfExists('firstName', $data ?? [], '');
+        $this->setIfExists('nickname', $data ?? [], '');
+        $this->setIfExists('middleName', $data ?? [], '');
+        $this->setIfExists('lastName', $data ?? [], '');
+        $this->setIfExists('corporationName', $data ?? [], '');
+        $this->setIfExists('corporationNameLine2', $data ?? [], '');
+        $this->setIfExists('rank', $data ?? [], '');
+        $this->setIfExists('facebookLink', $data ?? [], '');
+        $this->setIfExists('twitterLink', $data ?? [], '');
+        $this->setIfExists('linkedinLink', $data ?? [], '');
         $this->setIfExists('avatar', $data ?? [], null);
-        $this->setIfExists('mainEmail', $data ?? [], null);
-        $this->setIfExists('mainPhone', $data ?? [], null);
-        $this->setIfExists('addressLine1', $data ?? [], null);
-        $this->setIfExists('addressLine2', $data ?? [], null);
-        $this->setIfExists('city', $data ?? [], null);
-        $this->setIfExists('stateProvince', $data ?? [], null);
+        $this->setIfExists('mainEmail', $data ?? [], '');
+        $this->setIfExists('mainPhone', $data ?? [], '');
+        $this->setIfExists('addressLine1', $data ?? [], '');
+        $this->setIfExists('addressLine2', $data ?? [], '');
+        $this->setIfExists('city', $data ?? [], '');
+        $this->setIfExists('stateProvince', $data ?? [], '');
         $this->setIfExists('country', $data ?? [], null);
-        $this->setIfExists('postalCode', $data ?? [], null);
-        $this->setIfExists('civicNumber', $data ?? [], null);
-        $this->setIfExists('road', $data ?? [], null);
-        $this->setIfExists('extType', $data ?? [], null);
-        $this->setIfExists('extNumber', $data ?? [], null);
+        $this->setIfExists('postalCode', $data ?? [], '');
+        $this->setIfExists('civicNumber', $data ?? [], '');
+        $this->setIfExists('road', $data ?? [], '');
+        $this->setIfExists('extType', $data ?? [], '');
+        $this->setIfExists('extNumber', $data ?? [], '');
         $this->setIfExists('birthdate', $data ?? [], null);
-        $this->setIfExists('gender', $data ?? [], null);
-        $this->setIfExists('customerNumber', $data ?? [], null);
+        $this->setIfExists('gender', $data ?? [], '');
+        $this->setIfExists('customerNumber', $data ?? [], '');
         $this->setIfExists('dateModified', $data ?? [], null);
         $this->setIfExists('dateCreated', $data ?? [], null);
         $this->setIfExists('lastUpdateDate', $data ?? [], null);
         $this->setIfExists('spouseId', $data ?? [], null);
-        $this->setIfExists('spouseDisplayName', $data ?? [], null);
-        $this->setIfExists('spouseFirstName', $data ?? [], null);
-        $this->setIfExists('spouseLastName', $data ?? [], null);
+        $this->setIfExists('spouseDisplayName', $data ?? [], '');
+        $this->setIfExists('spouseFirstName', $data ?? [], '');
+        $this->setIfExists('spouseLastName', $data ?? [], '');
         $this->setIfExists('spouseBirthdate', $data ?? [], null);
-        $this->setIfExists('spouseGender', $data ?? [], null);
+        $this->setIfExists('spouseGender', $data ?? [], '');
         $this->setIfExists('class', $data ?? [], null);
         $this->setIfExists('classIds', $data ?? [], null);
     }
@@ -1181,7 +1181,7 @@ class LegacyContactContactListItem implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets country
      *
-     * @param mixed|null $country Country of the contact.
+     * @param mixed|null $country country
      *
      * @return $this
      */

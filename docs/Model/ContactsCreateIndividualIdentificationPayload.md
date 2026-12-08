@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **firstName** | **string** | Individual&#39;s first name |
 **lastName** | **string** | Individual&#39;s middle name |
-**gender** | **mixed** | Individual&#39;s gender. Either MALE, FEMALE or UNKNOWN. |
+**gender** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsGender**](ContactsGender.md) | Individual&#39;s gender. Either MALE, FEMALE or UNKNOWN. |
 **title** | **int** | Individual&#39;s title.              Refer to the values provided by the FieldValue endpoint with fieldName CIVILITY_TITLE. | [optional]
 **middleName** | **string** | Individual&#39;s maiden name | [optional]
 **maidenName** | **string** | Individual&#39;s last name | [optional]

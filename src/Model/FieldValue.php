@@ -262,8 +262,8 @@ class FieldValue implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('label', $data ?? [], null);
-        $this->setIfExists('systemName', $data ?? [], null);
-        $this->setIfExists('translations', $data ?? [], null);
+        $this->setIfExists('systemName', $data ?? [], '');
+        $this->setIfExists('translations', $data ?? [], [[]]);
     }
 
     /**

@@ -1040,7 +1040,6 @@ class LegacyFinancePlan implements ModelInterface, ArrayAccess, JsonSerializable
      * Gets mutualFunds
      *
      * @return \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAsset[]|null
-     * @deprecated
      */
     public function getMutualFunds(): ?array
     {
@@ -1053,7 +1052,6 @@ class LegacyFinancePlan implements ModelInterface, ArrayAccess, JsonSerializable
      * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAsset[]|null $mutualFunds Deprecated: Use assets instead. List of asset.
      *
      * @return $this
-     * @deprecated
      */
     public function setMutualFunds(?array $mutualFunds): static
     {
@@ -1069,7 +1067,6 @@ class LegacyFinancePlan implements ModelInterface, ArrayAccess, JsonSerializable
      * Gets segregatedFunds
      *
      * @return \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAsset[]|null
-     * @deprecated
      */
     public function getSegregatedFunds(): ?array
     {
@@ -1082,7 +1079,6 @@ class LegacyFinancePlan implements ModelInterface, ArrayAccess, JsonSerializable
      * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAsset[]|null $segregatedFunds Deprecated: Use assets instead. List of segregated funds.
      *
      * @return $this
-     * @deprecated
      */
     public function setSegregatedFunds(?array $segregatedFunds): static
     {
@@ -1098,7 +1094,6 @@ class LegacyFinancePlan implements ModelInterface, ArrayAccess, JsonSerializable
      * Gets gics
      *
      * @return \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAsset[]|null
-     * @deprecated
      */
     public function getGics(): ?array
     {
@@ -1111,7 +1106,6 @@ class LegacyFinancePlan implements ModelInterface, ArrayAccess, JsonSerializable
      * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAsset[]|null $gics Deprecated: Use assets instead. List of gics.
      *
      * @return $this
-     * @deprecated
      */
     public function setGics(?array $gics): static
     {
@@ -1127,7 +1121,6 @@ class LegacyFinancePlan implements ModelInterface, ArrayAccess, JsonSerializable
      * Gets shares
      *
      * @return \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAsset[]|null
-     * @deprecated
      */
     public function getShares(): ?array
     {
@@ -1140,7 +1133,6 @@ class LegacyFinancePlan implements ModelInterface, ArrayAccess, JsonSerializable
      * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAsset[]|null $shares Deprecated: Use assets instead. List of shares.
      *
      * @return $this
-     * @deprecated
      */
     public function setShares(?array $shares): static
     {
@@ -1156,7 +1148,6 @@ class LegacyFinancePlan implements ModelInterface, ArrayAccess, JsonSerializable
      * Gets bankAccounts
      *
      * @return \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAsset[]|null
-     * @deprecated
      */
     public function getBankAccounts(): ?array
     {
@@ -1169,7 +1160,6 @@ class LegacyFinancePlan implements ModelInterface, ArrayAccess, JsonSerializable
      * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyFinanceAsset[]|null $bankAccounts Deprecated: Use assets instead. List of bank accounts.
      *
      * @return $this
-     * @deprecated
      */
     public function setBankAccounts(?array $bankAccounts): static
     {

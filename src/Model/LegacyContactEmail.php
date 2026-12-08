@@ -323,7 +323,7 @@ class LegacyContactEmail implements ModelInterface, ArrayAccess, JsonSerializabl
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('main', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
-        $this->setIfExists('typeId', $data ?? [], null);
+        $this->setIfExists('typeId', $data ?? [], 0);
         $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('notes', $data ?? [], null);
         $this->setIfExists('locked', $data ?? [], null);

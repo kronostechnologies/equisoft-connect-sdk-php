@@ -286,11 +286,11 @@ class MovementClientBaseUsingDistributionListMovementPayload extends MovementMov
         parent::__construct($data);
 
         $this->setIfExists('date', $data ?? [], null);
-        $this->setIfExists('sourceDatabase', $data ?? [], null);
-        $this->setIfExists('sourceUser', $data ?? [], null);
-        $this->setIfExists('sourceDistributionList', $data ?? [], null);
-        $this->setIfExists('destinationDatabase', $data ?? [], null);
-        $this->setIfExists('destinationUser', $data ?? [], null);
+        $this->setIfExists('sourceDatabase', $data ?? [], '');
+        $this->setIfExists('sourceUser', $data ?? [], '');
+        $this->setIfExists('sourceDistributionList', $data ?? [], '');
+        $this->setIfExists('destinationDatabase', $data ?? [], '');
+        $this->setIfExists('destinationUser', $data ?? [], '');
         $this->setIfExists('transferOption', $data ?? [], null);
     }
 

@@ -279,6 +279,12 @@ class MovementDistributionList implements ModelInterface, ArrayAccess, JsonSeria
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['label'] === null) {
+            $invalidProperties[] = "'label' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -297,9 +303,9 @@ class MovementDistributionList implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -307,11 +313,11 @@ class MovementDistributionList implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets id
      *
-     * @param int|null $id Unique numerical identifier.
+     * @param int $id Unique numerical identifier.
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -324,9 +330,9 @@ class MovementDistributionList implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets label
      *
-     * @return string|null
+     * @return string
      */
-    public function getLabel(): ?string
+    public function getLabel(): string
     {
         return $this->container['label'];
     }
@@ -334,11 +340,11 @@ class MovementDistributionList implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets label
      *
-     * @param string|null $label Label.
+     * @param string $label Label.
      *
      * @return $this
      */
-    public function setLabel(?string $label): static
+    public function setLabel(string $label): static
     {
         if (is_null($label)) {
             throw new InvalidArgumentException('non-nullable label cannot be null');

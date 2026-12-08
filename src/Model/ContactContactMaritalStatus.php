@@ -300,6 +300,9 @@ class ContactContactMaritalStatus implements ModelInterface, ArrayAccess, JsonSe
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -318,9 +321,9 @@ class ContactContactMaritalStatus implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -328,11 +331,11 @@ class ContactContactMaritalStatus implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets id
      *
-     * @param int|null $id Marital status unique identifier
+     * @param int $id Marital status unique identifier
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -423,7 +426,7 @@ class ContactContactMaritalStatus implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets status
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null $status status
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null $status Marital status current status
      *
      * @return $this
      */
@@ -457,7 +460,7 @@ class ContactContactMaritalStatus implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets marriageContract
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null $marriageContract marriageContract
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValue|null $marriageContract Marriage contract type
      *
      * @return $this
      */

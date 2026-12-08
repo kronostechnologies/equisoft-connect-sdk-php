@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**classes** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue[]**](ContactsContactFieldValue.md) |  |
-**categories** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue[]**](ContactsContactFieldValue.md) |  | [optional]
-**distributionLists** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue[]**](ContactsContactFieldValue.md) |  |
-**hobbies** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue[]**](ContactsContactFieldValue.md) |  |
-**referredBy** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue[]**](ContactsContactFieldValue.md) |  |
-**industries** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue[]**](ContactsContactFieldValue.md) |  |
+**classes** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue[]**](ContactsContactFieldValue.md) |  | [default to [[]]]
+**categories** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue[]**](ContactsContactFieldValue.md) |  | [optional] [default to [[]]]
+**distributionLists** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue[]**](ContactsContactFieldValue.md) |  | [default to [[]]]
+**hobbies** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue[]**](ContactsContactFieldValue.md) |  | [default to [[]]]
+**referredBy** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue[]**](ContactsContactFieldValue.md) |  | [default to [[]]]
+**industries** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue[]**](ContactsContactFieldValue.md) |  | [default to [[]]]
 **segmentation1** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue**](ContactsContactFieldValue.md) |  | [optional]
 **segmentation2** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue**](ContactsContactFieldValue.md) |  | [optional]
 **segmentation3** | [**\Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue**](ContactsContactFieldValue.md) |  | [optional]

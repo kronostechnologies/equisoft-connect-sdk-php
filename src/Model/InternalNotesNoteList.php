@@ -248,7 +248,7 @@ class InternalNotesNoteList implements ModelInterface, ArrayAccess, JsonSerializ
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('notes', $data ?? [], null);
+        $this->setIfExists('notes', $data ?? [], [[]]);
         $this->setIfExists('legacyNote', $data ?? [], null);
     }
 

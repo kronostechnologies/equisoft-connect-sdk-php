@@ -242,7 +242,7 @@ class GatewaysListCredentialsResponse implements ModelInterface, ArrayAccess, Js
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('credentials', $data ?? [], null);
+        $this->setIfExists('credentials', $data ?? [], [[]]);
     }
 
     /**

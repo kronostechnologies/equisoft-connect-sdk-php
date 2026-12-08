@@ -398,6 +398,33 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['uniqueCode'] === null) {
+            $invalidProperties[] = "'uniqueCode' can't be null";
+        }
+        if ($this->container['fundCode'] === null) {
+            $invalidProperties[] = "'fundCode' can't be null";
+        }
+        if ($this->container['fundName'] === null) {
+            $invalidProperties[] = "'fundName' can't be null";
+        }
+        if ($this->container['fundCategoryName'] === null) {
+            $invalidProperties[] = "'fundCategoryName' can't be null";
+        }
+        if ($this->container['cusip'] === null) {
+            $invalidProperties[] = "'cusip' can't be null";
+        }
+        if ($this->container['masterFund'] === null) {
+            $invalidProperties[] = "'masterFund' can't be null";
+        }
+        if ($this->container['masterUniqueCode'] === null) {
+            $invalidProperties[] = "'masterUniqueCode' can't be null";
+        }
+        if ($this->container['masterFundCode'] === null) {
+            $invalidProperties[] = "'masterFundCode' can't be null";
+        }
         $allowedValues = self::getStatusAllowableValues();
         if (!is_null($this->container['status']) && !in_array($this->container['status'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -407,6 +434,9 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
             );
         }
 
+        if ($this->container['symbol'] === null) {
+            $invalidProperties[] = "'symbol' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -425,9 +455,9 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -435,11 +465,11 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -452,9 +482,9 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets uniqueCode
      *
-     * @return string|null
+     * @return string
      */
-    public function getUniqueCode(): ?string
+    public function getUniqueCode(): string
     {
         return $this->container['uniqueCode'];
     }
@@ -462,11 +492,11 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets uniqueCode
      *
-     * @param string|null $uniqueCode uniqueCode
+     * @param string $uniqueCode uniqueCode
      *
      * @return $this
      */
-    public function setUniqueCode(?string $uniqueCode): static
+    public function setUniqueCode(string $uniqueCode): static
     {
         if (is_null($uniqueCode)) {
             throw new InvalidArgumentException('non-nullable uniqueCode cannot be null');
@@ -479,9 +509,9 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets fundCode
      *
-     * @return string|null
+     * @return string
      */
-    public function getFundCode(): ?string
+    public function getFundCode(): string
     {
         return $this->container['fundCode'];
     }
@@ -489,11 +519,11 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets fundCode
      *
-     * @param string|null $fundCode fundCode
+     * @param string $fundCode fundCode
      *
      * @return $this
      */
-    public function setFundCode(?string $fundCode): static
+    public function setFundCode(string $fundCode): static
     {
         if (is_null($fundCode)) {
             throw new InvalidArgumentException('non-nullable fundCode cannot be null');
@@ -506,9 +536,9 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets fundName
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]
      */
-    public function getFundName(): ?array
+    public function getFundName(): array
     {
         return $this->container['fundName'];
     }
@@ -516,11 +546,11 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets fundName
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null $fundName fundName
+     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[] $fundName fundName
      *
      * @return $this
      */
-    public function setFundName(?array $fundName): static
+    public function setFundName(array $fundName): static
     {
         if (is_null($fundName)) {
             throw new InvalidArgumentException('non-nullable fundName cannot be null');
@@ -533,9 +563,9 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets fundCategoryName
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]
      */
-    public function getFundCategoryName(): ?array
+    public function getFundCategoryName(): array
     {
         return $this->container['fundCategoryName'];
     }
@@ -543,11 +573,11 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets fundCategoryName
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null $fundCategoryName fundCategoryName
+     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[] $fundCategoryName fundCategoryName
      *
      * @return $this
      */
-    public function setFundCategoryName(?array $fundCategoryName): static
+    public function setFundCategoryName(array $fundCategoryName): static
     {
         if (is_null($fundCategoryName)) {
             throw new InvalidArgumentException('non-nullable fundCategoryName cannot be null');
@@ -560,9 +590,9 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets cusip
      *
-     * @return string|null
+     * @return string
      */
-    public function getCusip(): ?string
+    public function getCusip(): string
     {
         return $this->container['cusip'];
     }
@@ -570,11 +600,11 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets cusip
      *
-     * @param string|null $cusip cusip
+     * @param string $cusip cusip
      *
      * @return $this
      */
-    public function setCusip(?string $cusip): static
+    public function setCusip(string $cusip): static
     {
         if (is_null($cusip)) {
             throw new InvalidArgumentException('non-nullable cusip cannot be null');
@@ -587,9 +617,9 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets masterFund
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getMasterFund(): ?bool
+    public function getMasterFund(): bool
     {
         return $this->container['masterFund'];
     }
@@ -597,11 +627,11 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets masterFund
      *
-     * @param bool|null $masterFund masterFund
+     * @param bool $masterFund masterFund
      *
      * @return $this
      */
-    public function setMasterFund(?bool $masterFund): static
+    public function setMasterFund(bool $masterFund): static
     {
         if (is_null($masterFund)) {
             throw new InvalidArgumentException('non-nullable masterFund cannot be null');
@@ -614,9 +644,9 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets masterUniqueCode
      *
-     * @return string|null
+     * @return string
      */
-    public function getMasterUniqueCode(): ?string
+    public function getMasterUniqueCode(): string
     {
         return $this->container['masterUniqueCode'];
     }
@@ -624,11 +654,11 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets masterUniqueCode
      *
-     * @param string|null $masterUniqueCode masterUniqueCode
+     * @param string $masterUniqueCode masterUniqueCode
      *
      * @return $this
      */
-    public function setMasterUniqueCode(?string $masterUniqueCode): static
+    public function setMasterUniqueCode(string $masterUniqueCode): static
     {
         if (is_null($masterUniqueCode)) {
             throw new InvalidArgumentException('non-nullable masterUniqueCode cannot be null');
@@ -641,9 +671,9 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets masterFundCode
      *
-     * @return string|null
+     * @return string
      */
-    public function getMasterFundCode(): ?string
+    public function getMasterFundCode(): string
     {
         return $this->container['masterFundCode'];
     }
@@ -651,11 +681,11 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets masterFundCode
      *
-     * @param string|null $masterFundCode masterFundCode
+     * @param string $masterFundCode masterFundCode
      *
      * @return $this
      */
-    public function setMasterFundCode(?string $masterFundCode): static
+    public function setMasterFundCode(string $masterFundCode): static
     {
         if (is_null($masterFundCode)) {
             throw new InvalidArgumentException('non-nullable masterFundCode cannot be null');
@@ -842,9 +872,9 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets symbol
      *
-     * @return string|null
+     * @return string
      */
-    public function getSymbol(): ?string
+    public function getSymbol(): string
     {
         return $this->container['symbol'];
     }
@@ -852,11 +882,11 @@ class InvestmentsCannexProduct implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets symbol
      *
-     * @param string|null $symbol symbol
+     * @param string $symbol symbol
      *
      * @return $this
      */
-    public function setSymbol(?string $symbol): static
+    public function setSymbol(string $symbol): static
     {
         if (is_null($symbol)) {
             throw new InvalidArgumentException('non-nullable symbol cannot be null');

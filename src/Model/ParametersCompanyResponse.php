@@ -363,6 +363,9 @@ class ParametersCompanyResponse implements ModelInterface, ArrayAccess, JsonSeri
     {
         $invalidProperties = [];
 
+        if ($this->container['enterprise'] === null) {
+            $invalidProperties[] = "'enterprise' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -415,9 +418,9 @@ class ParametersCompanyResponse implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets enterprise
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getEnterprise(): ?bool
+    public function getEnterprise(): bool
     {
         return $this->container['enterprise'];
     }
@@ -425,11 +428,11 @@ class ParametersCompanyResponse implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets enterprise
      *
-     * @param bool|null $enterprise If the company is the db enterprise
+     * @param bool $enterprise If the company is the db enterprise
      *
      * @return $this
      */
-    public function setEnterprise(?bool $enterprise): static
+    public function setEnterprise(bool $enterprise): static
     {
         if (is_null($enterprise)) {
             throw new InvalidArgumentException('non-nullable enterprise cannot be null');

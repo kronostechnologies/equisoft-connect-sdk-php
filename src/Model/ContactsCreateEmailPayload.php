@@ -261,7 +261,7 @@ class ContactsCreateEmailPayload implements ModelInterface, ArrayAccess, JsonSer
     public function __construct(?array $data = null)
     {
         $this->setIfExists('type', $data ?? [], null);
-        $this->setIfExists('isMain', $data ?? [], null);
+        $this->setIfExists('isMain', $data ?? [], false);
         $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('notes', $data ?? [], null);
     }

@@ -320,11 +320,11 @@ class ContactsCreateSegmentationPayload implements ModelInterface, ArrayAccess, 
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('classes', $data ?? [], null);
-        $this->setIfExists('distributionLists', $data ?? [], null);
-        $this->setIfExists('hobbies', $data ?? [], null);
-        $this->setIfExists('referredBy', $data ?? [], null);
-        $this->setIfExists('industries', $data ?? [], null);
+        $this->setIfExists('classes', $data ?? [], [[]]);
+        $this->setIfExists('distributionLists', $data ?? [], [[]]);
+        $this->setIfExists('hobbies', $data ?? [], [[]]);
+        $this->setIfExists('referredBy', $data ?? [], [[]]);
+        $this->setIfExists('industries', $data ?? [], [[]]);
         $this->setIfExists('segmentation1', $data ?? [], null);
         $this->setIfExists('segmentation2', $data ?? [], null);
         $this->setIfExists('segmentation3', $data ?? [], null);

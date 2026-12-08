@@ -348,7 +348,7 @@ class LegacyContactMaritalStatus implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets dateStart
      *
-     * @param mixed|null $dateStart Start date of the marital status.
+     * @param mixed|null $dateStart dateStart
      *
      * @return $this
      */

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** |  |
-**users** | [**\Equisoft\SDK\EquisoftConnect\Model\GatewaysAccessesUser[]**](GatewaysAccessesUser.md) |  |
+**users** | [**\Equisoft\SDK\EquisoftConnect\Model\GatewaysAccessesUser[]**](GatewaysAccessesUser.md) |  | [default to [[]]]
 **clientKey** | **string** |  |
 **version** | **string** |  | [default to 'NATIVE']
 

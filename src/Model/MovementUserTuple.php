@@ -313,7 +313,7 @@ class MovementUserTuple implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets from
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser $from from
+     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser $from From user.
      *
      * @return $this
      */
@@ -340,7 +340,7 @@ class MovementUserTuple implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets to
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser $to to
+     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser $to To user.
      *
      * @return $this
      */

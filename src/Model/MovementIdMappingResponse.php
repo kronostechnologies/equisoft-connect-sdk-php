@@ -272,6 +272,9 @@ class MovementIdMappingResponse implements ModelInterface, ArrayAccess, JsonSeri
     {
         $invalidProperties = [];
 
+        if ($this->container['entities'] === null) {
+            $invalidProperties[] = "'entities' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -290,9 +293,9 @@ class MovementIdMappingResponse implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets entities
      *
-     * @return array<string,\Equisoft\SDK\EquisoftConnect\Model\MovementMovedEntityEntry[]>|null
+     * @return array<string,\Equisoft\SDK\EquisoftConnect\Model\MovementMovedEntityEntry[]>
      */
-    public function getEntities(): ?array
+    public function getEntities(): array
     {
         return $this->container['entities'];
     }
@@ -300,11 +303,11 @@ class MovementIdMappingResponse implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets entities
      *
-     * @param array<string,\Equisoft\SDK\EquisoftConnect\Model\MovementMovedEntityEntry[]>|null $entities List of entity, indexed by entity type
+     * @param array<string,\Equisoft\SDK\EquisoftConnect\Model\MovementMovedEntityEntry[]> $entities List of entity, indexed by entity type
      *
      * @return $this
      */
-    public function setEntities(?array $entities): static
+    public function setEntities(array $entities): static
     {
         if (is_null($entities)) {
             throw new InvalidArgumentException('non-nullable entities cannot be null');

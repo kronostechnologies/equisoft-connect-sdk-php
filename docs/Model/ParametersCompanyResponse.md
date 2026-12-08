@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | Id of the company, or null if it is the enterprise | [optional]
-**enterprise** | **bool** | If the company is the db enterprise | [optional]
+**enterprise** | **bool** | If the company is the db enterprise |
 **name** | **string** |  | [optional]
 **nameLine2** | **string** |  | [optional]
 **addressLine1** | **string** |  | [optional]

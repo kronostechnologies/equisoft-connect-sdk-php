@@ -249,7 +249,7 @@ class TasksListTaskResponse implements ModelInterface, ArrayAccess, JsonSerializ
     public function __construct(?array $data = null)
     {
         $this->setIfExists('nextPageToken', $data ?? [], null);
-        $this->setIfExists('items', $data ?? [], null);
+        $this->setIfExists('items', $data ?? [], [[]]);
     }
 
     /**

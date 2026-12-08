@@ -67,6 +67,7 @@ docs/Model/ContactsDateCustomField.md
 docs/Model/ContactsEmail.md
 docs/Model/ContactsFieldValueCreateCustomFieldPayload.md
 docs/Model/ContactsFieldValueCustomField.md
+docs/Model/ContactsGender.md
 docs/Model/ContactsIdentification.md
 docs/Model/ContactsIndividualIdentification.md
 docs/Model/ContactsInvestmentObjective.md
@@ -329,6 +330,7 @@ docs/Model/OpportunityCreateOpportunityPayload.md
 docs/Model/OpportunityOpportunity.md
 docs/Model/OpportunityPatchOpportunityPayload.md
 docs/Model/ParametersCompanyResponse.md
+docs/Model/ScrapeJobStatus.md
 docs/Model/TasksCreateTaskPayload.md
 docs/Model/TasksCreateTaskResponse.md
 docs/Model/TasksDueDateFilter.md
@@ -345,6 +347,7 @@ docs/Model/UsersCreateUserPayload.md
 docs/Model/UsersDeleteUserPayload.md
 docs/Model/UsersListUsersResponse.md
 docs/Model/UsersRole.md
+docs/Model/UsersType.md
 docs/Model/UsersUpdateUserPayload.md
 docs/Model/UsersUser.md
 docs/Model/UsersUserGroup.md
@@ -418,6 +421,7 @@ src/Model/ContactsDateCustomField.php
 src/Model/ContactsEmail.php
 src/Model/ContactsFieldValueCreateCustomFieldPayload.php
 src/Model/ContactsFieldValueCustomField.php
+src/Model/ContactsGender.php
 src/Model/ContactsIdentification.php
 src/Model/ContactsIndividualIdentification.php
 src/Model/ContactsInvestmentObjective.php
@@ -681,6 +685,7 @@ src/Model/OpportunityCreateOpportunityPayload.php
 src/Model/OpportunityOpportunity.php
 src/Model/OpportunityPatchOpportunityPayload.php
 src/Model/ParametersCompanyResponse.php
+src/Model/ScrapeJobStatus.php
 src/Model/TasksCreateTaskPayload.php
 src/Model/TasksCreateTaskResponse.php
 src/Model/TasksDueDateFilter.php
@@ -697,8 +702,12 @@ src/Model/UsersCreateUserPayload.php
 src/Model/UsersDeleteUserPayload.php
 src/Model/UsersListUsersResponse.php
 src/Model/UsersRole.php
+src/Model/UsersType.php
 src/Model/UsersUpdateUserPayload.php
 src/Model/UsersUser.php
 src/Model/UsersUserGroup.php
 src/Model/UsersUserIdentity.php
 src/ObjectSerializer.php
+tests/Model/ContactsGenderTest.php
+tests/Model/ScrapeJobStatusTest.php
+tests/Model/UsersTypeTest.php

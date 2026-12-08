@@ -342,6 +342,18 @@ class ExtractionsExtraction implements ModelInterface, ArrayAccess, JsonSerializ
     {
         $invalidProperties = [];
 
+        if ($this->container['uuid'] === null) {
+            $invalidProperties[] = "'uuid' can't be null";
+        }
+        if ($this->container['status'] === null) {
+            $invalidProperties[] = "'status' can't be null";
+        }
+        if ($this->container['scheduledAt'] === null) {
+            $invalidProperties[] = "'scheduledAt' can't be null";
+        }
+        if ($this->container['details'] === null) {
+            $invalidProperties[] = "'details' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -564,9 +576,9 @@ class ExtractionsExtraction implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets uuid
      *
-     * @return string|null
+     * @return string
      */
-    public function getUuid(): ?string
+    public function getUuid(): string
     {
         return $this->container['uuid'];
     }
@@ -574,11 +586,11 @@ class ExtractionsExtraction implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets uuid
      *
-     * @param string|null $uuid Unique identifier of the created extraction.
+     * @param string $uuid Unique identifier of the created extraction.
      *
      * @return $this
      */
-    public function setUuid(?string $uuid): static
+    public function setUuid(string $uuid): static
     {
         if (is_null($uuid)) {
             throw new InvalidArgumentException('non-nullable uuid cannot be null');
@@ -591,9 +603,9 @@ class ExtractionsExtraction implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets status
      *
-     * @return string|null
+     * @return string
      */
-    public function getStatus(): ?string
+    public function getStatus(): string
     {
         return $this->container['status'];
     }
@@ -601,11 +613,11 @@ class ExtractionsExtraction implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets status
      *
-     * @param string|null $status Status of the extraction.
+     * @param string $status Status of the extraction.
      *
      * @return $this
      */
-    public function setStatus(?string $status): static
+    public function setStatus(string $status): static
     {
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
@@ -618,9 +630,9 @@ class ExtractionsExtraction implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets scheduledAt
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getScheduledAt(): ?\DateTime
+    public function getScheduledAt(): \DateTime
     {
         return $this->container['scheduledAt'];
     }
@@ -628,11 +640,11 @@ class ExtractionsExtraction implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets scheduledAt
      *
-     * @param \DateTime|null $scheduledAt Date and time when the extraction is scheduled.
+     * @param \DateTime $scheduledAt Date and time when the extraction is scheduled.
      *
      * @return $this
      */
-    public function setScheduledAt(?\DateTime $scheduledAt): static
+    public function setScheduledAt(\DateTime $scheduledAt): static
     {
         if (is_null($scheduledAt)) {
             throw new InvalidArgumentException('non-nullable scheduledAt cannot be null');
@@ -645,9 +657,9 @@ class ExtractionsExtraction implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets details
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\ExtractionsDetails|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\ExtractionsDetails
      */
-    public function getDetails(): ?\Equisoft\SDK\EquisoftConnect\Model\ExtractionsDetails
+    public function getDetails(): \Equisoft\SDK\EquisoftConnect\Model\ExtractionsDetails
     {
         return $this->container['details'];
     }
@@ -655,11 +667,11 @@ class ExtractionsExtraction implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets details
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\ExtractionsDetails|null $details details
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ExtractionsDetails $details Details of the extraction.
      *
      * @return $this
      */
-    public function setDetails(?\Equisoft\SDK\EquisoftConnect\Model\ExtractionsDetails $details): static
+    public function setDetails(\Equisoft\SDK\EquisoftConnect\Model\ExtractionsDetails $details): static
     {
         if (is_null($details)) {
             throw new InvalidArgumentException('non-nullable details cannot be null');

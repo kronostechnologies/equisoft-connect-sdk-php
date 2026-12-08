@@ -374,7 +374,7 @@ class ContactPatchDto implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets value
      *
-     * @param mixed|null $value Value to assign
+     * @param mixed|null $value value
      *
      * @return $this
      */

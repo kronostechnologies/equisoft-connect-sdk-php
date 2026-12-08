@@ -60,7 +60,7 @@ class GroupUsersUserOrGroup implements ModelInterface, ArrayAccess, JsonSerializ
     protected static array $openAPITypes = [
         'id' => 'int',
         'displayName' => 'string',
-        'type' => 'string'
+        'type' => '\Equisoft\SDK\EquisoftConnect\Model\UsersType'
     ];
 
     /**
@@ -239,23 +239,6 @@ class GroupUsersUserOrGroup implements ModelInterface, ArrayAccess, JsonSerializ
         return self::$openAPIModelName;
     }
 
-    public const TYPE_USER = 'USER';
-    public const TYPE_GROUP = 'GROUP';
-    public const TYPE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public static function getTypeAllowableValues()
-    {
-        return [
-            self::TYPE_USER,
-            self::TYPE_GROUP,
-            self::TYPE_UNKNOWN_DEFAULT_OPEN_API,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -303,15 +286,15 @@ class GroupUsersUserOrGroup implements ModelInterface, ArrayAccess, JsonSerializ
     {
         $invalidProperties = [];
 
-        $allowedValues = self::getTypeAllowableValues();
-        if (!is_null($this->container['type']) && !in_array($this->container['type'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'type', must be one of '%s'",
-                $this->container['type'],
-                implode("', '", $allowedValues)
-            );
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
         }
-
+        if ($this->container['displayName'] === null) {
+            $invalidProperties[] = "'displayName' can't be null";
+        }
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -330,9 +313,9 @@ class GroupUsersUserOrGroup implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -340,11 +323,11 @@ class GroupUsersUserOrGroup implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets id
      *
-     * @param int|null $id Id.
+     * @param int $id Id.
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -357,9 +340,9 @@ class GroupUsersUserOrGroup implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets displayName
      *
-     * @return string|null
+     * @return string
      */
-    public function getDisplayName(): ?string
+    public function getDisplayName(): string
     {
         return $this->container['displayName'];
     }
@@ -367,11 +350,11 @@ class GroupUsersUserOrGroup implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets displayName
      *
-     * @param string|null $displayName Display name.
+     * @param string $displayName Display name.
      *
      * @return $this
      */
-    public function setDisplayName(?string $displayName): static
+    public function setDisplayName(string $displayName): static
     {
         if (is_null($displayName)) {
             throw new InvalidArgumentException('non-nullable displayName cannot be null');
@@ -384,9 +367,9 @@ class GroupUsersUserOrGroup implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets type
      *
-     * @return string|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\UsersType
      */
-    public function getType(): ?string
+    public function getType(): \Equisoft\SDK\EquisoftConnect\Model\UsersType
     {
         return $this->container['type'];
     }
@@ -394,18 +377,14 @@ class GroupUsersUserOrGroup implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets type
      *
-     * @param string|null $type Type.
+     * @param \Equisoft\SDK\EquisoftConnect\Model\UsersType $type Type.
      *
      * @return $this
      */
-    public function setType(?string $type): static
+    public function setType(\Equisoft\SDK\EquisoftConnect\Model\UsersType $type): static
     {
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
-        }
-        $allowedValues = self::getTypeAllowableValues();
-        if (!in_array($type, $allowedValues, true)) {
-            $type = self::TYPE_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['type'] = $type;
 

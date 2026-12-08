@@ -243,7 +243,7 @@ class LegacyDocumentDocumentPayload implements ModelInterface, ArrayAccess, Json
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('documents', $data ?? [], null);
+        $this->setIfExists('documents', $data ?? [], [[]]);
     }
 
     /**

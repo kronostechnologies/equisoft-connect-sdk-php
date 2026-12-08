@@ -272,6 +272,9 @@ class DocumentsDocumentContact implements ModelInterface, ArrayAccess, JsonSeria
     {
         $invalidProperties = [];
 
+        if ($this->container['uuid'] === null) {
+            $invalidProperties[] = "'uuid' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -290,9 +293,9 @@ class DocumentsDocumentContact implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets uuid
      *
-     * @return string|null
+     * @return string
      */
-    public function getUuid(): ?string
+    public function getUuid(): string
     {
         return $this->container['uuid'];
     }
@@ -300,11 +303,11 @@ class DocumentsDocumentContact implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets uuid
      *
-     * @param string|null $uuid uuid
+     * @param string $uuid uuid
      *
      * @return $this
      */
-    public function setUuid(?string $uuid): static
+    public function setUuid(string $uuid): static
     {
         if (is_null($uuid)) {
             throw new InvalidArgumentException('non-nullable uuid cannot be null');

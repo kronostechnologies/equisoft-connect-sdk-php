@@ -297,8 +297,8 @@ class ContactsCreateAddressPayload implements ModelInterface, ArrayAccess, JsonS
     public function __construct(?array $data = null)
     {
         $this->setIfExists('type', $data ?? [], null);
-        $this->setIfExists('isMain', $data ?? [], null);
-        $this->setIfExists('isPostal', $data ?? [], null);
+        $this->setIfExists('isMain', $data ?? [], false);
+        $this->setIfExists('isPostal', $data ?? [], false);
         $this->setIfExists('line1', $data ?? [], null);
         $this->setIfExists('line2', $data ?? [], null);
         $this->setIfExists('city', $data ?? [], null);

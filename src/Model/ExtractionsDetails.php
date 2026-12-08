@@ -274,10 +274,10 @@ class ExtractionsDetails implements ModelInterface, ArrayAccess, JsonSerializabl
     {
         $this->setIfExists('database', $data ?? [], null);
         $this->setIfExists('recipient', $data ?? [], null);
-        $this->setIfExists('users', $data ?? [], null);
-        $this->setIfExists('includeDocuments', $data ?? [], null);
-        $this->setIfExists('includeGroups', $data ?? [], null);
-        $this->setIfExists('resume', $data ?? [], null);
+        $this->setIfExists('users', $data ?? [], [[]]);
+        $this->setIfExists('includeDocuments', $data ?? [], true);
+        $this->setIfExists('includeGroups', $data ?? [], false);
+        $this->setIfExists('resume', $data ?? [], false);
     }
 
     /**
@@ -307,6 +307,12 @@ class ExtractionsDetails implements ModelInterface, ArrayAccess, JsonSerializabl
     {
         $invalidProperties = [];
 
+        if ($this->container['database'] === null) {
+            $invalidProperties[] = "'database' can't be null";
+        }
+        if ($this->container['recipient'] === null) {
+            $invalidProperties[] = "'recipient' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -325,9 +331,9 @@ class ExtractionsDetails implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets database
      *
-     * @return string|null
+     * @return string
      */
-    public function getDatabase(): ?string
+    public function getDatabase(): string
     {
         return $this->container['database'];
     }
@@ -335,11 +341,11 @@ class ExtractionsDetails implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets database
      *
-     * @param string|null $database Database name.
+     * @param string $database Database name.
      *
      * @return $this
      */
-    public function setDatabase(?string $database): static
+    public function setDatabase(string $database): static
     {
         if (is_null($database)) {
             throw new InvalidArgumentException('non-nullable database cannot be null');
@@ -352,9 +358,9 @@ class ExtractionsDetails implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets recipient
      *
-     * @return string|null
+     * @return string
      */
-    public function getRecipient(): ?string
+    public function getRecipient(): string
     {
         return $this->container['recipient'];
     }
@@ -362,11 +368,11 @@ class ExtractionsDetails implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets recipient
      *
-     * @param string|null $recipient Recipient of the extraction.
+     * @param string $recipient Recipient of the extraction.
      *
      * @return $this
      */
-    public function setRecipient(?string $recipient): static
+    public function setRecipient(string $recipient): static
     {
         if (is_null($recipient)) {
             throw new InvalidArgumentException('non-nullable recipient cannot be null');

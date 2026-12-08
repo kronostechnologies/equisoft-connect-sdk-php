@@ -394,7 +394,7 @@ class ContextUserContext implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets user
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\ContextUser $user user
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ContextUser $user User
      *
      * @return $this
      */
@@ -421,7 +421,7 @@ class ContextUserContext implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets actor
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\ContextActor|null $actor actor
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ContextActor|null $actor Actor
      *
      * @return $this
      */
@@ -455,7 +455,7 @@ class ContextUserContext implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets equisoftConnect
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\ContextEquisoftConnect $equisoftConnect equisoftConnect
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ContextEquisoftConnect $equisoftConnect Equisoft Connect
      *
      * @return $this
      */

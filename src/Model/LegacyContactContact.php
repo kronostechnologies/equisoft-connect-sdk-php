@@ -336,17 +336,17 @@ class LegacyContactContact implements ModelInterface, ArrayAccess, JsonSerializa
         $this->setIfExists('uuid', $data ?? [], null);
         $this->setIfExists('typeContact', $data ?? [], null);
         $this->setIfExists('indOrg', $data ?? [], null);
-        $this->setIfExists('displayName', $data ?? [], null);
-        $this->setIfExists('firstName', $data ?? [], null);
-        $this->setIfExists('nickname', $data ?? [], null);
-        $this->setIfExists('middleName', $data ?? [], null);
-        $this->setIfExists('lastName', $data ?? [], null);
-        $this->setIfExists('corporationName', $data ?? [], null);
-        $this->setIfExists('corporationNameLine2', $data ?? [], null);
-        $this->setIfExists('rank', $data ?? [], null);
-        $this->setIfExists('facebookLink', $data ?? [], null);
-        $this->setIfExists('twitterLink', $data ?? [], null);
-        $this->setIfExists('linkedinLink', $data ?? [], null);
+        $this->setIfExists('displayName', $data ?? [], '');
+        $this->setIfExists('firstName', $data ?? [], '');
+        $this->setIfExists('nickname', $data ?? [], '');
+        $this->setIfExists('middleName', $data ?? [], '');
+        $this->setIfExists('lastName', $data ?? [], '');
+        $this->setIfExists('corporationName', $data ?? [], '');
+        $this->setIfExists('corporationNameLine2', $data ?? [], '');
+        $this->setIfExists('rank', $data ?? [], '');
+        $this->setIfExists('facebookLink', $data ?? [], '');
+        $this->setIfExists('twitterLink', $data ?? [], '');
+        $this->setIfExists('linkedinLink', $data ?? [], '');
         $this->setIfExists('avatar', $data ?? [], null);
     }
 

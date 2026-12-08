@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **canWrite** | **string** | True if this field value is writeable. | [optional]
 **englishLabel** | **string** | English label of the field value. | [optional]
 **frenchLabel** | **string** | French label of the field value. | [optional]
-**values** | [**\Equisoft\SDK\EquisoftConnect\Model\LegacyFieldValuesSubValue[]**](LegacyFieldValuesSubValue.md) | Sub values. | [optional]
+**values** | [**\Equisoft\SDK\EquisoftConnect\Model\LegacyFieldValuesSubValue[]**](LegacyFieldValuesSubValue.md) | Sub values. | [optional] [default to [[]]]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

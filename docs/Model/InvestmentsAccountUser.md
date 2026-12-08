@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** |  | [optional]
-**uuid** | **string** |  | [optional]
-**name** | **string** |  | [optional]
-**email** | **string** |  | [optional]
+**id** | **int** |  |
+**uuid** | **string** |  |
+**name** | **string** |  |
+**email** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -293,6 +293,18 @@ class InvestmentsAccountUser implements ModelInterface, ArrayAccess, JsonSeriali
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['uuid'] === null) {
+            $invalidProperties[] = "'uuid' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['email'] === null) {
+            $invalidProperties[] = "'email' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -311,9 +323,9 @@ class InvestmentsAccountUser implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -321,11 +333,11 @@ class InvestmentsAccountUser implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -338,9 +350,9 @@ class InvestmentsAccountUser implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets uuid
      *
-     * @return string|null
+     * @return string
      */
-    public function getUuid(): ?string
+    public function getUuid(): string
     {
         return $this->container['uuid'];
     }
@@ -348,11 +360,11 @@ class InvestmentsAccountUser implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets uuid
      *
-     * @param string|null $uuid uuid
+     * @param string $uuid uuid
      *
      * @return $this
      */
-    public function setUuid(?string $uuid): static
+    public function setUuid(string $uuid): static
     {
         if (is_null($uuid)) {
             throw new InvalidArgumentException('non-nullable uuid cannot be null');
@@ -365,9 +377,9 @@ class InvestmentsAccountUser implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -375,11 +387,11 @@ class InvestmentsAccountUser implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -392,9 +404,9 @@ class InvestmentsAccountUser implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets email
      *
-     * @return string|null
+     * @return string
      */
-    public function getEmail(): ?string
+    public function getEmail(): string
     {
         return $this->container['email'];
     }
@@ -402,11 +414,11 @@ class InvestmentsAccountUser implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets email
      *
-     * @param string|null $email email
+     * @param string $email email
      *
      * @return $this
      */
-    public function setEmail(?string $email): static
+    public function setEmail(string $email): static
     {
         if (is_null($email)) {
             throw new InvalidArgumentException('non-nullable email cannot be null');

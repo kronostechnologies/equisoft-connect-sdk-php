@@ -256,7 +256,7 @@ class ContactsListContactResponse implements ModelInterface, ArrayAccess, JsonSe
     {
         $this->setIfExists('nextPageToken', $data ?? [], null);
         $this->setIfExists('count', $data ?? [], null);
-        $this->setIfExists('items', $data ?? [], null);
+        $this->setIfExists('items', $data ?? [], [[]]);
     }
 
     /**

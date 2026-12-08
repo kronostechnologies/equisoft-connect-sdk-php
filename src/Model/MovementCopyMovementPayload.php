@@ -257,9 +257,9 @@ class MovementCopyMovementPayload extends MovementMovementPayload
         parent::__construct($data);
 
         $this->setIfExists('date', $data ?? [], null);
-        $this->setIfExists('sourceDatabase', $data ?? [], null);
-        $this->setIfExists('destinationDatabase', $data ?? [], null);
-        $this->setIfExists('userTuples', $data ?? [], null);
+        $this->setIfExists('sourceDatabase', $data ?? [], '');
+        $this->setIfExists('destinationDatabase', $data ?? [], '');
+        $this->setIfExists('userTuples', $data ?? [], [[]]);
         $this->setIfExists('options', $data ?? [], null);
     }
 
@@ -435,7 +435,7 @@ class MovementCopyMovementPayload extends MovementMovementPayload
     /**
      * Sets options
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementOptions|null $options options
+     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementOptions|null $options Movement Options.
      *
      * @return $this
      */

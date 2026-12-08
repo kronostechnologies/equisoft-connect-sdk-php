@@ -413,17 +413,17 @@ class LegacyContactGetListOptions implements ModelInterface, ArrayAccess, JsonSe
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('filterById', $data ?? [], null);
-        $this->setIfExists('filterByName', $data ?? [], null);
-        $this->setIfExists('filterByClassId', $data ?? [], null);
-        $this->setIfExists('filterByLastName', $data ?? [], null);
-        $this->setIfExists('filterByFirstName', $data ?? [], null);
-        $this->setIfExists('filterByNickName', $data ?? [], null);
-        $this->setIfExists('filterByMiddleName', $data ?? [], null);
-        $this->setIfExists('filterByRank', $data ?? [], null);
-        $this->setIfExists('filterByUser', $data ?? [], null);
-        $this->setIfExists('filterByIndividual', $data ?? [], null);
-        $this->setIfExists('filterByOrganization', $data ?? [], null);
+        $this->setIfExists('filterById', $data ?? [], '');
+        $this->setIfExists('filterByName', $data ?? [], '');
+        $this->setIfExists('filterByClassId', $data ?? [], '');
+        $this->setIfExists('filterByLastName', $data ?? [], '');
+        $this->setIfExists('filterByFirstName', $data ?? [], '');
+        $this->setIfExists('filterByNickName', $data ?? [], '');
+        $this->setIfExists('filterByMiddleName', $data ?? [], '');
+        $this->setIfExists('filterByRank', $data ?? [], '');
+        $this->setIfExists('filterByUser', $data ?? [], '');
+        $this->setIfExists('filterByIndividual', $data ?? [], 'false');
+        $this->setIfExists('filterByOrganization', $data ?? [], 'false');
         $this->setIfExists('limit', $data ?? [], null);
         $this->setIfExists('offset', $data ?? [], null);
         $this->setIfExists('sortBy', $data ?? [], null);
@@ -1043,7 +1043,7 @@ class LegacyContactGetListOptions implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets anniversaryRange
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyDateRange|null $anniversaryRange anniversaryRange
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyDateRange|null $anniversaryRange Returns only contacts whose anniversary occurs between this range.
      *
      * @return $this
      */
@@ -1070,7 +1070,7 @@ class LegacyContactGetListOptions implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets search
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyContactOptionGetListSearch|null $search search
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyContactOptionGetListSearch|null $search List of searched names, emails or phone.
      *
      * @return $this
      */

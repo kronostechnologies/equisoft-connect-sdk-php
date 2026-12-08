@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**error** | **string** | Error. | [optional]
+**error** | **string** | Error. | [optional] [default to '']
 **errorDescription** | **string** | Error description. | [optional]
 **hint** | **string** | Hint. | [optional]
 

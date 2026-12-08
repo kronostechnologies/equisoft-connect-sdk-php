@@ -293,6 +293,12 @@ class MovementUserMap implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['srcEmail'] === null) {
+            $invalidProperties[] = "'srcEmail' can't be null";
+        }
+        if ($this->container['dstEmail'] === null) {
+            $invalidProperties[] = "'dstEmail' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -311,9 +317,9 @@ class MovementUserMap implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets srcEmail
      *
-     * @return string|null
+     * @return string
      */
-    public function getSrcEmail(): ?string
+    public function getSrcEmail(): string
     {
         return $this->container['srcEmail'];
     }
@@ -321,11 +327,11 @@ class MovementUserMap implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets srcEmail
      *
-     * @param string|null $srcEmail Email of the webuser in the source database.
+     * @param string $srcEmail Email of the webuser in the source database.
      *
      * @return $this
      */
-    public function setSrcEmail(?string $srcEmail): static
+    public function setSrcEmail(string $srcEmail): static
     {
         if (is_null($srcEmail)) {
             throw new InvalidArgumentException('non-nullable srcEmail cannot be null');
@@ -338,9 +344,9 @@ class MovementUserMap implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets dstEmail
      *
-     * @return string|null
+     * @return string
      */
-    public function getDstEmail(): ?string
+    public function getDstEmail(): string
     {
         return $this->container['dstEmail'];
     }
@@ -348,11 +354,11 @@ class MovementUserMap implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets dstEmail
      *
-     * @param string|null $dstEmail Email of the webuser in the destination database.
+     * @param string $dstEmail Email of the webuser in the destination database.
      *
      * @return $this
      */
-    public function setDstEmail(?string $dstEmail): static
+    public function setDstEmail(string $dstEmail): static
     {
         if (is_null($dstEmail)) {
             throw new InvalidArgumentException('non-nullable dstEmail cannot be null');

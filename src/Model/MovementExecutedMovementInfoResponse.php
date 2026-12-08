@@ -296,7 +296,7 @@ class MovementExecutedMovementInfoResponse implements ModelInterface, ArrayAcces
         $this->setIfExists('dstDbName', $data ?? [], null);
         $this->setIfExists('dstDbUuid', $data ?? [], null);
         $this->setIfExists('movementType', $data ?? [], null);
-        $this->setIfExists('users', $data ?? [], null);
+        $this->setIfExists('users', $data ?? [], [[]]);
     }
 
     /**
@@ -326,6 +326,21 @@ class MovementExecutedMovementInfoResponse implements ModelInterface, ArrayAcces
     {
         $invalidProperties = [];
 
+        if ($this->container['srcDbName'] === null) {
+            $invalidProperties[] = "'srcDbName' can't be null";
+        }
+        if ($this->container['srcDbUuid'] === null) {
+            $invalidProperties[] = "'srcDbUuid' can't be null";
+        }
+        if ($this->container['dstDbName'] === null) {
+            $invalidProperties[] = "'dstDbName' can't be null";
+        }
+        if ($this->container['dstDbUuid'] === null) {
+            $invalidProperties[] = "'dstDbUuid' can't be null";
+        }
+        if ($this->container['movementType'] === null) {
+            $invalidProperties[] = "'movementType' can't be null";
+        }
         $allowedValues = self::getMovementTypeAllowableValues();
         if (!is_null($this->container['movementType']) && !in_array($this->container['movementType'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -353,9 +368,9 @@ class MovementExecutedMovementInfoResponse implements ModelInterface, ArrayAcces
     /**
      * Gets srcDbName
      *
-     * @return string|null
+     * @return string
      */
-    public function getSrcDbName(): ?string
+    public function getSrcDbName(): string
     {
         return $this->container['srcDbName'];
     }
@@ -363,11 +378,11 @@ class MovementExecutedMovementInfoResponse implements ModelInterface, ArrayAcces
     /**
      * Sets srcDbName
      *
-     * @param string|null $srcDbName Name of the source database (e.g. kronospf__bedrock).
+     * @param string $srcDbName Name of the source database (e.g. kronospf__bedrock).
      *
      * @return $this
      */
-    public function setSrcDbName(?string $srcDbName): static
+    public function setSrcDbName(string $srcDbName): static
     {
         if (is_null($srcDbName)) {
             throw new InvalidArgumentException('non-nullable srcDbName cannot be null');
@@ -380,9 +395,9 @@ class MovementExecutedMovementInfoResponse implements ModelInterface, ArrayAcces
     /**
      * Gets srcDbUuid
      *
-     * @return string|null
+     * @return string
      */
-    public function getSrcDbUuid(): ?string
+    public function getSrcDbUuid(): string
     {
         return $this->container['srcDbUuid'];
     }
@@ -390,11 +405,11 @@ class MovementExecutedMovementInfoResponse implements ModelInterface, ArrayAcces
     /**
      * Sets srcDbUuid
      *
-     * @param string|null $srcDbUuid UUID the source database.
+     * @param string $srcDbUuid UUID the source database.
      *
      * @return $this
      */
-    public function setSrcDbUuid(?string $srcDbUuid): static
+    public function setSrcDbUuid(string $srcDbUuid): static
     {
         if (is_null($srcDbUuid)) {
             throw new InvalidArgumentException('non-nullable srcDbUuid cannot be null');
@@ -407,9 +422,9 @@ class MovementExecutedMovementInfoResponse implements ModelInterface, ArrayAcces
     /**
      * Gets dstDbName
      *
-     * @return string|null
+     * @return string
      */
-    public function getDstDbName(): ?string
+    public function getDstDbName(): string
     {
         return $this->container['dstDbName'];
     }
@@ -417,11 +432,11 @@ class MovementExecutedMovementInfoResponse implements ModelInterface, ArrayAcces
     /**
      * Sets dstDbName
      *
-     * @param string|null $dstDbName Name of the destination database.
+     * @param string $dstDbName Name of the destination database.
      *
      * @return $this
      */
-    public function setDstDbName(?string $dstDbName): static
+    public function setDstDbName(string $dstDbName): static
     {
         if (is_null($dstDbName)) {
             throw new InvalidArgumentException('non-nullable dstDbName cannot be null');
@@ -434,9 +449,9 @@ class MovementExecutedMovementInfoResponse implements ModelInterface, ArrayAcces
     /**
      * Gets dstDbUuid
      *
-     * @return string|null
+     * @return string
      */
-    public function getDstDbUuid(): ?string
+    public function getDstDbUuid(): string
     {
         return $this->container['dstDbUuid'];
     }
@@ -444,11 +459,11 @@ class MovementExecutedMovementInfoResponse implements ModelInterface, ArrayAcces
     /**
      * Sets dstDbUuid
      *
-     * @param string|null $dstDbUuid UUID the destination database.
+     * @param string $dstDbUuid UUID the destination database.
      *
      * @return $this
      */
-    public function setDstDbUuid(?string $dstDbUuid): static
+    public function setDstDbUuid(string $dstDbUuid): static
     {
         if (is_null($dstDbUuid)) {
             throw new InvalidArgumentException('non-nullable dstDbUuid cannot be null');
@@ -461,9 +476,9 @@ class MovementExecutedMovementInfoResponse implements ModelInterface, ArrayAcces
     /**
      * Gets movementType
      *
-     * @return string|null
+     * @return string
      */
-    public function getMovementType(): ?string
+    public function getMovementType(): string
     {
         return $this->container['movementType'];
     }
@@ -471,11 +486,11 @@ class MovementExecutedMovementInfoResponse implements ModelInterface, ArrayAcces
     /**
      * Sets movementType
      *
-     * @param string|null $movementType Type of movement (move, copy, contacts)
+     * @param string $movementType Type of movement (move, copy, contacts)
      *
      * @return $this
      */
-    public function setMovementType(?string $movementType): static
+    public function setMovementType(string $movementType): static
     {
         if (is_null($movementType)) {
             throw new InvalidArgumentException('non-nullable movementType cannot be null');

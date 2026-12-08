@@ -4,21 +4,21 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** |  | [optional]
-**name** | **string** |  | [optional]
-**assetType** | **string** |  | [optional]
-**assetTypeDescription** | [**\Equisoft\SDK\EquisoftConnect\Model\Translation[]**](Translation.md) |  | [optional]
-**cusip** | **string** |  | [optional]
-**isin** | **string** |  | [optional]
-**tickerSymbolCode** | **string** |  | [optional]
-**marketValue** | **float** |  | [optional]
-**marketValueUpdateDate** | **\DateTime** |  | [optional]
-**bookValue** | **float** |  | [optional]
-**notes** | **string** |  | [optional]
-**status** | **string** |  | [optional]
-**reviewDate** | **\DateTime** |  | [optional]
-**openedDate** | **\DateTime** |  | [optional]
-**closedDate** | **\DateTime** |  | [optional]
+**id** | **int** |  |
+**name** | **string** |  |
+**assetType** | **string** |  |
+**assetTypeDescription** | [**\Equisoft\SDK\EquisoftConnect\Model\Translation[]**](Translation.md) |  |
+**cusip** | **string** |  |
+**isin** | **string** |  |
+**tickerSymbolCode** | **string** |  |
+**marketValue** | **float** |  |
+**marketValueUpdateDate** | **\DateTime** |  |
+**bookValue** | **float** |  |
+**notes** | **string** |  |
+**status** | **string** |  |
+**reviewDate** | **\DateTime** |  |
+**openedDate** | **\DateTime** |  |
+**closedDate** | **\DateTime** |  |
 **quantity** | **float** |  | [optional]
 **quantityUpdateDate** | **\DateTime** |  | [optional]
 **price** | **float** |  | [optional]

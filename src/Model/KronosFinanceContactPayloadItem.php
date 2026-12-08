@@ -768,62 +768,62 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
         $this->setIfExists('uuid', $data ?? [], null);
         $this->setIfExists('typeContact', $data ?? [], null);
         $this->setIfExists('indOrg', $data ?? [], null);
-        $this->setIfExists('displayName', $data ?? [], null);
-        $this->setIfExists('firstName', $data ?? [], null);
-        $this->setIfExists('nickname', $data ?? [], null);
-        $this->setIfExists('middleName', $data ?? [], null);
-        $this->setIfExists('lastName', $data ?? [], null);
-        $this->setIfExists('corporationName', $data ?? [], null);
-        $this->setIfExists('corporationNameLine2', $data ?? [], null);
-        $this->setIfExists('rank', $data ?? [], null);
-        $this->setIfExists('facebookLink', $data ?? [], null);
-        $this->setIfExists('twitterLink', $data ?? [], null);
-        $this->setIfExists('linkedinLink', $data ?? [], null);
+        $this->setIfExists('displayName', $data ?? [], '');
+        $this->setIfExists('firstName', $data ?? [], '');
+        $this->setIfExists('nickname', $data ?? [], '');
+        $this->setIfExists('middleName', $data ?? [], '');
+        $this->setIfExists('lastName', $data ?? [], '');
+        $this->setIfExists('corporationName', $data ?? [], '');
+        $this->setIfExists('corporationNameLine2', $data ?? [], '');
+        $this->setIfExists('rank', $data ?? [], '');
+        $this->setIfExists('facebookLink', $data ?? [], '');
+        $this->setIfExists('twitterLink', $data ?? [], '');
+        $this->setIfExists('linkedinLink', $data ?? [], '');
         $this->setIfExists('avatar', $data ?? [], null);
         $this->setIfExists('picture', $data ?? [], null);
-        $this->setIfExists('gender', $data ?? [], null);
-        $this->setIfExists('sin', $data ?? [], null);
+        $this->setIfExists('gender', $data ?? [], '');
+        $this->setIfExists('sin', $data ?? [], '');
         $this->setIfExists('birthdate', $data ?? [], null);
         $this->setIfExists('smoker', $data ?? [], null);
         $this->setIfExists('smokerSince', $data ?? [], null);
         $this->setIfExists('addressHome', $data ?? [], null);
         $this->setIfExists('addressOffice', $data ?? [], null);
         $this->setIfExists('addressOther', $data ?? [], null);
-        $this->setIfExists('phoneHome', $data ?? [], null);
-        $this->setIfExists('phoneHomeSecond', $data ?? [], null);
-        $this->setIfExists('phoneAssistant', $data ?? [], null);
-        $this->setIfExists('phoneOffice', $data ?? [], null);
-        $this->setIfExists('phoneOfficeSecond', $data ?? [], null);
-        $this->setIfExists('phoneCell', $data ?? [], null);
-        $this->setIfExists('phonePager', $data ?? [], null);
-        $this->setIfExists('phoneFax', $data ?? [], null);
-        $this->setIfExists('mainEmail', $data ?? [], null);
-        $this->setIfExists('emailPersonal', $data ?? [], null);
-        $this->setIfExists('webSite', $data ?? [], null);
-        $this->setIfExists('emailBusiness', $data ?? [], null);
-        $this->setIfExists('emailOther', $data ?? [], null);
-        $this->setIfExists('notes', $data ?? [], null);
-        $this->setIfExists('peculiarity', $data ?? [], null);
-        $this->setIfExists('endFinancialYear', $data ?? [], null);
+        $this->setIfExists('phoneHome', $data ?? [], '');
+        $this->setIfExists('phoneHomeSecond', $data ?? [], '');
+        $this->setIfExists('phoneAssistant', $data ?? [], '');
+        $this->setIfExists('phoneOffice', $data ?? [], '');
+        $this->setIfExists('phoneOfficeSecond', $data ?? [], '');
+        $this->setIfExists('phoneCell', $data ?? [], '');
+        $this->setIfExists('phonePager', $data ?? [], '');
+        $this->setIfExists('phoneFax', $data ?? [], '');
+        $this->setIfExists('mainEmail', $data ?? [], '');
+        $this->setIfExists('emailPersonal', $data ?? [], '');
+        $this->setIfExists('webSite', $data ?? [], '');
+        $this->setIfExists('emailBusiness', $data ?? [], '');
+        $this->setIfExists('emailOther', $data ?? [], '');
+        $this->setIfExists('notes', $data ?? [], '');
+        $this->setIfExists('peculiarity', $data ?? [], '');
+        $this->setIfExists('endFinancialYear', $data ?? [], '');
         $this->setIfExists('users', $data ?? [], null);
-        $this->setIfExists('language', $data ?? [], null);
-        $this->setIfExists('active', $data ?? [], null);
-        $this->setIfExists('publish', $data ?? [], null);
-        $this->setIfExists('title', $data ?? [], null);
-        $this->setIfExists('suffix', $data ?? [], null);
-        $this->setIfExists('civility', $data ?? [], null);
-        $this->setIfExists('civilityId', $data ?? [], null);
-        $this->setIfExists('personAddressed', $data ?? [], null);
-        $this->setIfExists('organizationLine1', $data ?? [], null);
-        $this->setIfExists('organizationLine2', $data ?? [], null);
-        $this->setIfExists('department', $data ?? [], null);
-        $this->setIfExists('customerNumber', $data ?? [], null);
+        $this->setIfExists('language', $data ?? [], '');
+        $this->setIfExists('active', $data ?? [], '');
+        $this->setIfExists('publish', $data ?? [], '');
+        $this->setIfExists('title', $data ?? [], '');
+        $this->setIfExists('suffix', $data ?? [], '');
+        $this->setIfExists('civility', $data ?? [], '');
+        $this->setIfExists('civilityId', $data ?? [], 0);
+        $this->setIfExists('personAddressed', $data ?? [], '');
+        $this->setIfExists('organizationLine1', $data ?? [], '');
+        $this->setIfExists('organizationLine2', $data ?? [], '');
+        $this->setIfExists('department', $data ?? [], '');
+        $this->setIfExists('customerNumber', $data ?? [], '');
         $this->setIfExists('addresses', $data ?? [], null);
         $this->setIfExists('phones', $data ?? [], null);
         $this->setIfExists('emails', $data ?? [], null);
         $this->setIfExists('webSites', $data ?? [], null);
-        $this->setIfExists('birthPlace', $data ?? [], null);
-        $this->setIfExists('nationality', $data ?? [], null);
+        $this->setIfExists('birthPlace', $data ?? [], '');
+        $this->setIfExists('nationality', $data ?? [], '');
         $this->setIfExists('orgDateCreated', $data ?? [], null);
         $this->setIfExists('orgDateClosed', $data ?? [], null);
         $this->setIfExists('dateEndFinancialYear', $data ?? [], null);
@@ -1341,7 +1341,7 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
     /**
      * Sets picture
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyContactPicture|null $picture picture
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyContactPicture|null $picture The picture of this contact.
      *
      * @return $this
      */
@@ -1503,7 +1503,7 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
     /**
      * Sets addressHome
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyContactAddress|null $addressHome addressHome
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyContactAddress|null $addressHome Home address of the contact.
      *
      * @return $this
      */
@@ -1530,7 +1530,7 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
     /**
      * Sets addressOffice
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyContactAddress|null $addressOffice addressOffice
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyContactAddress|null $addressOffice Office address of the contact.
      *
      * @return $this
      */
@@ -1557,7 +1557,7 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
     /**
      * Sets addressOther
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyContactAddress|null $addressOther addressOther
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyContactAddress|null $addressOther Other address of the contact.
      *
      * @return $this
      */
@@ -2747,7 +2747,7 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
     /**
      * Sets spouse
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyContactSpouseContactPayloadItem|null $spouse spouse
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyContactSpouseContactPayloadItem|null $spouse Spouse of the contact.
      *
      * @return $this
      */
@@ -2936,7 +2936,7 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
     /**
      * Sets territory
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $territory territory
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $territory Territory.
      *
      * @return $this
      */
@@ -2963,7 +2963,7 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
     /**
      * Sets seg1
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $seg1 seg1
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $seg1 Segmentation 1.
      *
      * @return $this
      */
@@ -2990,7 +2990,7 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
     /**
      * Sets seg2
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $seg2 seg2
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $seg2 Segmentation 2.
      *
      * @return $this
      */
@@ -3017,7 +3017,7 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
     /**
      * Sets seg3
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $seg3 seg3
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $seg3 Segmentation 3.
      *
      * @return $this
      */
@@ -3044,7 +3044,7 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
     /**
      * Sets seg4
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $seg4 seg4
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $seg4 Segmentation 4.
      *
      * @return $this
      */
@@ -3071,7 +3071,7 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
     /**
      * Sets seg5
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $seg5 seg5
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $seg5 Segmentation 5.
      *
      * @return $this
      */
@@ -3098,7 +3098,7 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
     /**
      * Sets seg6
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $seg6 seg6
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacySystemLinkedValue|null $seg6 Segmentation 6.
      *
      * @return $this
      */
@@ -3260,7 +3260,7 @@ class KronosFinanceContactPayloadItem implements ModelInterface, ArrayAccess, Js
     /**
      * Sets advisor
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyUser|null $advisor advisor
+     * @param \Equisoft\SDK\EquisoftConnect\Model\LegacyUser|null $advisor Advisor User. By default use the first user in users..
      *
      * @return $this
      */

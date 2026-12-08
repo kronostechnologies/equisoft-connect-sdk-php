@@ -243,7 +243,7 @@ class LegacyDocumentBase64FilePayload implements ModelInterface, ArrayAccess, Js
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('files', $data ?? [], null);
+        $this->setIfExists('files', $data ?? [], [[]]);
     }
 
     /**

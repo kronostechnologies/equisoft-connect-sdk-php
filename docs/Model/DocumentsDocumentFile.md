@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** |  | [optional]
-**uuid** | **string** |  | [optional]
-**fileName** | **string** |  | [optional]
-**size** | **int** |  | [optional]
+**id** | **int** |  |
+**uuid** | **string** |  |
+**fileName** | **string** |  |
+**size** | **int** |  |
 **mimeType** | **string** |  | [optional]
 **dateCreated** | **\DateTime** |  | [optional]
 **dateUpdated** | **\DateTime** |  | [optional]

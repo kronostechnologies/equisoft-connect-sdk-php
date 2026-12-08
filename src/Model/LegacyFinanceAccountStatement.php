@@ -255,9 +255,9 @@ class LegacyFinanceAccountStatement implements ModelInterface, ArrayAccess, Json
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('plans', $data ?? [], null);
-        $this->setIfExists('policies', $data ?? [], null);
-        $this->setIfExists('dealers', $data ?? [], null);
+        $this->setIfExists('plans', $data ?? [], [[]]);
+        $this->setIfExists('policies', $data ?? [], [[]]);
+        $this->setIfExists('dealers', $data ?? [], '');
     }
 
     /**

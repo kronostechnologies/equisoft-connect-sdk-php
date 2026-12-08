@@ -290,8 +290,8 @@ class GatewaysCredentials implements ModelInterface, ArrayAccess, JsonSerializab
         $this->setIfExists('firstName', $data ?? [], null);
         $this->setIfExists('lastName', $data ?? [], null);
         $this->setIfExists('repcode', $data ?? [], null);
-        $this->setIfExists('isADealerCode', $data ?? [], null);
-        $this->setIfExists('dealerSystemName', $data ?? [], null);
+        $this->setIfExists('isADealerCode', $data ?? [], false);
+        $this->setIfExists('dealerSystemName', $data ?? [], '');
     }
 
     /**

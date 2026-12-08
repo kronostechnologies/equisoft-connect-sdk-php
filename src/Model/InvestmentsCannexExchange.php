@@ -286,6 +286,15 @@ class InvestmentsCannexExchange implements ModelInterface, ArrayAccess, JsonSeri
     {
         $invalidProperties = [];
 
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['shortName'] === null) {
+            $invalidProperties[] = "'shortName' can't be null";
+        }
+        if ($this->container['micCode'] === null) {
+            $invalidProperties[] = "'micCode' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -304,9 +313,9 @@ class InvestmentsCannexExchange implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -314,11 +323,11 @@ class InvestmentsCannexExchange implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -331,9 +340,9 @@ class InvestmentsCannexExchange implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets shortName
      *
-     * @return string|null
+     * @return string
      */
-    public function getShortName(): ?string
+    public function getShortName(): string
     {
         return $this->container['shortName'];
     }
@@ -341,11 +350,11 @@ class InvestmentsCannexExchange implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets shortName
      *
-     * @param string|null $shortName shortName
+     * @param string $shortName shortName
      *
      * @return $this
      */
-    public function setShortName(?string $shortName): static
+    public function setShortName(string $shortName): static
     {
         if (is_null($shortName)) {
             throw new InvalidArgumentException('non-nullable shortName cannot be null');
@@ -358,9 +367,9 @@ class InvestmentsCannexExchange implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets micCode
      *
-     * @return string|null
+     * @return string
      */
-    public function getMicCode(): ?string
+    public function getMicCode(): string
     {
         return $this->container['micCode'];
     }
@@ -368,11 +377,11 @@ class InvestmentsCannexExchange implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets micCode
      *
-     * @param string|null $micCode micCode
+     * @param string $micCode micCode
      *
      * @return $this
      */
-    public function setMicCode(?string $micCode): static
+    public function setMicCode(string $micCode): static
     {
         if (is_null($micCode)) {
             throw new InvalidArgumentException('non-nullable micCode cannot be null');

@@ -389,8 +389,8 @@ class ContactsContact implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('websites', $data ?? [], null);
         $this->setIfExists('links', $data ?? [], null);
         $this->setIfExists('customFields', $data ?? [], null);
-        $this->setIfExists('notes', $data ?? [], null);
-        $this->setIfExists('notesAdditionalInformation', $data ?? [], null);
+        $this->setIfExists('notes', $data ?? [], '');
+        $this->setIfExists('notesAdditionalInformation', $data ?? [], '');
         $this->setIfExists('creationDate', $data ?? [], null);
         $this->setIfExists('lastUpdateDate', $data ?? [], null);
         $this->setIfExists('currentMaritalStatus', $data ?? [], null);
@@ -808,7 +808,6 @@ class ContactsContact implements ModelInterface, ArrayAccess, JsonSerializable
      * Gets links
      *
      * @return \Equisoft\SDK\EquisoftConnect\Model\ContactsContactRelation[]|null
-     * @deprecated
      */
     public function getLinks(): ?array
     {
@@ -821,7 +820,6 @@ class ContactsContact implements ModelInterface, ArrayAccess, JsonSerializable
      * @param \Equisoft\SDK\EquisoftConnect\Model\ContactsContactRelation[]|null $links Only available for getContact. Will always be empty for listContact
      *
      * @return $this
-     * @deprecated
      */
     public function setLinks(?array $links): static
     {

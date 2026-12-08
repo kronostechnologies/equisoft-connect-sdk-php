@@ -36,6 +36,7 @@ use Equisoft\SDK\EquisoftConnect\ObjectSerializer;
 /**
  * MovementMovement Class Doc Comment
  *
+ * @description Dummy class to attach OpenApi documentation
  * @package  Equisoft\SDK\EquisoftConnect
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -64,7 +65,6 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
       * @var array<string, string>
       */
     protected static array $openAPITypes = [
-        'type' => '\Equisoft\SDK\EquisoftConnect\Model\MovementMovementType',
         'id' => 'int',
         'status' => 'string',
         'availableAction' => 'string',
@@ -73,7 +73,8 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
         'addedDate' => 'string',
         'addedBy' => '\Equisoft\SDK\EquisoftConnect\Model\MovementUser',
         'cancelledDate' => 'string',
-        'cancelledBy' => '\Equisoft\SDK\EquisoftConnect\Model\MovementUser'
+        'cancelledBy' => '\Equisoft\SDK\EquisoftConnect\Model\MovementUser',
+        'type' => '\Equisoft\SDK\EquisoftConnect\Model\MovementMovementType'
     ];
 
     /**
@@ -82,7 +83,6 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
       * @var array<string, string|null>
       */
     protected static array $openAPIFormats = [
-        'type' => null,
         'id' => null,
         'status' => null,
         'availableAction' => null,
@@ -91,7 +91,8 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
         'addedDate' => null,
         'addedBy' => null,
         'cancelledDate' => null,
-        'cancelledBy' => null
+        'cancelledBy' => null,
+        'type' => null
     ];
 
     /**
@@ -100,7 +101,6 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
       * @var array<string, bool>
       */
     protected static array $openAPINullables = [
-        'type' => false,
         'id' => false,
         'status' => false,
         'availableAction' => false,
@@ -109,7 +109,8 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
         'addedDate' => true,
         'addedBy' => true,
         'cancelledDate' => true,
-        'cancelledBy' => true
+        'cancelledBy' => true,
+        'type' => false
     ];
 
     /**
@@ -198,7 +199,6 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'type' => 'type',
         'id' => 'id',
         'status' => 'status',
         'availableAction' => 'availableAction',
@@ -207,7 +207,8 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
         'addedDate' => 'addedDate',
         'addedBy' => 'addedBy',
         'cancelledDate' => 'cancelledDate',
-        'cancelledBy' => 'cancelledBy'
+        'cancelledBy' => 'cancelledBy',
+        'type' => 'type'
     ];
 
     /**
@@ -216,7 +217,6 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $setters = [
-        'type' => 'setType',
         'id' => 'setId',
         'status' => 'setStatus',
         'availableAction' => 'setAvailableAction',
@@ -225,7 +225,8 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
         'addedDate' => 'setAddedDate',
         'addedBy' => 'setAddedBy',
         'cancelledDate' => 'setCancelledDate',
-        'cancelledBy' => 'setCancelledBy'
+        'cancelledBy' => 'setCancelledBy',
+        'type' => 'setType'
     ];
 
     /**
@@ -234,7 +235,6 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $getters = [
-        'type' => 'getType',
         'id' => 'getId',
         'status' => 'getStatus',
         'availableAction' => 'getAvailableAction',
@@ -243,7 +243,8 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
         'addedDate' => 'getAddedDate',
         'addedBy' => 'getAddedBy',
         'cancelledDate' => 'getCancelledDate',
-        'cancelledBy' => 'getCancelledBy'
+        'cancelledBy' => 'getCancelledBy',
+        'type' => 'getType'
     ];
 
     /**
@@ -309,7 +310,6 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
         // Initialize discriminator property with the model name.
         $this->container['type'] = static::$openAPIModelName;
 
-        $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('availableAction', $data ?? [], null);
@@ -319,6 +319,7 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('addedBy', $data ?? [], null);
         $this->setIfExists('cancelledDate', $data ?? [], null);
         $this->setIfExists('cancelledBy', $data ?? [], null);
+        $this->setIfExists('type', $data ?? [], null);
     }
 
     /**
@@ -365,33 +366,6 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets type
-     *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\MovementMovementType
-     */
-    public function getType(): \Equisoft\SDK\EquisoftConnect\Model\MovementMovementType
-    {
-        return $this->container['type'];
-    }
-
-    /**
-     * Sets type
-     *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementMovementType $type type
-     *
-     * @return $this
-     */
-    public function setType(\Equisoft\SDK\EquisoftConnect\Model\MovementMovementType $type): static
-    {
-        if (is_null($type)) {
-            throw new InvalidArgumentException('non-nullable type cannot be null');
-        }
-        $this->container['type'] = $type;
-
-        return $this;
-    }
 
     /**
      * Gets id
@@ -589,7 +563,7 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets addedBy
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser|null $addedBy addedBy
+     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser|null $addedBy Added by.
      *
      * @return $this
      */
@@ -657,7 +631,7 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets cancelledBy
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser|null $cancelledBy cancelledBy
+     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementUser|null $cancelledBy Cancelled by.
      *
      * @return $this
      */
@@ -674,6 +648,33 @@ class MovementMovement implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['cancelledBy'] = $cancelledBy;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return \Equisoft\SDK\EquisoftConnect\Model\MovementMovementType
+     */
+    public function getType(): \Equisoft\SDK\EquisoftConnect\Model\MovementMovementType
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param \Equisoft\SDK\EquisoftConnect\Model\MovementMovementType $type type
+     *
+     * @return $this
+     */
+    public function setType(\Equisoft\SDK\EquisoftConnect\Model\MovementMovementType $type): static
+    {
+        if (is_null($type)) {
+            throw new InvalidArgumentException('non-nullable type cannot be null');
+        }
+        $this->container['type'] = $type;
 
         return $this;
     }

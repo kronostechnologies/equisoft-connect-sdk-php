@@ -1290,13 +1290,13 @@ class OpportunitiesApi
                         $request,
                         $response,
                     );
-                case 404:
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse',
                         $request,
                         $response,
                     );
-                case 500:
+                case 404:
                     return $this->handleResponseWithDataType(
                         '\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse',
                         $request,
@@ -1341,7 +1341,7 @@ class OpportunitiesApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 404:
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse',
@@ -1349,7 +1349,7 @@ class OpportunitiesApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 500:
+                case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse',

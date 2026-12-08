@@ -279,6 +279,12 @@ class DocumentDocumentGroup implements ModelInterface, ArrayAccess, JsonSerializ
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['label'] === null) {
+            $invalidProperties[] = "'label' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -297,9 +303,9 @@ class DocumentDocumentGroup implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -307,11 +313,11 @@ class DocumentDocumentGroup implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -324,9 +330,9 @@ class DocumentDocumentGroup implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets label
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\FieldValueLocalizedString|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\FieldValueLocalizedString
      */
-    public function getLabel(): ?\Equisoft\SDK\EquisoftConnect\Model\FieldValueLocalizedString
+    public function getLabel(): \Equisoft\SDK\EquisoftConnect\Model\FieldValueLocalizedString
     {
         return $this->container['label'];
     }
@@ -334,11 +340,11 @@ class DocumentDocumentGroup implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets label
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueLocalizedString|null $label label
+     * @param \Equisoft\SDK\EquisoftConnect\Model\FieldValueLocalizedString $label label
      *
      * @return $this
      */
-    public function setLabel(?\Equisoft\SDK\EquisoftConnect\Model\FieldValueLocalizedString $label): static
+    public function setLabel(\Equisoft\SDK\EquisoftConnect\Model\FieldValueLocalizedString $label): static
     {
         if (is_null($label)) {
             throw new InvalidArgumentException('non-nullable label cannot be null');

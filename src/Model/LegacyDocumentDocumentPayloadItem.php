@@ -321,13 +321,13 @@ class LegacyDocumentDocumentPayloadItem implements ModelInterface, ArrayAccess, 
         $this->setIfExists('dateSignature', $data ?? [], null);
         $this->setIfExists('writtenBy', $data ?? [], null);
         $this->setIfExists('notes', $data ?? [], null);
-        $this->setIfExists('users', $data ?? [], null);
+        $this->setIfExists('users', $data ?? [], [[]]);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('subType', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
-        $this->setIfExists('files', $data ?? [], null);
-        $this->setIfExists('contacts', $data ?? [], null);
+        $this->setIfExists('files', $data ?? [], [[]]);
+        $this->setIfExists('contacts', $data ?? [], [[]]);
     }
 
     /**

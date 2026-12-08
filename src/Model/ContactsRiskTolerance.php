@@ -254,9 +254,9 @@ class ContactsRiskTolerance implements ModelInterface, ArrayAccess, JsonSerializ
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('low', $data ?? [], null);
-        $this->setIfExists('medium', $data ?? [], null);
-        $this->setIfExists('high', $data ?? [], null);
+        $this->setIfExists('low', $data ?? [], 0);
+        $this->setIfExists('medium', $data ?? [], 0);
+        $this->setIfExists('high', $data ?? [], 0);
     }
 
     /**

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **firstName** | **string** | First name | [optional]
 **lastName** | **string** | Last name | [optional]
 **repcode** | **string** | Rep code | [optional]
-**isADealerCode** | **bool** | Is a dealer code | [optional]
-**dealerSystemName** | **string** | Dealer system name | [optional]
+**isADealerCode** | **bool** | Is a dealer code | [optional] [default to false]
+**dealerSystemName** | **string** | Dealer system name | [optional] [default to '']
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

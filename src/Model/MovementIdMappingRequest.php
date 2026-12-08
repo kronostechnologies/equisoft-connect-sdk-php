@@ -279,7 +279,13 @@ class MovementIdMappingRequest implements ModelInterface, ArrayAccess, JsonSeria
     {
         $invalidProperties = [];
 
-        if (!is_null($this->container['uuids']) && (count($this->container['uuids']) > 1000)) {
+        if ($this->container['entity'] === null) {
+            $invalidProperties[] = "'entity' can't be null";
+        }
+        if ($this->container['uuids'] === null) {
+            $invalidProperties[] = "'uuids' can't be null";
+        }
+        if ((count($this->container['uuids']) > 1000)) {
             $invalidProperties[] = "invalid value for 'uuids', number of items must be less than or equal to 1000.";
         }
 
@@ -301,9 +307,9 @@ class MovementIdMappingRequest implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets entity
      *
-     * @return string|null
+     * @return string
      */
-    public function getEntity(): ?string
+    public function getEntity(): string
     {
         return $this->container['entity'];
     }
@@ -311,11 +317,11 @@ class MovementIdMappingRequest implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets entity
      *
-     * @param string|null $entity Type of entity.
+     * @param string $entity Type of entity.
      *
      * @return $this
      */
-    public function setEntity(?string $entity): static
+    public function setEntity(string $entity): static
     {
         if (is_null($entity)) {
             throw new InvalidArgumentException('non-nullable entity cannot be null');
@@ -328,9 +334,9 @@ class MovementIdMappingRequest implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets uuids
      *
-     * @return string[]|null
+     * @return string[]
      */
-    public function getUuids(): ?array
+    public function getUuids(): array
     {
         return $this->container['uuids'];
     }
@@ -338,11 +344,11 @@ class MovementIdMappingRequest implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets uuids
      *
-     * @param string[]|null $uuids List of uuid in source database.
+     * @param string[] $uuids List of uuid in source database.
      *
      * @return $this
      */
-    public function setUuids(?array $uuids): static
+    public function setUuids(array $uuids): static
     {
         if (is_null($uuids)) {
             throw new InvalidArgumentException('non-nullable uuids cannot be null');

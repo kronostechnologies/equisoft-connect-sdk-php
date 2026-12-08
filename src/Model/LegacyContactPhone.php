@@ -356,7 +356,7 @@ class LegacyContactPhone implements ModelInterface, ArrayAccess, JsonSerializabl
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('main', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
-        $this->setIfExists('typeId', $data ?? [], null);
+        $this->setIfExists('typeId', $data ?? [], 0);
         $this->setIfExists('number', $data ?? [], null);
         $this->setIfExists('ext', $data ?? [], null);
         $this->setIfExists('longDistance', $data ?? [], null);

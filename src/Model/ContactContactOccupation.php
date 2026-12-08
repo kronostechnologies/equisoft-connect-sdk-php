@@ -273,8 +273,8 @@ class ContactContactOccupation implements ModelInterface, ArrayAccess, JsonSeria
     public function __construct(?array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
-        $this->setIfExists('occupation', $data ?? [], null);
-        $this->setIfExists('employer', $data ?? [], null);
+        $this->setIfExists('occupation', $data ?? [], '');
+        $this->setIfExists('employer', $data ?? [], '');
         $this->setIfExists('startDate', $data ?? [], null);
         $this->setIfExists('endDate', $data ?? [], null);
         $this->setIfExists('annualIncome', $data ?? [], null);
@@ -307,6 +307,9 @@ class ContactContactOccupation implements ModelInterface, ArrayAccess, JsonSeria
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -325,9 +328,9 @@ class ContactContactOccupation implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -335,11 +338,11 @@ class ContactContactOccupation implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets id
      *
-     * @param int|null $id Occupation unique identifier
+     * @param int $id Occupation unique identifier
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');

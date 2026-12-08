@@ -284,7 +284,7 @@ class LegacyFieldValuesFieldValues implements ModelInterface, ArrayAccess, JsonS
         $this->setIfExists('canWrite', $data ?? [], null);
         $this->setIfExists('englishLabel', $data ?? [], null);
         $this->setIfExists('frenchLabel', $data ?? [], null);
-        $this->setIfExists('values', $data ?? [], null);
+        $this->setIfExists('values', $data ?? [], [[]]);
     }
 
     /**

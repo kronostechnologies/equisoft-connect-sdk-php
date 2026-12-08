@@ -522,7 +522,7 @@ class DatabasesDatabase implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets state
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\DatabaseState $state state
+     * @param \Equisoft\SDK\EquisoftConnect\Model\DatabaseState $state Database state
      *
      * @return $this
      */

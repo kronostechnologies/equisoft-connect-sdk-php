@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | Unique Identifier. | [optional]
-**dateStart** | **mixed** | Start date of the job. | [optional]
+**dateStart** | **mixed** |  | [optional]
 **employer** | **string** | Employer of the job. | [optional]
 **function** | **string** | Occupation of the job. | [optional]
 

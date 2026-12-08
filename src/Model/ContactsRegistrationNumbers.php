@@ -254,9 +254,9 @@ class ContactsRegistrationNumbers implements ModelInterface, ArrayAccess, JsonSe
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('identificationNumber', $data ?? [], null);
-        $this->setIfExists('federalNumber', $data ?? [], null);
-        $this->setIfExists('provincialNumber', $data ?? [], null);
+        $this->setIfExists('identificationNumber', $data ?? [], '');
+        $this->setIfExists('federalNumber', $data ?? [], '');
+        $this->setIfExists('provincialNumber', $data ?? [], '');
     }
 
     /**

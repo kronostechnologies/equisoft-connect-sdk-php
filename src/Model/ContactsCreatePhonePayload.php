@@ -273,10 +273,10 @@ class ContactsCreatePhonePayload implements ModelInterface, ArrayAccess, JsonSer
     public function __construct(?array $data = null)
     {
         $this->setIfExists('type', $data ?? [], null);
-        $this->setIfExists('isMain', $data ?? [], null);
+        $this->setIfExists('isMain', $data ?? [], false);
         $this->setIfExists('number', $data ?? [], null);
         $this->setIfExists('extension', $data ?? [], null);
-        $this->setIfExists('longDistance', $data ?? [], null);
+        $this->setIfExists('longDistance', $data ?? [], false);
         $this->setIfExists('notes', $data ?? [], null);
     }
 

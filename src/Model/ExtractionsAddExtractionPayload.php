@@ -272,12 +272,12 @@ class ExtractionsAddExtractionPayload implements ModelInterface, ArrayAccess, Js
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('database', $data ?? [], null);
-        $this->setIfExists('recipient', $data ?? [], null);
+        $this->setIfExists('database', $data ?? [], '');
+        $this->setIfExists('recipient', $data ?? [], '');
         $this->setIfExists('date', $data ?? [], null);
-        $this->setIfExists('users', $data ?? [], null);
-        $this->setIfExists('includeDocument', $data ?? [], null);
-        $this->setIfExists('includeGroup', $data ?? [], null);
+        $this->setIfExists('users', $data ?? [], [[]]);
+        $this->setIfExists('includeDocument', $data ?? [], true);
+        $this->setIfExists('includeGroup', $data ?? [], false);
     }
 
     /**

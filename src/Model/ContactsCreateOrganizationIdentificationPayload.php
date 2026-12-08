@@ -244,9 +244,9 @@ class ContactsCreateOrganizationIdentificationPayload extends ContactsCreateIden
     {
         parent::__construct($data);
 
-        $this->setIfExists('nameLine1', $data ?? [], null);
+        $this->setIfExists('nameLine1', $data ?? [], '');
         $this->setIfExists('nameLine2', $data ?? [], null);
-        $this->setIfExists('abbreviation', $data ?? [], null);
+        $this->setIfExists('abbreviation', $data ?? [], '');
     }
 
     /**

@@ -254,7 +254,7 @@ class ErrorResponse implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('error', $data ?? [], null);
+        $this->setIfExists('error', $data ?? [], '');
         $this->setIfExists('errorDescription', $data ?? [], null);
         $this->setIfExists('hint', $data ?? [], null);
     }

@@ -256,7 +256,7 @@ class ExtractionsListExtractionResponse implements ModelInterface, ArrayAccess, 
     {
         $this->setIfExists('nextPageToken', $data ?? [], null);
         $this->setIfExists('previousPageToken', $data ?? [], null);
-        $this->setIfExists('items', $data ?? [], null);
+        $this->setIfExists('items', $data ?? [], [[]]);
     }
 
     /**

@@ -356,9 +356,9 @@ class ContactsCreateAdditionalInformationPayload implements ModelInterface, Arra
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('isDeceased', $data ?? [], null);
+        $this->setIfExists('isDeceased', $data ?? [], false);
         $this->setIfExists('deceasedDate', $data ?? [], null);
-        $this->setIfExists('isSmoker', $data ?? [], null);
+        $this->setIfExists('isSmoker', $data ?? [], false);
         $this->setIfExists('smokerEndDate', $data ?? [], null);
         $this->setIfExists('birthDate', $data ?? [], null);
         $this->setIfExists('language', $data ?? [], null);

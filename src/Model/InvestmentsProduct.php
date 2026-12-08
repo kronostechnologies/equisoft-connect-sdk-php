@@ -335,6 +335,36 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['code'] === null) {
+            $invalidProperties[] = "'code' can't be null";
+        }
+        if ($this->container['secondaryCode'] === null) {
+            $invalidProperties[] = "'secondaryCode' can't be null";
+        }
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
+        if ($this->container['description'] === null) {
+            $invalidProperties[] = "'description' can't be null";
+        }
+        if ($this->container['fundIdentifier'] === null) {
+            $invalidProperties[] = "'fundIdentifier' can't be null";
+        }
+        if ($this->container['geographicRegion'] === null) {
+            $invalidProperties[] = "'geographicRegion' can't be null";
+        }
+        if ($this->container['marketSector'] === null) {
+            $invalidProperties[] = "'marketSector' can't be null";
+        }
+        if ($this->container['cusip'] === null) {
+            $invalidProperties[] = "'cusip' can't be null";
+        }
+        if ($this->container['isin'] === null) {
+            $invalidProperties[] = "'isin' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -353,9 +383,9 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -363,11 +393,11 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -380,9 +410,9 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets code
      *
-     * @return string|null
+     * @return string
      */
-    public function getCode(): ?string
+    public function getCode(): string
     {
         return $this->container['code'];
     }
@@ -390,11 +420,11 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets code
      *
-     * @param string|null $code code
+     * @param string $code code
      *
      * @return $this
      */
-    public function setCode(?string $code): static
+    public function setCode(string $code): static
     {
         if (is_null($code)) {
             throw new InvalidArgumentException('non-nullable code cannot be null');
@@ -407,9 +437,9 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets secondaryCode
      *
-     * @return string|null
+     * @return string
      */
-    public function getSecondaryCode(): ?string
+    public function getSecondaryCode(): string
     {
         return $this->container['secondaryCode'];
     }
@@ -417,11 +447,11 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets secondaryCode
      *
-     * @param string|null $secondaryCode secondaryCode
+     * @param string $secondaryCode secondaryCode
      *
      * @return $this
      */
-    public function setSecondaryCode(?string $secondaryCode): static
+    public function setSecondaryCode(string $secondaryCode): static
     {
         if (is_null($secondaryCode)) {
             throw new InvalidArgumentException('non-nullable secondaryCode cannot be null');
@@ -434,9 +464,9 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets type
      *
-     * @return string|null
+     * @return string
      */
-    public function getType(): ?string
+    public function getType(): string
     {
         return $this->container['type'];
     }
@@ -444,11 +474,11 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets type
      *
-     * @param string|null $type type
+     * @param string $type type
      *
      * @return $this
      */
-    public function setType(?string $type): static
+    public function setType(string $type): static
     {
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
@@ -461,9 +491,9 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets description
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]
      */
-    public function getDescription(): ?array
+    public function getDescription(): array
     {
         return $this->container['description'];
     }
@@ -471,11 +501,11 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets description
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null $description description
+     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[] $description description
      *
      * @return $this
      */
-    public function setDescription(?array $description): static
+    public function setDescription(array $description): static
     {
         if (is_null($description)) {
             throw new InvalidArgumentException('non-nullable description cannot be null');
@@ -488,9 +518,9 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets fundIdentifier
      *
-     * @return string|null
+     * @return string
      */
-    public function getFundIdentifier(): ?string
+    public function getFundIdentifier(): string
     {
         return $this->container['fundIdentifier'];
     }
@@ -498,11 +528,11 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets fundIdentifier
      *
-     * @param string|null $fundIdentifier fundIdentifier
+     * @param string $fundIdentifier fundIdentifier
      *
      * @return $this
      */
-    public function setFundIdentifier(?string $fundIdentifier): static
+    public function setFundIdentifier(string $fundIdentifier): static
     {
         if (is_null($fundIdentifier)) {
             throw new InvalidArgumentException('non-nullable fundIdentifier cannot be null');
@@ -515,9 +545,9 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets geographicRegion
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]
      */
-    public function getGeographicRegion(): ?array
+    public function getGeographicRegion(): array
     {
         return $this->container['geographicRegion'];
     }
@@ -525,11 +555,11 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets geographicRegion
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null $geographicRegion geographicRegion
+     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[] $geographicRegion geographicRegion
      *
      * @return $this
      */
-    public function setGeographicRegion(?array $geographicRegion): static
+    public function setGeographicRegion(array $geographicRegion): static
     {
         if (is_null($geographicRegion)) {
             throw new InvalidArgumentException('non-nullable geographicRegion cannot be null');
@@ -542,9 +572,9 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets marketSector
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\Translation[]
      */
-    public function getMarketSector(): ?array
+    public function getMarketSector(): array
     {
         return $this->container['marketSector'];
     }
@@ -552,11 +582,11 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets marketSector
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[]|null $marketSector marketSector
+     * @param \Equisoft\SDK\EquisoftConnect\Model\Translation[] $marketSector marketSector
      *
      * @return $this
      */
-    public function setMarketSector(?array $marketSector): static
+    public function setMarketSector(array $marketSector): static
     {
         if (is_null($marketSector)) {
             throw new InvalidArgumentException('non-nullable marketSector cannot be null');
@@ -569,9 +599,9 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets cusip
      *
-     * @return string|null
+     * @return string
      */
-    public function getCusip(): ?string
+    public function getCusip(): string
     {
         return $this->container['cusip'];
     }
@@ -579,11 +609,11 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets cusip
      *
-     * @param string|null $cusip cusip
+     * @param string $cusip cusip
      *
      * @return $this
      */
-    public function setCusip(?string $cusip): static
+    public function setCusip(string $cusip): static
     {
         if (is_null($cusip)) {
             throw new InvalidArgumentException('non-nullable cusip cannot be null');
@@ -596,9 +626,9 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets isin
      *
-     * @return string|null
+     * @return string
      */
-    public function getIsin(): ?string
+    public function getIsin(): string
     {
         return $this->container['isin'];
     }
@@ -606,11 +636,11 @@ class InvestmentsProduct implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets isin
      *
-     * @param string|null $isin isin
+     * @param string $isin isin
      *
      * @return $this
      */
-    public function setIsin(?string $isin): static
+    public function setIsin(string $isin): static
     {
         if (is_null($isin)) {
             throw new InvalidArgumentException('non-nullable isin cannot be null');

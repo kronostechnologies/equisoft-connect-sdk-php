@@ -279,6 +279,12 @@ class MovementDatabase implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['displayName'] === null) {
+            $invalidProperties[] = "'displayName' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -297,9 +303,9 @@ class MovementDatabase implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -307,11 +313,11 @@ class MovementDatabase implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name Database name.
+     * @param string $name Database name.
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -324,9 +330,9 @@ class MovementDatabase implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets displayName
      *
-     * @return string|null
+     * @return string
      */
-    public function getDisplayName(): ?string
+    public function getDisplayName(): string
     {
         return $this->container['displayName'];
     }
@@ -334,11 +340,11 @@ class MovementDatabase implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets displayName
      *
-     * @param string|null $displayName Database display name.
+     * @param string $displayName Database display name.
      *
      * @return $this
      */
-    public function setDisplayName(?string $displayName): static
+    public function setDisplayName(string $displayName): static
     {
         if (is_null($displayName)) {
             throw new InvalidArgumentException('non-nullable displayName cannot be null');

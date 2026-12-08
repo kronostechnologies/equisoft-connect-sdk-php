@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**srcEmail** | **string** | Email of the webuser in the source database. | [optional]
-**dstEmail** | **string** | Email of the webuser in the destination database. | [optional]
+**srcEmail** | **string** | Email of the webuser in the source database. |
+**dstEmail** | **string** | Email of the webuser in the destination database. |
 **srcUuid** | **string** | Uuid of the webuser in the source database. | [optional]
 **dstUuid** | **string** | Uuid of the webuser in the destination database. | [optional]
 

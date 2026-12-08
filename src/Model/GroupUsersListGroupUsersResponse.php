@@ -272,6 +272,9 @@ class GroupUsersListGroupUsersResponse implements ModelInterface, ArrayAccess, J
     {
         $invalidProperties = [];
 
+        if ($this->container['users'] === null) {
+            $invalidProperties[] = "'users' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -290,9 +293,9 @@ class GroupUsersListGroupUsersResponse implements ModelInterface, ArrayAccess, J
     /**
      * Gets users
      *
-     * @return \Equisoft\SDK\EquisoftConnect\Model\GroupUsersUserOrGroup[]|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\GroupUsersUserOrGroup[]
      */
-    public function getUsers(): ?array
+    public function getUsers(): array
     {
         return $this->container['users'];
     }
@@ -300,11 +303,11 @@ class GroupUsersListGroupUsersResponse implements ModelInterface, ArrayAccess, J
     /**
      * Sets users
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\GroupUsersUserOrGroup[]|null $users List of users.
+     * @param \Equisoft\SDK\EquisoftConnect\Model\GroupUsersUserOrGroup[] $users List of users.
      *
      * @return $this
      */
-    public function setUsers(?array $users): static
+    public function setUsers(array $users): static
     {
         if (is_null($users)) {
             throw new InvalidArgumentException('non-nullable users cannot be null');

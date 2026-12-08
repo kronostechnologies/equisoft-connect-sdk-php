@@ -281,14 +281,14 @@ class ContactsIndividualIdentification extends ContactsIdentification
         parent::__construct($data);
 
         $this->setIfExists('title', $data ?? [], null);
-        $this->setIfExists('gender', $data ?? [], null);
-        $this->setIfExists('firstName', $data ?? [], null);
-        $this->setIfExists('middleName', $data ?? [], null);
-        $this->setIfExists('lastName', $data ?? [], null);
-        $this->setIfExists('maidenName', $data ?? [], null);
-        $this->setIfExists('suffix', $data ?? [], null);
-        $this->setIfExists('greeting', $data ?? [], null);
-        $this->setIfExists('clientNb', $data ?? [], null);
+        $this->setIfExists('gender', $data ?? [], '');
+        $this->setIfExists('firstName', $data ?? [], '');
+        $this->setIfExists('middleName', $data ?? [], '');
+        $this->setIfExists('lastName', $data ?? [], '');
+        $this->setIfExists('maidenName', $data ?? [], '');
+        $this->setIfExists('suffix', $data ?? [], '');
+        $this->setIfExists('greeting', $data ?? [], '');
+        $this->setIfExists('clientNb', $data ?? [], '');
     }
 
     /**
@@ -346,7 +346,7 @@ class ContactsIndividualIdentification extends ContactsIdentification
     /**
      * Sets title
      *
-     * @param \Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue|null $title title
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ContactsContactFieldValue|null $title Individual's title
      *
      * @return $this
      */

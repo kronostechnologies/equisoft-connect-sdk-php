@@ -1046,7 +1046,6 @@ class ExtractionApi
      *
      * List extractions
      *
-     * @param  \Equisoft\SDK\EquisoftConnect\Model\ExtractionsAddExtractionPayload $extractionsAddExtractionPayload extractionsAddExtractionPayload (required)
      * @param  string|null $status Filter extraction status. (optional)
      * @param  bool|null $today Filter by today only. Default: false. (optional)
      * @param  bool|null $includeDeleted Filter by including deleted extractions. Default: false. (optional)
@@ -1059,7 +1058,6 @@ class ExtractionApi
      * @return \Equisoft\SDK\EquisoftConnect\Model\ExtractionsListExtractionResponse|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse
      */
     public function listExtractions(
-        \Equisoft\SDK\EquisoftConnect\Model\ExtractionsAddExtractionPayload $extractionsAddExtractionPayload,
         ?string $status = null,
         ?bool $today = null,
         ?bool $includeDeleted = null,
@@ -1068,7 +1066,7 @@ class ExtractionApi
         string $contentType = self::contentTypes['listExtractions'][0]
     ): \Equisoft\SDK\EquisoftConnect\Model\ExtractionsListExtractionResponse|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse
     {
-        list($response) = $this->listExtractionsWithHttpInfo($extractionsAddExtractionPayload, $status, $today, $includeDeleted, $pageToken, $maxResults, $contentType);
+        list($response) = $this->listExtractionsWithHttpInfo($status, $today, $includeDeleted, $pageToken, $maxResults, $contentType);
         return $response;
     }
 
@@ -1077,7 +1075,6 @@ class ExtractionApi
      *
      * List extractions
      *
-     * @param  \Equisoft\SDK\EquisoftConnect\Model\ExtractionsAddExtractionPayload $extractionsAddExtractionPayload (required)
      * @param  string|null $status Filter extraction status. (optional)
      * @param  bool|null $today Filter by today only. Default: false. (optional)
      * @param  bool|null $includeDeleted Filter by including deleted extractions. Default: false. (optional)
@@ -1090,7 +1087,6 @@ class ExtractionApi
      * @return array of \Equisoft\SDK\EquisoftConnect\Model\ExtractionsListExtractionResponse|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse|\Equisoft\SDK\EquisoftConnect\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function listExtractionsWithHttpInfo(
-        \Equisoft\SDK\EquisoftConnect\Model\ExtractionsAddExtractionPayload $extractionsAddExtractionPayload,
         ?string $status = null,
         ?bool $today = null,
         ?bool $includeDeleted = null,
@@ -1099,7 +1095,7 @@ class ExtractionApi
         string $contentType = self::contentTypes['listExtractions'][0]
     ): array
     {
-        $request = $this->listExtractionsRequest($extractionsAddExtractionPayload, $status, $today, $includeDeleted, $pageToken, $maxResults, $contentType);
+        $request = $this->listExtractionsRequest($status, $today, $includeDeleted, $pageToken, $maxResults, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1214,7 +1210,6 @@ class ExtractionApi
      *
      * List extractions
      *
-     * @param  \Equisoft\SDK\EquisoftConnect\Model\ExtractionsAddExtractionPayload $extractionsAddExtractionPayload (required)
      * @param  string|null $status Filter extraction status. (optional)
      * @param  bool|null $today Filter by today only. Default: false. (optional)
      * @param  bool|null $includeDeleted Filter by including deleted extractions. Default: false. (optional)
@@ -1226,7 +1221,6 @@ class ExtractionApi
      * @return PromiseInterface
      */
     public function listExtractionsAsync(
-        \Equisoft\SDK\EquisoftConnect\Model\ExtractionsAddExtractionPayload $extractionsAddExtractionPayload,
         ?string $status = null,
         ?bool $today = null,
         ?bool $includeDeleted = null,
@@ -1235,7 +1229,7 @@ class ExtractionApi
         string $contentType = self::contentTypes['listExtractions'][0]
     ): PromiseInterface
     {
-        return $this->listExtractionsAsyncWithHttpInfo($extractionsAddExtractionPayload, $status, $today, $includeDeleted, $pageToken, $maxResults, $contentType)
+        return $this->listExtractionsAsyncWithHttpInfo($status, $today, $includeDeleted, $pageToken, $maxResults, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1248,7 +1242,6 @@ class ExtractionApi
      *
      * List extractions
      *
-     * @param  \Equisoft\SDK\EquisoftConnect\Model\ExtractionsAddExtractionPayload $extractionsAddExtractionPayload (required)
      * @param  string|null $status Filter extraction status. (optional)
      * @param  bool|null $today Filter by today only. Default: false. (optional)
      * @param  bool|null $includeDeleted Filter by including deleted extractions. Default: false. (optional)
@@ -1260,7 +1253,6 @@ class ExtractionApi
      * @return PromiseInterface
      */
     public function listExtractionsAsyncWithHttpInfo(
-        \Equisoft\SDK\EquisoftConnect\Model\ExtractionsAddExtractionPayload $extractionsAddExtractionPayload,
         ?string $status = null,
         ?bool $today = null,
         ?bool $includeDeleted = null,
@@ -1270,7 +1262,7 @@ class ExtractionApi
     ): PromiseInterface
     {
         $returnType = '\Equisoft\SDK\EquisoftConnect\Model\ExtractionsListExtractionResponse';
-        $request = $this->listExtractionsRequest($extractionsAddExtractionPayload, $status, $today, $includeDeleted, $pageToken, $maxResults, $contentType);
+        $request = $this->listExtractionsRequest($status, $today, $includeDeleted, $pageToken, $maxResults, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1311,7 +1303,6 @@ class ExtractionApi
     /**
      * Create request for operation 'listExtractions'
      *
-     * @param  \Equisoft\SDK\EquisoftConnect\Model\ExtractionsAddExtractionPayload $extractionsAddExtractionPayload (required)
      * @param  string|null $status Filter extraction status. (optional)
      * @param  bool|null $today Filter by today only. Default: false. (optional)
      * @param  bool|null $includeDeleted Filter by including deleted extractions. Default: false. (optional)
@@ -1323,7 +1314,6 @@ class ExtractionApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function listExtractionsRequest(
-        \Equisoft\SDK\EquisoftConnect\Model\ExtractionsAddExtractionPayload $extractionsAddExtractionPayload,
         ?string $status = null,
         ?bool $today = null,
         ?bool $includeDeleted = null,
@@ -1332,13 +1322,6 @@ class ExtractionApi
         string $contentType = self::contentTypes['listExtractions'][0]
     ): Request
     {
-
-        // verify the required parameter 'extractionsAddExtractionPayload' is set
-        if ($extractionsAddExtractionPayload === null || (is_array($extractionsAddExtractionPayload) && count($extractionsAddExtractionPayload) === 0)) {
-            throw new InvalidArgumentException(
-                'Missing the required parameter $extractionsAddExtractionPayload when calling listExtractions'
-            );
-        }
 
 
 
@@ -1409,14 +1392,7 @@ class ExtractionApi
         );
 
         // for model (json/xml)
-        if (isset($extractionsAddExtractionPayload)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($extractionsAddExtractionPayload));
-            } else {
-                $httpBody = $extractionsAddExtractionPayload;
-            }
-        } elseif (count($formParams) > 0) {
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

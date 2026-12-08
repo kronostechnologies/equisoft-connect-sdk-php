@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** |  | [optional]
-**occupation** | **string** |  | [optional]
-**employer** | **string** |  | [optional]
+**id** | **int** |  |
+**occupation** | **string** |  | [optional] [default to '']
+**employer** | **string** |  | [optional] [default to '']
 **startDate** | **\DateTime** |  | [optional]
 **endDate** | **\DateTime** |  | [optional]
 **annualIncome** | **float** |  | [optional]

@@ -272,6 +272,9 @@ class MovementEntityUuidsResponse implements ModelInterface, ArrayAccess, JsonSe
     {
         $invalidProperties = [];
 
+        if ($this->container['uuids'] === null) {
+            $invalidProperties[] = "'uuids' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -290,9 +293,9 @@ class MovementEntityUuidsResponse implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Gets uuids
      *
-     * @return string[]|null
+     * @return string[]
      */
-    public function getUuids(): ?array
+    public function getUuids(): array
     {
         return $this->container['uuids'];
     }
@@ -300,11 +303,11 @@ class MovementEntityUuidsResponse implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets uuids
      *
-     * @param string[]|null $uuids List of source UUIDs for entities of the given type in the movement.
+     * @param string[] $uuids List of source UUIDs for entities of the given type in the movement.
      *
      * @return $this
      */
-    public function setUuids(?array $uuids): static
+    public function setUuids(array $uuids): static
     {
         if (is_null($uuids)) {
             throw new InvalidArgumentException('non-nullable uuids cannot be null');

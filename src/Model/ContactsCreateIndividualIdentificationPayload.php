@@ -54,7 +54,7 @@ class ContactsCreateIndividualIdentificationPayload extends ContactsCreateIdenti
     protected static array $openAPITypes = [
         'firstName' => 'string',
         'lastName' => 'string',
-        'gender' => 'mixed',
+        'gender' => '\Equisoft\SDK\EquisoftConnect\Model\ContactsGender',
         'title' => 'int',
         'middleName' => 'string',
         'maidenName' => 'string',
@@ -90,7 +90,7 @@ class ContactsCreateIndividualIdentificationPayload extends ContactsCreateIdenti
     protected static array $openAPINullables = [
         'firstName' => false,
         'lastName' => false,
-        'gender' => true,
+        'gender' => false,
         'title' => true,
         'middleName' => true,
         'maidenName' => true,
@@ -406,9 +406,9 @@ class ContactsCreateIndividualIdentificationPayload extends ContactsCreateIdenti
     /**
      * Gets gender
      *
-     * @return mixed|null
+     * @return \Equisoft\SDK\EquisoftConnect\Model\ContactsGender
      */
-    public function getGender(): mixed
+    public function getGender(): \Equisoft\SDK\EquisoftConnect\Model\ContactsGender
     {
         return $this->container['gender'];
     }
@@ -416,21 +416,14 @@ class ContactsCreateIndividualIdentificationPayload extends ContactsCreateIdenti
     /**
      * Sets gender
      *
-     * @param mixed|null $gender Individual's gender. Either MALE, FEMALE or UNKNOWN.
+     * @param \Equisoft\SDK\EquisoftConnect\Model\ContactsGender $gender Individual's gender. Either MALE, FEMALE or UNKNOWN.
      *
      * @return $this
      */
-    public function setGender(mixed $gender): static
+    public function setGender(\Equisoft\SDK\EquisoftConnect\Model\ContactsGender $gender): static
     {
         if (is_null($gender)) {
-            array_push($this->openAPINullablesSetToNull, 'gender');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('gender', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new InvalidArgumentException('non-nullable gender cannot be null');
         }
         $this->container['gender'] = $gender;
 
